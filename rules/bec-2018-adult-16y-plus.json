@@ -1,0 +1,353 @@
+{
+  "module": "adult-16y-plus",
+  "version": "0.1.0",
+  "age_band": {
+    "min_months": 192,
+    "max_months": 1200
+  },
+  "source_document": {
+    "document": "WHO-ICRC Basic Emergency Care workbook",
+    "edition": "30 October 2018",
+    "isbn": "978-92-4-151308-1",
+    "licence": "CC BY-NC-SA 3.0 IGO",
+    "note": "ABCDE screen only. The document states that triage itself is not addressed in this course, so this module is an emergency-sign screen and not a triage category system."
+  },
+  "facts": [
+    {
+      "name": "speech_normal",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "noisy_airway",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "drooling",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "no_air_movement",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "respiratory_distress",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "cyanosis",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "apnoea",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "shock_signs",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "avpu",
+      "type": "enum",
+      "values": [
+        "alert",
+        "voice",
+        "pain",
+        "unresponsive"
+      ],
+      "required": true
+    },
+    {
+      "name": "convulsion",
+      "type": "boolean",
+      "required": true
+    }
+  ],
+  "derived": [
+    {
+      "name": "airway_threatened",
+      "expr": {
+        "any": [
+          {
+            "fact": "speech_normal",
+            "is": false
+          },
+          {
+            "fact": "noisy_airway",
+            "is": true
+          },
+          {
+            "fact": "drooling",
+            "is": true
+          },
+          {
+            "fact": "no_air_movement",
+            "is": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "breathing_emergency",
+      "expr": {
+        "any": [
+          {
+            "fact": "respiratory_distress",
+            "is": true
+          },
+          {
+            "fact": "cyanosis",
+            "is": true
+          },
+          {
+            "fact": "apnoea",
+            "is": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "disability_emergency",
+      "expr": {
+        "any": [
+          {
+            "fact": "avpu",
+            "in": [
+              "pain",
+              "unresponsive"
+            ]
+          },
+          {
+            "fact": "convulsion",
+            "is": true
+          }
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BEC-AD-001",
+      "module": "adult-16y-plus",
+      "title": "Airway or speech affected",
+      "severity": "pink",
+      "classification": "AIRWAY EMERGENCY",
+      "when": {
+        "all": [
+          {
+            "fact": "airway_threatened",
+            "is": true
+          }
+        ]
+      },
+      "requires": [
+        "airway_threatened"
+      ],
+      "actions": [
+        "Open the airway by the method that matches the cause",
+        "Clear fluid or a foreign body from the airway",
+        "Give oxygen",
+        "Reassess after each step"
+      ],
+      "source": {
+        "document": "WHO-ICRC Basic Emergency Care",
+        "edition": "2018",
+        "isbn": "978-92-4-151308-1",
+        "page": 26,
+        "row": "Module 1, ABCDE table, airway row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "BEC-AD-002",
+      "module": "adult-16y-plus",
+      "title": "Breathing compromised",
+      "severity": "pink",
+      "classification": "BREATHING EMERGENCY",
+      "when": {
+        "all": [
+          {
+            "fact": "breathing_emergency",
+            "is": true
+          }
+        ]
+      },
+      "requires": [
+        "breathing_emergency"
+      ],
+      "actions": [
+        "Give oxygen",
+        "Assist breathing if breathing is inadequate",
+        "Reassess after each step"
+      ],
+      "source": {
+        "document": "WHO-ICRC Basic Emergency Care",
+        "edition": "2018",
+        "isbn": "978-92-4-151308-1",
+        "page": 27,
+        "row": "Module 1, ABCDE table, breathing row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "BEC-AD-003",
+      "module": "adult-16y-plus",
+      "title": "Circulation compromised",
+      "severity": "pink",
+      "classification": "CIRCULATORY EMERGENCY",
+      "when": {
+        "all": [
+          {
+            "fact": "shock_signs",
+            "is": true
+          }
+        ]
+      },
+      "requires": [
+        "shock_signs"
+      ],
+      "actions": [
+        "Give oxygen",
+        "Obtain intravenous or intraosseous access",
+        "Give fluids and reassess",
+        "Look for a bleeding source or another cause"
+      ],
+      "source": {
+        "document": "WHO-ICRC Basic Emergency Care",
+        "edition": "2018",
+        "isbn": "978-92-4-151308-1",
+        "page": 27,
+        "row": "Module 1, ABCDE table, circulation row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "BEC-AD-004",
+      "module": "adult-16y-plus",
+      "title": "Reduced consciousness or convulsion",
+      "severity": "pink",
+      "classification": "DISABILITY EMERGENCY",
+      "when": {
+        "all": [
+          {
+            "fact": "disability_emergency",
+            "is": true
+          }
+        ]
+      },
+      "requires": [
+        "disability_emergency"
+      ],
+      "actions": [
+        "Check the glucose level",
+        "Check pupils and limb movement",
+        "Protect the airway during a convulsion",
+        "Reassess after each step"
+      ],
+      "source": {
+        "document": "WHO-ICRC Basic Emergency Care",
+        "edition": "2018",
+        "isbn": "978-92-4-151308-1",
+        "page": 28,
+        "row": "Module 1, ABCDE table, disability row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "BEC-AD-005",
+      "module": "adult-16y-plus",
+      "title": "Responds only to voice",
+      "severity": "yellow",
+      "classification": "ALTERED MENTAL STATUS",
+      "when": {
+        "all": [
+          {
+            "fact": "avpu",
+            "in": [
+              "voice"
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "avpu"
+      ],
+      "actions": [
+        "Check the glucose level",
+        "Reassess consciousness",
+        "Look for a cause before handing over"
+      ],
+      "source": {
+        "document": "WHO-ICRC Basic Emergency Care",
+        "edition": "2018",
+        "isbn": "978-92-4-151308-1",
+        "page": 28,
+        "row": "Module 1, ABCDE table, disability row, AVPU",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "BEC-AD-006",
+      "module": "adult-16y-plus",
+      "title": "No emergency sign in the ABCDE screen",
+      "severity": "green",
+      "classification": "NO EMERGENCY SIGN FOUND",
+      "when": {
+        "all": [
+          {
+            "fact": "airway_threatened",
+            "is": false
+          },
+          {
+            "fact": "breathing_emergency",
+            "is": false
+          },
+          {
+            "fact": "shock_signs",
+            "is": false
+          },
+          {
+            "fact": "disability_emergency",
+            "is": false
+          }
+        ]
+      },
+      "requires": [
+        "airway_threatened",
+        "breathing_emergency",
+        "shock_signs",
+        "disability_emergency"
+      ],
+      "actions": [
+        "Continue the assessment and repeat the screen if the condition changes"
+      ],
+      "source": {
+        "document": "WHO-ICRC Basic Emergency Care",
+        "edition": "2018",
+        "isbn": "978-92-4-151308-1",
+        "page": 26,
+        "row": "Module 1, ABCDE screen, all rows negative",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    }
+  ]
+}

@@ -13,6 +13,7 @@ class TestRouter(unittest.TestCase):
     def setUpClass(cls):
         cls.fever = json.loads((ROOT / "tests" / "cases.json").read_text(encoding="utf-8"))["base"]
         cls.newborn = json.loads((ROOT / "tests" / "cases-newborn.json").read_text(encoding="utf-8"))["base"]
+        cls.adult = json.loads((ROOT / "tests" / "cases-adult.json").read_text(encoding="utf-8"))["base"]
         cls.registry = engine.load_registry()
 
     def test_age_30_routes_to_fever_band(self):
@@ -26,13 +27,21 @@ class TestRouter(unittest.TestCase):
         self.assertEqual(res["decision"], "green")
         self.assertIn("Birth", res["band"])
 
-    def test_unimplemented_bands_are_refused(self):
-        for age in (72, 300, 800):
+    def test_unimplemented_band_is_refused(self):
+        for age in (72, 150):
             with self.subTest(age=age):
                 a = dict(self.fever); a["age_months"] = age
                 res = engine.route(a)
                 self.assertEqual(res["decision"], "refuse_out_of_scope")
                 self.assertIn("not implemented", res["reason"])
+
+    def test_adult_and_senior_ages_route_to_adult_band(self):
+        for age in (300, 800):
+            with self.subTest(age=age):
+                a = dict(self.adult); a["age_months"] = age
+                res = engine.route(a)
+                self.assertEqual(res["decision"], "green")
+                self.assertIn("Adult", res["band"])
 
     def test_newborn_signs_do_not_leak_into_the_fever_band(self):
         # A one-month-old given only fever-module answers must not receive a fever answer.

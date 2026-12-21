@@ -13,8 +13,14 @@
       "licence_source": "WHO publication page, 'Copyright' field, read 21 Dec 2026",
       "obtained": "21 Dec 2026",
       "local_copy": "sources/imci-2014-chartbooklet.pdf",
-      "pages_read": [5, 8, 9],
-      "used_for": ["rules/imci-2014-fever-2m-to-5y.json"],
+      "pages_read": [
+        5,
+        8,
+        9
+      ],
+      "used_for": [
+        "rules/imci-2014-fever-2m-to-5y.json"
+      ],
       "transcription_method": "facts and decision structure only; wording rewritten",
       "permission_status": "not sought",
       "verbatim_reuse": "none permitted without permission"
@@ -30,8 +36,14 @@
       "licence_source": "WHO publication page, Copyright icon links to the CC BY-NC-SA 3.0 IGO deed, read 21 Dec 2026",
       "obtained": "21 Dec 2026",
       "local_copy": "sources/imci-2019-sick-young-infant.pdf",
-      "pages_read": [5, 6, 7],
-      "used_for": ["rules/imci-2019-newborn-0-to-2m.json"],
+      "pages_read": [
+        5,
+        6,
+        7
+      ],
+      "used_for": [
+        "rules/imci-2019-newborn-0-to-2m.json"
+      ],
       "note": "Supersedes the 2014 chart booklet for the sick young infant section (stated on the WHO page). Not yet transcribed.",
       "permission_status": "not required for non-commercial reuse with attribution and share-alike; commercial use needs separate clearance"
     },
@@ -46,8 +58,14 @@
       "licence_source": "WHO publication page, Copyright icon links to the CC BY-NC-SA 3.0 IGO deed, read 21 Dec 2026",
       "obtained": "21 Dec 2026",
       "local_copy": "sources/bec-2018.pdf",
-      "pages_read": [],
-      "used_for": [],
+      "pages_read": [
+        26,
+        27,
+        28
+      ],
+      "used_for": [
+        "rules/bec-2018-adult-16y-plus.json"
+      ],
       "note": "Includes a Conflict Related Injury module (primary survey, penetrating, blast, burns) per the WHO page resource list. Not yet transcribed.",
       "permission_status": "not required for non-commercial reuse with attribution and share-alike; commercial use needs separate clearance"
     }

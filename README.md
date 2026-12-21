@@ -1,16 +1,17 @@
 # Hede — offline clinical triage
 
-Two of six age bands of an age-banded triage system. Deterministic rules, cited to a source page, with an audit trail. No model in the decision path, no network at runtime.
+Three age bands of an age-banded triage system. Deterministic rules, cited to a source page, with an audit trail. No model in the decision path, no network at runtime.
 
 ## Status
 
 | | |
 |---|---|
-| Modules implemented | 2 of 6 (`newborn-0-to-2m`, `fever-2m-to-5y`) |
-| Rules | 19 |
-| Transcribed from source page | IMCI 2014 p.8 (fever); WHO/UNICEF young infant booklet 2019 pp.5-7 (newborn) |
-| Transcription verified | 19 / 19 |
-| Clinically signed off | **0 / 19** |
+| Modules implemented | 3 — newborn, fever, adult (16+, incl. older adults) |
+| Modules not implemented | child 5–15 y; pregnancy/postpartum overlay |
+| Rules | 25 (9 + 10 + 6) |
+| Sources | IMCI 2014 p.8; young infant booklet 2019 pp.5–7; BEC 2018 pp.26–28 |
+| Transcription verified | 25 / 25 |
+| Clinically signed off | **0 / 25** |
 | Tested on patients | no |
 
 **Not a diagnosis. Not a dosing engine. Not for clinical use until a named clinician signs off each rule.**
@@ -19,6 +20,8 @@ Two of six age bands of an age-banded triage system. Deterministic rules, cited 
 
 ```
 rules/imci-2014-fever-2m-to-5y.json   fever band, 10 rules
+rules/imci-2019-newborn-0-to-2m.json  newborn band, 9 rules
+rules/bec-2018-adult-16y-plus.json   adult band, 6 rules
 rules/imci-2019-newborn-0-to-2m.json  newborn band, 9 rules
 rules/registry.json                    the six age bands; two are implemented
 engine/engine.py                       deterministic evaluator (Python)

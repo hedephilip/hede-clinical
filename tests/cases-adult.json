@@ -1,0 +1,28 @@
+{
+  "base": {
+    "age_months": 360,
+    "speech_normal": true,
+    "noisy_airway": false,
+    "drooling": false,
+    "no_air_movement": false,
+    "respiratory_distress": false,
+    "cyanosis": false,
+    "apnoea": false,
+    "shock_signs": false,
+    "avpu": "alert",
+    "convulsion": false
+  },
+  "cases": [
+    { "name": "stable adult", "set": {}, "expect": { "decision": "green", "fired_includes": "BEC-AD-006" } },
+    { "name": "cannot speak normally", "set": { "speech_normal": false }, "expect": { "decision": "pink", "fired_includes": "BEC-AD-001" } },
+    { "name": "noisy airway", "set": { "noisy_airway": true }, "expect": { "decision": "pink", "fired_includes": "BEC-AD-001" } },
+    { "name": "respiratory distress", "set": { "respiratory_distress": true }, "expect": { "decision": "pink", "fired_includes": "BEC-AD-002" } },
+    { "name": "cyanosis", "set": { "cyanosis": true }, "expect": { "decision": "pink", "fired_includes": "BEC-AD-002" } },
+    { "name": "shock", "set": { "shock_signs": true }, "expect": { "decision": "pink", "fired_includes": "BEC-AD-003" } },
+    { "name": "unresponsive", "set": { "avpu": "unresponsive" }, "expect": { "decision": "pink", "fired_includes": "BEC-AD-004" } },
+    { "name": "convulsion", "set": { "convulsion": true }, "expect": { "decision": "pink", "fired_includes": "BEC-AD-004" } },
+    { "name": "responds to voice only", "set": { "avpu": "voice" }, "expect": { "decision": "yellow", "fired_includes": "BEC-AD-005" } },
+    { "name": "senior, stable", "set": { "age_months": 800 }, "expect": { "decision": "green", "fired_includes": "BEC-AD-006" } },
+    { "name": "consciousness unknown", "set": { "avpu": null }, "expect": { "decision": "cannot_tell", "reason": "inputs_missing" } }
+  ]
+}

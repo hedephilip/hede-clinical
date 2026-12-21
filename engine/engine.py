@@ -163,7 +163,7 @@ REGISTRY_PATH = RULES_DIR / "registry.json"
 
 # Module ids whose band is narrower than another module's band, so they take precedence
 # when both match an age. Pregnancy, for example, sits inside the adult range.
-PRIORITY = ["newborn-0-to-2m", "fever-2m-to-5y", "child-5-to-15y", "pregnancy-postpartum", "older-adult", "adult-16y-plus"]
+PRIORITY = ["newborn-0-to-2m", "fever-2m-to-5y", "child-5-to-15y", "adult-16y-plus"]
 
 
 def load_registry() -> dict:
