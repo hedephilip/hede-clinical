@@ -128,9 +128,52 @@ def evaluate(module: dict, answers: dict) -> dict:
     }
 
 
+REGISTRY_PATH = RULES_DIR / "registry.json"
+
+# Module ids whose band is narrower than another module's band, so they take precedence
+# when both match an age. Pregnancy, for example, sits inside the adult range.
+PRIORITY = ["newborn-0-to-2m", "fever-2m-to-5y", "child-5-to-15y", "pregnancy-postpartum", "older-adult", "adult-16y-plus"]
+
+
+def load_registry() -> dict:
+    return json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+
+
+def pick_module(age_months: int, registry: dict | None = None) -> dict | None:
+    """One system, one entry point: choose the band by age, narrow bands first."""
+    registry = registry or load_registry()
+    by_id = {m["id"]: m for m in registry["modules"]}
+    for module_id in PRIORITY:
+        m = by_id.get(module_id)
+        if m and m["age_band"][0] <= age_months <= m["age_band"][1]:
+            return m
+    return None
+
+
+def route(answers: dict) -> dict:
+    """Age in, module out. A band that exists but is not implemented is refused, not approximated."""
+    age = answers.get("age_months")
+    if age is None:
+        return {"decision": "cannot_tell", "reason": "age_missing", "fired": [], "unevaluable": []}
+    chosen = pick_module(int(age))
+    if chosen is None:
+        return {"decision": "refuse_out_of_scope", "reason": "no_band_for_this_age", "route": "escalate", "fired": [], "unevaluable": []}
+    if chosen["status"] != "implemented":
+        return {
+            "decision": "refuse_out_of_scope",
+            "reason": f"band '{chosen['id']}' is declared but not implemented",
+            "band": chosen["label"],
+            "route": "escalate",
+            "fired": [],
+            "unevaluable": [],
+        }
+    result = evaluate(load_module(chosen.get("module_file") or chosen["id"]), answers)
+    result["band"] = chosen["label"]
+    return result
+
+
 if __name__ == "__main__":
     import sys
 
-    module_name = sys.argv[1] if len(sys.argv) > 1 else "imci-2014-fever-2m-to-5y"
-    payload = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
-    print(json.dumps(evaluate(load_module(module_name), payload), indent=2))
+    payload = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
+    print(json.dumps(route(payload), indent=2))
