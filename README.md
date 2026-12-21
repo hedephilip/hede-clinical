@@ -24,14 +24,39 @@ rules/imci-2019-newborn-0-to-2m.json  newborn band, 9 rules
 rules/bec-2018-adult-16y-plus.json   adult band, 6 rules
 rules/registry.json                    the age bands; three are implemented
 engine/engine.py                       deterministic evaluator (Python)
-app/index.html + evaluator.js          offline page, opens with no network
-app/module.js                          generated from the rule file (tools/build_app.py)
+agent/agent.js + index.html            the triage agent: asks, decides, records
+app/index.html + evaluator.js          form-based offline page, opens with no network
+app/data.js                            generated from the rule files (tools/build_app.py)
+app/labels.js                          labels shared by both interfaces
 schema/rule-record.schema.json         shape of a rule record
 audit/provenance-ledger.json           source documents, licence, what was read
+audit/page-hashes.json                 sha256 of every source page at transcription time
 audit/AUDITS.md                        three audit passes, with defects found
+review/Hede_clinical_review_pack.pdf   one page per rule, with sign-off boxes
 tools/overlap_check.py                 flags verbatim overlap with source text
-tests/                                 cases.json, python tests, JS parity runner
+tools/verify_citations.py              fails if a rule drifts from its cited page
+tests/                                 cases, python tests, JS parity, agent tests
 ```
+
+## The agent
+
+`agent/index.html` is the interface the competition entry is about. It is an
+agent, not a form: it reads the age, routes to one band, then chooses which
+question to ask next, weighing each unanswered finding by how serious a rule it
+would unlock. It stops the moment the most severe rule that could still apply is
+settled, so a newborn with no movement is finished on one question.
+
+There is no language model in it. The runtime is offline, and the clinical
+output has to be reproducible from the answers alone. What the agent adds is the
+loop, the stopping rule, and an explicit list of what it refused to decide.
+
+- Free-text age: `5 days`, `2 weeks`, `6 months`, `35 years`, `newborn`.
+- Any question can be answered **Not measured**. That never becomes a normal finding.
+- Unimplemented bands are refused by name, not approximated with another band.
+- Every result can be copied or saved as a plain-text decision record, including
+  the rule IDs, the source page, the licence, and the notes on what was skipped.
+- Demo links: `agent/index.html#age=5days` and `#age=5days&demo=worst`, which
+  fills the most abnormal option to show the fastest emergency path.
 
 `sources/` is not in this repo. The source PDFs are third-party copyrighted documents.
 
@@ -39,18 +64,25 @@ tests/                                 cases.json, python tests, JS parity runne
 
 ```powershell
 python tests\test_engine.py          # 4 tests, 14 cases
-node tests\parity.js                 # Python/JS agreement
+python tests\test_newborn.py         # newborn band
+python tests\test_adult.py           # adult band
+python tests\test_router.py          # age-band routing
+node tests\parity.js                 # 42 cases through the JS evaluator
+node tests\parity_partial.js         # JS vs Python on 1200 partial answer sets
+node tests\test_agent.js             # agent loop, stopping rule, refusals
 python tools\overlap_check.py        # verbatim overlap check against local sources
-python tools\build_app.py            # rebuild app\module.js from the rules
+python tools\verify_citations.py     # every rule still matches its cited page
+python tools\build_app.py            # rebuild app\data.js from the rules
 ```
 
-Open `app/index.html` in Chrome. It works with the network off.
+Open `agent/index.html` for the agent, or `app/index.html` for the form view. Both work with the network off.
 
 ## Engine behaviour
 
 Three outcomes only: **pink** (urgent referral), **yellow** (treat and review), **green** (treat and review), plus two refusals — `cannot_tell` and `refuse_out_of_scope`.
 
 - A missing fact is never read as false.
+- A derived sign is three-valued. It resolves only when the answers so far settle it; until then the rule that needs it is unevaluable, not negative.
 - A more severe rule that cannot be evaluated blocks a milder answer.
 - An age outside the module's band is refused, not answered.
 

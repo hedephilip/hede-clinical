@@ -20,35 +20,58 @@
     return facts[name] !== undefined && facts[name] !== null;
   }
 
+  /* Three-valued logic: a derived sign is resolved only when the answers so far
+     settle it. true/false/undefined, and undefined means "not yet decidable",
+     which makes the rule that depends on it unevaluable rather than false. */
+  function and3(vals) {
+    if (vals.some(function (v) { return v === false; })) return false;
+    if (vals.every(function (v) { return v === true; })) return true;
+    return undefined;
+  }
+  function or3(vals) {
+    if (vals.some(function (v) { return v === true; })) return true;
+    if (vals.every(function (v) { return v === false; })) return false;
+    return undefined;
+  }
+  function triCond(c, e) {
+    if (!present(e, c.fact)) return undefined;
+    return cond(c, e);
+  }
+  function triExpr(expr, e) {
+    const parts = [];
+    if (expr.all) parts.push(and3(expr.all.map(function (c) { return triCond(c, e); })));
+    if (expr.any) parts.push(or3(expr.any.map(function (c) { return triCond(c, e); })));
+    if (!parts.length) return undefined;
+    return and3(parts);
+  }
+
   function withDerived(module, facts) {
     const e = Object.assign({}, facts);
     (module.derived || []).forEach(function (d) {
+      let v;
       if (d.expr) {
-        const expr = d.expr;
-        const conds = [].concat(expr.all || [], expr.any || []);
-        if (!conds.every(function (c) { return present(e, c.fact); })) return;
-        let ok = true;
-        if (expr.all) ok = ok && expr.all.every(function (c) { return cond(c, e); });
-        if (expr.any) ok = ok && expr.any.some(function (c) { return cond(c, e); });
-        e[d.name] = ok;
-        return;
+        v = triExpr(d.expr, e);
+      } else if (d.count_of) {
+        let knownTrue = 0, unknown = 0;
+        d.count_of.forEach(function (n) {
+          if (!present(e, n)) unknown += 1;
+          else if (e[n] === true) knownTrue += 1;
+        });
+        if (knownTrue >= d.at_least) v = true;
+        else if (knownTrue + unknown < d.at_least) v = false;
+        else v = undefined;
+      } else if (d.any_of) {
+        v = or3(d.any_of.map(function (n) { return present(e, n) ? !!e[n] : undefined; }));
       }
-      if (d.count_of) {
-        if (!d.count_of.every(function (n) { return present(e, n); })) return;
-        const found = d.count_of.filter(function (n) { return e[n] === true; }).length;
-        e[d.name] = found >= d.at_least;
-        return;
-      }
-      if (d.any_of) {
-        if (!d.any_of.every(function (n) { return present(e, n); })) return;
-        e[d.name] = d.any_of.some(function (n) { return !!e[n]; });
-      }
+      if (v !== undefined) e[d.name] = v;
     });
     return e;
   }
 
   function fires(rule, facts) {
     const w = rule.when;
+    const conds = [].concat(w.all || [], w.any || []);
+    if (!conds.every(function (c) { return present(facts, c.fact); })) return false;
     if (w.all && !w.all.every(function (c) { return cond(c, facts); })) return false;
     if (w.any && !w.any.some(function (c) { return cond(c, facts); })) return false;
     return true;

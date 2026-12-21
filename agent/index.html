@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hede agent — offline triage</title>
+<style>
+  :root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f2; color: #1c2420; font-size: 15px; line-height: 1.45; }
+  main { max-width: 720px; margin: 0 auto; padding: 18px 14px 40px; }
+  header { display: flex; align-items: baseline; gap: 10px; }
+  h1 { font-size: 19px; margin: 0; }
+  .sub { font-size: 13px; color: #5c665e; }
+  .banner { background: #fdf0e6; border: 1px solid #d98b4a; border-radius: 8px; padding: 9px 12px; font-size: 13px; margin: 12px 0 16px; }
+  #chat { display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .agent { background: #fff; border: 1px solid #dadcd4; border-bottom-left-radius: 4px; }
+  .user { background: #2e5d45; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .who { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #7b8379; margin-bottom: 3px; }
+  .panel { border: 1px solid #dadcd4; border-radius: 12px; background: #fff; padding: 12px 14px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  button { font: inherit; cursor: pointer; border-radius: 9px; }
+  .opt { padding: 11px 15px; border: 1px solid #b9c0b2; background: #f7f9f5; color: #22302a; min-height: 46px; }
+  .opt:hover { background: #e9f0e6; }
+  .opt.skip { border-style: dashed; color: #5c665e; background: #fff; }
+  .go { background: #2e5d45; color: #fff; border: 0; padding: 11px 20px; font-weight: 600; min-height: 46px; }
+  .ghost { background: #e8ebe6; border: 0; color: #26342a; padding: 9px 14px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input[type=number], input[type=text] { padding: 9px 10px; border: 1px solid #c3c7bd; border-radius: 8px; font: inherit; background: #fff; width: 130px; }
+  input[type=text] { width: 190px; }
+  .card { border-radius: 12px; border: 1px solid #dadcd4; background: #fff; padding: 13px 15px; }
+  .pink { border-left: 6px solid #c0392b; }
+  .yellow { border-left: 6px solid #c99a1f; }
+  .green { border-left: 6px solid #2e7d4f; }
+  .grey { border-left: 6px solid #6b7280; }
+  .cls { font-weight: 700; font-size: 16px; }
+  .meta { font-size: 12px; color: #5a635c; margin-top: 6px; }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  pre { background: #f3f4f0; border: 1px solid #dadcd4; border-radius: 8px; padding: 10px; font-size: 11.5px; overflow-x: auto; white-space: pre-wrap; }
+  details { margin-top: 8px; font-size: 12.5px; color: #4a534c; }
+  .route { font-size: 13px; color: #3c4740; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Hede agent</h1>
+    <span class="sub">offline · no network · deterministic</span>
+  </header>
+  <div class="banner"><strong>Not clinically signed off.</strong> Rules transcribed from cited WHO pages by a non-clinician, <code>clinical_signoff: false</code>. Review and demonstration only.</div>
+
+  <div id="chat"></div>
+  <div id="inputArea" style="margin-top:12px"></div>
+</main>
+
+<script src="../app/data.js"></script>
+<script src="../app/labels.js"></script>
+<script src="../app/evaluator.js"></script>
+<script src="agent.js"></script>
+<script>
+(function () {
+  var D = window.HEDE_DATA, EV = window.HedeEvaluator, L = window.HEDE_LABELS;
+  var agent = window.HedeAgent.create({ data: D, ev: EV, labels: L });
+  var chat = document.getElementById("chat");
+  var inputArea = document.getElementById("inputArea");
+
+  function bubble(who, text) {
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    if (who === "agent") {
+      d.innerHTML = "<div class='who'>Hede agent</div>" + text.replace(/[&<>]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; });
+    } else {
+      d.textContent = text;
+    }
+    chat.appendChild(d);
+    d.scrollIntoView({ block: "end" });
+  }
+
+  function clearInput() { inputArea.innerHTML = ""; }
+
+  /* ---- age entry ---- */
+  function askAge() {
+    clearInput();
+    bubble("agent", "How old is the patient? Days, weeks, months or years all work.");
+
+    var panel = document.createElement("div");
+    panel.className = "panel";
+
+    var row = document.createElement("div");
+    row.className = "row";
+
+    var num = document.createElement("input");
+    num.type = "number"; num.min = "0"; num.step = "any"; num.id = "ageNum"; num.placeholder = "age";
+    var unit = document.createElement("select");
+    unit.id = "ageUnit";
+    unit.style.cssText = "padding:9px 10px;border:1px solid #c3c7bd;border-radius:8px;font:inherit;background:#fff";
+    [["days", "days"], ["weeks", "weeks"], ["months", "months"], ["years", "years"]].forEach(function (u) {
+      var o = document.createElement("option"); o.value = u[0]; o.textContent = u[1];
+      if (u[0] === "months") o.selected = true;
+      unit.appendChild(o);
+    });
+
+    var go = document.createElement("button");
+    go.className = "go"; go.type = "button"; go.textContent = "Start";
+
+    var typed = document.createElement("input");
+    typed.type = "text"; typed.id = "ageText"; typed.placeholder = "or type 6 months";
+
+    row.appendChild(num); row.appendChild(unit); row.appendChild(go);
+    panel.appendChild(row);
+
+    var row2 = document.createElement("div");
+    row2.className = "row"; row2.style.marginTop = "8px";
+    row2.appendChild(typed);
+    var typedGo = document.createElement("button");
+    typedGo.className = "ghost"; typedGo.type = "button"; typedGo.textContent = "Use typed age";
+    row2.appendChild(typedGo);
+    panel.appendChild(row2);
+
+    inputArea.appendChild(panel);
+
+    function submitTyped() {
+      var parsed = window.HedeAgent.parseAge(typed.value);
+      if (!parsed) { typed.style.borderColor = "#c0392b"; typed.placeholder = "include a unit, e.g. 5 days"; return; }
+      submitAge(parsed, typed.value.trim());
+    }
+    go.addEventListener("click", function () {
+      var v = parseFloat(num.value);
+      if (isNaN(v)) { num.style.borderColor = "#c0392b"; return; }
+      var u = unit.value;
+      var age;
+      if (u === "days") age = { days: Math.round(v), months: Math.floor(v / 30) };
+      else if (u === "weeks") age = { days: Math.round(v * 7), months: Math.floor(v * 7 / 30) };
+      else if (u === "years") age = { days: Math.round(v * 365), months: Math.round(v * 12) };
+      else age = { days: Math.round(v * 30.44), months: Math.round(v) };
+      submitAge(age, v + " " + u);
+    });
+    typedGo.addEventListener("click", submitTyped);
+    typed.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submitTyped(); } });
+    num.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go.click(); } });
+  }
+
+  function submitAge(age, shown) {
+    bubble("user", shown);
+    clearInput();
+    handle(agent.setAge(age));
+  }
+
+  /* ---- question ---- */
+  function askQuestion(q) {
+    bubble("agent", q.text);
+    clearInput();
+    var panel = document.createElement("div");
+    panel.className = "panel";
+    var note = document.createElement("div");
+    note.style.cssText = "font-size:12px;color:#5c665e;margin-bottom:6px";
+    note.textContent = "Question " + (q.asked + 1) + " · " + q.band;
+    panel.appendChild(note);
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+
+    if (q.options) {
+      q.options.forEach(function (o) {
+        var b = document.createElement("button");
+        b.className = "opt"; b.type = "button"; b.textContent = o.label;
+        b.addEventListener("click", function () {
+          bubble("user", o.label);
+          clearInput();
+          handle(agent.answer(q.fact, o.value));
+        });
+        opts.appendChild(b);
+      });
+      var skip = document.createElement("button");
+      skip.className = "opt skip"; skip.type = "button"; skip.textContent = "Not measured";
+      skip.addEventListener("click", function () {
+        bubble("user", "Not measured");
+        clearInput();
+        handle(agent.answer(q.fact, null));
+      });
+      opts.appendChild(skip);
+      panel.appendChild(opts);
+    } else {
+      var row = document.createElement("div");
+      row.className = "row";
+      var n = document.createElement("input");
+      n.type = "number"; n.min = "0"; n.placeholder = "value";
+      var b2 = document.createElement("button");
+      b2.className = "go"; b2.type = "button"; b2.textContent = "Enter";
+      b2.addEventListener("click", function () {
+        if (n.value === "") { n.style.borderColor = "#c0392b"; return; }
+        bubble("user", n.value);
+        clearInput();
+        handle(agent.answer(q.fact, parseInt(n.value, 10)));
+      });
+      var s2 = document.createElement("button");
+      s2.className = "ghost"; s2.type = "button"; s2.textContent = "Not measured";
+      s2.addEventListener("click", function () {
+        bubble("user", "Not measured");
+        clearInput();
+        handle(agent.answer(q.fact, null));
+      });
+      row.appendChild(n); row.appendChild(b2); row.appendChild(s2);
+      panel.appendChild(row);
+    }
+
+    inputArea.appendChild(panel);
+  }
+
+  /* ---- result ---- */
+  function showResult(r) {
+    clearInput();
+    var wrap = document.createElement("div");
+
+    if (r.kind === "refusal") {
+      var ref = document.createElement("div");
+      ref.className = "card grey";
+      ref.innerHTML = "<div class='cls'>Not answered — referred to a health worker</div>" +
+        "<div class='meta'>" + r.text + " (" + r.reason + ")</div>";
+      wrap.appendChild(ref);
+    } else if (r.decision === "cannot_tell") {
+      var ct = document.createElement("div");
+      ct.className = "card grey";
+      var why = r.reason === "more_severe_rule_unevaluable"
+        ? "A more serious rule could not be checked: " + r.missing.map(function (m) { return m.rule_id; }).join(", ") + "."
+        : (r.reason === "inputs_missing" ? "Some findings were not measured." : "No rule matched the answers given.");
+      ct.innerHTML = "<div class='cls'>Cannot tell from what is here — escalate</div>" +
+        "<div class='meta'>" + why + " A missing answer is never read as a normal finding.</div>" +
+        "<div class='route'>Route: refer to a health worker.</div>";
+      wrap.appendChild(ct);
+    } else {
+      r.classifications.forEach(function (c) {
+        var d = document.createElement("div");
+        d.className = "card " + c.severity;
+        d.style.marginBottom = "10px";
+        var li = c.actions.map(function (a) { return "<li>" + a.replace(/[&<>]/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]; }) + "</li>"; }).join("");
+        d.innerHTML = "<div class='cls'>" + c.classification + "</div>" +
+          "<div class='meta'>" + c.rule_id + " · " + c.source.document + " " + c.source.edition +
+          ", p." + c.source.page + " · " + c.source.row + " · " + c.source.licence + "</div>" +
+          "<ul>" + li + "</ul>";
+        wrap.appendChild(d);
+      });
+      var foot = document.createElement("div");
+      foot.className = "card grey";
+      foot.innerHTML = "<div class='route'>Band: " + r.band + ". Route: " + r.route +
+        ". Asked " + r.answered + " question(s). Rules fired: " + r.fired.join(", ") +
+        ". Clinical sign-off: " + (r.clinical_signoff ? "yes" : "no") + ".</div>";
+      wrap.appendChild(foot);
+    }
+
+    var details = document.createElement("details");
+    var summary = document.createElement("summary");
+    summary.textContent = "How the agent got here (" + (r.trace ? r.trace.length : 0) + " tool calls)";
+    details.appendChild(summary);
+    var pre = document.createElement("pre");
+    pre.textContent = (r.trace || []).map(function (t) {
+      return t.tool + "(" + JSON.stringify(t.args) + ") -> " + JSON.stringify(t.result);
+    }).join("\n");
+    details.appendChild(pre);
+    wrap.appendChild(details);
+
+    if (r.record) {
+      var recD = document.createElement("details");
+      recD.open = true;
+      var recS = document.createElement("summary");
+      recS.textContent = "Decision record";
+      recD.appendChild(recS);
+      var recP = document.createElement("pre");
+      recP.textContent = r.record;
+      recD.appendChild(recP);
+      var btnRow = document.createElement("div");
+      btnRow.className = "row";
+      var copy = document.createElement("button");
+      copy.className = "ghost"; copy.type = "button"; copy.textContent = "Copy record";
+      copy.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(r.record);
+        copy.textContent = "Copied";
+      });
+      var dl = document.createElement("button");
+      dl.className = "ghost"; dl.type = "button"; dl.textContent = "Save as .txt";
+      dl.addEventListener("click", function () {
+        var blob = new Blob([r.record], { type: "text/plain" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "hede-decision-record.txt";
+        a.click();
+      });
+      btnRow.appendChild(copy); btnRow.appendChild(dl);
+      recD.appendChild(btnRow);
+      wrap.appendChild(recD);
+    }
+
+    var bar = document.createElement("div");
+    bar.className = "row";
+    bar.style.marginTop = "10px";
+    var again = document.createElement("button");
+    again.className = "go"; again.type = "button"; again.textContent = "New assessment";
+    again.addEventListener("click", restart);
+    bar.appendChild(again);
+    wrap.appendChild(bar);
+
+    inputArea.appendChild(wrap);
+  }
+
+  function handle(msg) {
+    if (msg.kind === "ask_age") return askAge();
+    if (msg.kind === "question") return askQuestion(msg);
+    if (msg.kind === "result" || msg.kind === "refusal") return showResult(msg);
+  }
+
+  function restart() {
+    chat.innerHTML = "";
+    clearInput();
+    handle(agent.start());
+  }
+
+  restart();
+
+  /* Deep link for demos and screenshots: #age=5days  or  #age=5days&demo=worst
+     demo=worst answers each question with its most abnormal option, which shows
+     how quickly the agent reaches an emergency. Nothing is invented: the same
+     options a user would press are the ones pressed here. */
+  try {
+    var hp = new URLSearchParams(location.hash.replace(/^#/, ""));
+    var ageText = hp.get("age");
+    if (ageText) {
+      var parsed = window.HedeAgent.parseAge(ageText);
+      if (parsed) {
+        bubble("user", ageText.replace(/(\d)([a-z])/i, "$1 $2"));
+        clearInput();
+        var step = agent.setAge(parsed);
+        if (hp.get("demo") === "worst") {
+          document.querySelector(".banner").innerHTML +=
+            "<br><strong>Demo mode.</strong> Answers were filled with the most abnormal option to show the fastest emergency path.";
+          var guard = 0;
+          while (step.kind === "question" && guard < 30) {
+            var opt = step.options[step.options.length - 1];
+            var shown = opt ? opt.label : "1";
+            bubble("user", shown);
+            step = agent.answer(step.fact, opt ? opt.value : 1);
+            guard += 1;
+          }
+        }
+        handle(step);
+      }
+    }
+  } catch (e) { /* no hash support */ }
+})();
+</script>
+</body>
+</html>

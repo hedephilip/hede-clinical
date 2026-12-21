@@ -18,16 +18,140 @@
     "restless_irritable": false
   },
   "cases": [
-    { "name": "healthy newborn", "set": {}, "expect": { "decision": "green", "fired_includes": "IMCI-NB-004" } },
-    { "name": "not feeding well", "set": { "feeding": "not_well" }, "expect": { "decision": "pink", "fired_includes": "IMCI-NB-001" } },
-    { "name": "fast breathing on day 5", "set": { "fast_breathing": true }, "expect": { "decision": "pink", "fired_includes": "IMCI-NB-001" } },
-    { "name": "fast breathing on day 20", "set": { "age_days": 20, "fast_breathing": true }, "expect": { "decision": "yellow", "fired_includes": "IMCI-NB-002" } },
-    { "name": "umbilical pus", "set": { "age_days": 10, "umbilicus_red_or_pus": true }, "expect": { "decision": "yellow", "fired_includes": "IMCI-NB-003" } },
-    { "name": "jaundice in first day", "set": { "jaundice": true, "jaundice_onset": "under_24h" }, "expect": { "decision": "pink", "fired_includes": "IMCI-NB-005" } },
-    { "name": "jaundice after 24 hours", "set": { "jaundice": true, "jaundice_onset": "over_24h" }, "expect": { "decision": "yellow", "fired_includes": "IMCI-NB-006" } },
-    { "name": "quiet jaundice with yellow palms", "set": { "jaundice": true, "jaundice_onset": "over_24h", "palms_soles_yellow": true }, "expect": { "decision": "pink", "fired_includes": "IMCI-NB-005" } },
-    { "name": "severe dehydration", "set": { "diarrhoea": true, "sunken_eyes": true, "skin_pinch": "very_slow" }, "expect": { "decision": "pink", "fired_includes": "IMCI-NB-008" } },
-    { "name": "some dehydration", "set": { "diarrhoea": true, "restless_irritable": true, "sunken_eyes": true, "skin_pinch": "slow" }, "expect": { "decision": "yellow", "fired_includes": "IMCI-NB-009" } },
-    { "name": "diarrhoea with unknown skin pinch", "set": { "diarrhoea": true, "skin_pinch": null }, "expect": { "decision": "cannot_tell", "reason": "more_severe_rule_unevaluable" } }
+    {
+      "name": "healthy newborn",
+      "set": {},
+      "expect": {
+        "decision": "green",
+        "fired_includes": "IMCI-NB-004"
+      }
+    },
+    {
+      "name": "not feeding well",
+      "set": {
+        "feeding": "not_well"
+      },
+      "expect": {
+        "decision": "pink",
+        "fired_includes": "IMCI-NB-001"
+      }
+    },
+    {
+      "name": "fast breathing on day 5",
+      "set": {
+        "fast_breathing": true
+      },
+      "expect": {
+        "decision": "pink",
+        "fired_includes": "IMCI-NB-001"
+      }
+    },
+    {
+      "name": "fast breathing on day 20",
+      "set": {
+        "age_days": 20,
+        "fast_breathing": true
+      },
+      "expect": {
+        "decision": "yellow",
+        "fired_includes": "IMCI-NB-002"
+      }
+    },
+    {
+      "name": "umbilical pus",
+      "set": {
+        "age_days": 10,
+        "umbilicus_red_or_pus": true
+      },
+      "expect": {
+        "decision": "yellow",
+        "fired_includes": "IMCI-NB-003"
+      }
+    },
+    {
+      "name": "jaundice in first day",
+      "set": {
+        "jaundice": true,
+        "jaundice_onset": "under_24h"
+      },
+      "expect": {
+        "decision": "pink",
+        "fired_includes": "IMCI-NB-005"
+      }
+    },
+    {
+      "name": "jaundice after 24 hours",
+      "set": {
+        "jaundice": true,
+        "jaundice_onset": "over_24h"
+      },
+      "expect": {
+        "decision": "yellow",
+        "fired_includes": "IMCI-NB-006"
+      }
+    },
+    {
+      "name": "quiet jaundice with yellow palms",
+      "set": {
+        "jaundice": true,
+        "jaundice_onset": "over_24h",
+        "palms_soles_yellow": true
+      },
+      "expect": {
+        "decision": "pink",
+        "fired_includes": "IMCI-NB-005"
+      }
+    },
+    {
+      "name": "severe dehydration",
+      "set": {
+        "diarrhoea": true,
+        "sunken_eyes": true,
+        "skin_pinch": "very_slow"
+      },
+      "expect": {
+        "decision": "pink",
+        "fired_includes": "IMCI-NB-008"
+      }
+    },
+    {
+      "name": "some dehydration",
+      "set": {
+        "diarrhoea": true,
+        "restless_irritable": true,
+        "sunken_eyes": true,
+        "skin_pinch": "slow"
+      },
+      "expect": {
+        "decision": "yellow",
+        "fired_includes": "IMCI-NB-009"
+      }
+    },
+    {
+      "name": "diarrhoea with unknown skin pinch",
+      "set": {
+        "diarrhoea": true,
+        "skin_pinch": null
+      },
+      "expect": {
+        "decision": "green",
+        "fired_includes": "IMCI-NB-004"
+      },
+      "note": "two of the three dehydration signs are known absent, so the third unknown cannot reach the two-sign threshold; the count is sound"
+    },
+    {
+      "name": "one dehydration sign and one unknown still block",
+      "set": {
+        "diarrhoea": true,
+        "restless_irritable": true,
+        "sunken_eyes": null,
+        "skin_pinch": "normal"
+      },
+      "expect": {
+        "decision": "cannot_tell",
+        "reason": "more_severe_rule_unevaluable"
+      },
+      "note": "restless present, sunken not measured: two signs are still possible"
+    }
   ]
 }

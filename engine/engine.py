@@ -42,29 +42,55 @@ def _eval_condition(cond: dict, facts: dict) -> bool:
     raise ValueError(f"unsupported condition operator: {cond}")
 
 
+def _present(facts: dict, name: str) -> bool:
+    return name in facts and facts[name] is not None
+
+
+def _and3(values: list) -> bool | None:
+    if any(v is False for v in values):
+        return False
+    if all(v is True for v in values):
+        return True
+    return None
+
+
+def _or3(values: list) -> bool | None:
+    if any(v is True for v in values):
+        return True
+    if all(v is False for v in values):
+        return False
+    return None
+
+
 def _with_derived(module: dict, facts: dict) -> dict:
+    """Three-valued: a derived sign is resolved only when the answers so far settle it.
+    None means not yet decidable, which leaves dependent rules unevaluable rather than false."""
     enriched = dict(facts)
     for rule in module.get("derived", []):
+        value = None
         if "expr" in rule:
             expr = rule["expr"]
-            conds = list(expr.get("all", [])) + list(expr.get("any", []))
-            if all(c["fact"] in enriched and enriched[c["fact"]] is not None for c in conds):
-                ok = True
-                if "all" in expr:
-                    ok = ok and all(_eval_condition(c, enriched) for c in expr["all"])
-                if "any" in expr:
-                    ok = ok and any(_eval_condition(c, enriched) for c in expr["any"])
-                enriched[rule["name"]] = ok
-            continue
-        if "count_of" in rule:
+            parts = []
+            if "all" in expr:
+                parts.append(_and3([_eval_condition(c, enriched) if _present(enriched, c["fact"]) else None
+                                    for c in expr["all"]]))
+            if "any" in expr:
+                parts.append(_or3([_eval_condition(c, enriched) if _present(enriched, c["fact"]) else None
+                                   for c in expr["any"]]))
+            value = _and3(parts) if parts else None
+        elif "count_of" in rule:
             names = rule["count_of"]
-            if all(n in enriched and enriched[n] is not None for n in names):
-                found = sum(1 for n in names if enriched[n] is True)
-                enriched[rule["name"]] = found >= rule["at_least"]
-            continue
-        names = rule["any_of"]
-        if all(n in enriched and enriched[n] is not None for n in names):
-            enriched[rule["name"]] = any(bool(enriched[n]) for n in names)
+            known_true = sum(1 for n in names if _present(enriched, n) and enriched[n] is True)
+            unknown = sum(1 for n in names if not _present(enriched, n))
+            if known_true >= rule["at_least"]:
+                value = True
+            elif known_true + unknown < rule["at_least"]:
+                value = False
+        else:
+            names = rule["any_of"]
+            value = _or3([bool(enriched[n]) if _present(enriched, n) else None for n in names])
+        if value is not None:
+            enriched[rule["name"]] = value
     return enriched
 
 
