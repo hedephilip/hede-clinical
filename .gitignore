@@ -1,0 +1,6 @@
+# Source documents are third-party copyrighted material and are not redistributed here.
+sources/
+
+# build artefacts
+__pycache__/
+*.pyc

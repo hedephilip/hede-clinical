@@ -1,0 +1,136 @@
+"""Hede clinical rule engine — deterministic, offline, no model in the decision path.
+
+Input: a module file (rules/*.json) and a dict of facts.
+Output: a decision record. Three possible outcomes only: pink, yellow, green, or an
+explicit refusal ("cannot tell" / "out of scope"). A missing fact never counts as false.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RULES_DIR = ROOT / "rules"
+SEVERITY_RANK = {"pink": 0, "yellow": 1, "green": 2}
+
+
+class OutOfScope(Exception):
+    pass
+
+
+def load_module(name: str) -> dict:
+    return json.loads((RULES_DIR / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def _eval_condition(cond: dict, facts: dict) -> bool:
+    fact = cond["fact"]
+    if fact not in facts or facts[fact] is None:
+        raise KeyError(fact)
+    value = facts[fact]
+    if "is" in cond:
+        return value is cond["is"]
+    if "in" in cond:
+        return value in cond["in"]
+    if "gte" in cond:
+        return value >= cond["gte"]
+    if "lte" in cond:
+        return value <= cond["lte"]
+    raise ValueError(f"unsupported condition operator: {cond}")
+
+
+def _with_derived(module: dict, facts: dict) -> dict:
+    enriched = dict(facts)
+    for rule in module.get("derived", []):
+        names = rule["any_of"]
+        if all(n in enriched and enriched[n] is not None for n in names):
+            enriched[rule["name"]] = any(bool(enriched[n]) for n in names)
+    return enriched
+
+
+def _rule_fires(rule: dict, facts: dict) -> bool:
+    when = rule["when"]
+    if "all" in when and not all(_eval_condition(c, facts) for c in when["all"]):
+        return False
+    if "any" in when and not any(_eval_condition(c, facts) for c in when["any"]):
+        return False
+    return True
+
+
+def _evaluable(rule: dict, facts: dict) -> bool:
+    return all(name in facts and facts[name] is not None for name in rule["requires"])
+
+
+def evaluate(module: dict, answers: dict) -> dict:
+    age = answers.get("age_months")
+    band = module["age_band"]
+    if age is None:
+        return {"decision": "cannot_tell", "reason": "age_missing", "fired": [], "unevaluable": []}
+    if not (band["min_months"] <= age <= band["max_months"]):
+        return {
+            "decision": "refuse_out_of_scope",
+            "reason": f"age {age} months outside this module ({band['min_months']}-{band['max_months']} months)",
+            "fired": [],
+            "unevaluable": [],
+            "route": "escalate",
+        }
+
+    facts = _with_derived(module, answers)
+    fired, unevaluable = [], []
+    for rule in module["rules"]:
+        if not _evaluable(rule, facts):
+            missing = [n for n in rule["requires"] if facts.get(n) is None]
+            unevaluable.append({"rule_id": rule["rule_id"], "missing": missing})
+            continue
+        if _rule_fires(rule, facts):
+            fired.append(rule)
+
+    if not fired:
+        return {
+            "decision": "cannot_tell",
+            "reason": "no_rule_fired" if not unevaluable else "inputs_missing",
+            "fired": [],
+            "unevaluable": unevaluable,
+            "route": "escalate",
+        }
+
+    fired.sort(key=lambda r: (SEVERITY_RANK[r["severity"]], r["rule_id"]))
+    top = fired[0]["severity"]
+
+    # Safety guard: a more severe rule we could not evaluate outranks a milder finding we could.
+    uneval_ids = {u["rule_id"] for u in unevaluable}
+    for rule in module["rules"]:
+        if rule["rule_id"] in uneval_ids and SEVERITY_RANK[rule["severity"]] < SEVERITY_RANK[top]:
+            return {
+                "decision": "cannot_tell",
+                "reason": "more_severe_rule_unevaluable",
+                "blocking": sorted(uneval_ids),
+                "fired": [r["rule_id"] for r in fired],
+                "unevaluable": unevaluable,
+                "route": "escalate",
+            }
+
+    return {
+        "decision": top,
+        "classifications": [
+            {
+                "rule_id": r["rule_id"],
+                "classification": r["classification"],
+                "severity": r["severity"],
+                "actions": r["actions"],
+                "source": r["source"],
+            }
+            for r in fired
+        ],
+        "fired": [r["rule_id"] for r in fired],
+        "unevaluable": unevaluable,
+        "route": "urgent_referral" if top == "pink" else "treat_and_review",
+        "clinical_signoff": all(r["clinical_signoff"] for r in fired),
+    }
+
+
+if __name__ == "__main__":
+    import sys
+
+    module_name = sys.argv[1] if len(sys.argv) > 1 else "imci-2014-fever-2m-to-5y"
+    payload = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+    print(json.dumps(evaluate(load_module(module_name), payload), indent=2))

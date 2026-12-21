@@ -1,0 +1,55 @@
+{
+  "ledger_version": "1.0.0",
+  "note": "One entry per source document. Nothing enters rules/ without an entry here.",
+  "documents": [
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "title": "Integrated Management of Childhood Illness — Chart Booklet",
+      "publisher": "World Health Organization",
+      "edition": "March 2014",
+      "isbn": "978-92-4-150682-3",
+      "url": "https://cdn.who.int/media/docs/default-source/mca-documents/9789241506823_chartbook_eng.pdf",
+      "licence": "World Health Organization 2014 — All rights reserved",
+      "licence_source": "WHO publication page, 'Copyright' field, read 21 Dec 2026",
+      "obtained": "21 Dec 2026",
+      "local_copy": "sources/imci-2014-chartbooklet.pdf",
+      "pages_read": [5, 8, 9],
+      "used_for": ["rules/imci-2014-fever-2m-to-5y.json"],
+      "transcription_method": "facts and decision structure only; wording rewritten",
+      "permission_status": "not sought",
+      "verbatim_reuse": "none permitted without permission"
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "title": "Management of the sick young infant aged up to 2 months: Chart booklet",
+      "publisher": "World Health Organization / UNICEF",
+      "edition": "22 July 2019",
+      "isbn": "978-92-4-151636-5",
+      "url": "https://iris.who.int/server/api/core/bitstreams/e5a2ace4-c5ae-462d-b28c-1ac1d1a351ca/content",
+      "licence": "CC BY-NC-SA 3.0 IGO",
+      "licence_source": "WHO publication page, Copyright icon links to the CC BY-NC-SA 3.0 IGO deed, read 21 Dec 2026",
+      "obtained": "21 Dec 2026",
+      "local_copy": "sources/imci-2019-sick-young-infant.pdf",
+      "pages_read": [],
+      "used_for": [],
+      "note": "Supersedes the 2014 chart booklet for the sick young infant section (stated on the WHO page). Not yet transcribed.",
+      "permission_status": "not required for non-commercial reuse with attribution and share-alike; commercial use needs separate clearance"
+    },
+    {
+      "doc_id": "bec-2018",
+      "title": "WHO-ICRC Basic Emergency Care: approach to the acutely ill and injured",
+      "publisher": "World Health Organization & International Committee of the Red Cross",
+      "edition": "30 October 2018",
+      "isbn": "978-92-4-151308-1",
+      "url": "https://iris.who.int/server/api/core/bitstreams/63432b9f-8808-44c5-9692-cea717c0cbda/content",
+      "licence": "CC BY-NC-SA 3.0 IGO",
+      "licence_source": "WHO publication page, Copyright icon links to the CC BY-NC-SA 3.0 IGO deed, read 21 Dec 2026",
+      "obtained": "21 Dec 2026",
+      "local_copy": "sources/bec-2018.pdf",
+      "pages_read": [],
+      "used_for": [],
+      "note": "Includes a Conflict Related Injury module (primary survey, penetrating, blast, burns) per the WHO page resource list. Not yet transcribed.",
+      "permission_status": "not required for non-commercial reuse with attribution and share-alike; commercial use needs separate clearance"
+    }
+  ]
+}

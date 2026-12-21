@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hede.local/schema/rule-record-1.0.json",
+  "title": "Hede clinical rule record",
+  "description": "One decision rule. Facts and logic only; wording is our own. Every rule cites a source row and a page.",
+  "type": "object",
+  "required": ["rule_id", "module", "title", "severity", "classification", "when", "requires", "actions", "source", "transcription_verified", "clinical_signoff"],
+  "additionalProperties": false,
+  "properties": {
+    "rule_id": { "type": "string", "pattern": "^[A-Z0-9]+-[A-Z0-9]+-[0-9]{3}$" },
+    "module": { "type": "string" },
+    "title": { "type": "string", "description": "Our own wording, not the source's." },
+    "severity": { "enum": ["pink", "yellow", "green"] },
+    "classification": { "type": "string" },
+    "when": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "all": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
+        "any": { "type": "array", "items": { "$ref": "#/$defs/condition" } }
+      },
+      "anyOf": [{ "required": ["all"] }, { "required": ["any"] }]
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Facts that must be present for this rule to be evaluable. A missing fact makes the rule unevaluable, not false."
+    },
+    "actions": { "type": "array", "items": { "type": "string" } },
+    "source": {
+      "type": "object",
+      "required": ["document", "edition", "page", "row"],
+      "additionalProperties": false,
+      "properties": {
+        "document": { "type": "string" },
+        "edition": { "type": "string" },
+        "isbn": { "type": "string" },
+        "page": { "type": "integer", "minimum": 1 },
+        "row": { "type": "string" },
+        "licence": { "type": "string" }
+      }
+    },
+    "transcription_verified": { "type": "boolean", "description": "Checked against the page text." },
+    "clinical_signoff": { "type": "boolean", "description": "Signed off by a named clinician. Rules with false may be shown but never used to advise." },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "condition": {
+      "type": "object",
+      "required": ["fact"],
+      "additionalProperties": false,
+      "properties": {
+        "fact": { "type": "string" },
+        "is": { "type": "boolean" },
+        "in": { "type": "array" },
+        "gte": { "type": "number" },
+        "lte": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hede — fever triage, child 2 months to 5 years</title>
+<style>
+  :root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0; background: #f4f5f2; color: #1c2420; font-size: 15px; line-height: 1.45; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .banner { background: #fdf0e6; border: 1px solid #d98b4a; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 12px 0 18px; }
+  fieldset { border: 1px solid #d7d9d2; border-radius: 10px; background: #fff; margin: 0 0 14px; padding: 10px 14px 14px; }
+  legend { font-weight: 600; font-size: 13px; padding: 0 6px; color: #46514a; }
+  label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; }
+  label span { flex: 1; }
+  input[type=number], select { padding: 6px 8px; border: 1px solid #c3c7bd; border-radius: 6px; font: inherit; background: #fff; }
+  .row { display: flex; gap: 10px; align-items: center; padding: 5px 0; }
+  button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 0; background: #2e5d45; color: #fff; cursor: pointer; }
+  #result { margin-top: 18px; }
+  .card { border-radius: 10px; border: 1px solid #d7d9d2; background: #fff; padding: 14px 16px; margin-bottom: 12px; }
+  .pink { border-left: 6px solid #c0392b; }
+  .yellow { border-left: 6px solid #c99a1f; }
+  .green { border-left: 6px solid #2e7d4f; }
+  .grey { border-left: 6px solid #6b7280; }
+  .cls { font-weight: 700; font-size: 16px; }
+  .meta { font-size: 12px; color: #5a635c; margin-top: 6px; }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  .route { font-size: 13px; color: #3c4740; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hede — fever triage</h1>
+  <div>Child aged 2 months to under 5 years. Works offline. No network requests.</div>
+  <div class="banner"><strong>Not clinically signed off.</strong> Rules transcribed from the WHO IMCI chart booklet (2014), page 8, by a non-clinician. Every rule carries <code>clinical_signoff: false</code>. Use for review and demonstration only.</div>
+
+  <form id="f">
+    <fieldset>
+      <legend>Age</legend>
+      <div class="row"><label for="age" style="padding:0"><span>Age in months</span></label>
+        <input id="age" type="number" min="0" max="120" value="30" style="width:90px"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>General danger signs</legend>
+      <label><input type="checkbox" id="unable_to_drink"><span>Not able to drink or breastfeed</span></label>
+      <label><input type="checkbox" id="vomits_everything"><span>Vomits everything</span></label>
+      <label><input type="checkbox" id="had_convulsions"><span>Convulsions at any point</span></label>
+      <label><input type="checkbox" id="lethargic_or_unconscious"><span>Lethargic or unconscious</span></label>
+      <label><input type="checkbox" id="convulsing_now"><span>Convulsing now</span></label>
+      <label><input type="checkbox" id="stiff_neck"><span>Stiff neck</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Measles</legend>
+      <label><input type="checkbox" id="measles_recent"><span>Measles now, or within the last 3 months</span></label>
+      <label><input type="checkbox" id="mouth_ulcers"><span>Mouth ulcers</span></label>
+      <label><input type="checkbox" id="deep_extensive_mouth_ulcers"><span>Mouth ulcers deep or extensive</span></label>
+      <label><input type="checkbox" id="pus_from_eye"><span>Pus draining from the eye</span></label>
+      <label><input type="checkbox" id="corneal_clouding"><span>Clouding of the cornea</span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Malaria</legend>
+      <div class="row"><label for="malaria_risk" style="padding:0"><span>Malaria risk in this setting</span></label>
+        <select id="malaria_risk"><option value="high">high</option><option value="low">low</option><option value="none">none</option></select></div>
+      <div class="row"><label for="malaria_test" style="padding:0"><span>Malaria test result</span></label>
+        <select id="malaria_test"><option value="positive">positive</option><option value="negative" selected>negative</option><option value="unavailable">not available</option></select></div>
+      <label><input type="checkbox" id="other_bacterial_cause" checked><span>Another bacterial cause of fever is present</span></label>
+    </fieldset>
+
+    <button type="button" id="go">Evaluate</button>
+  </form>
+
+  <div id="result"></div>
+</main>
+
+<script src="module.js"></script>
+<script src="evaluator.js"></script>
+<script>
+(function () {
+  var bools = ["unable_to_drink","vomits_everything","had_convulsions","lethargic_or_unconscious",
+               "convulsing_now","stiff_neck","measles_recent","mouth_ulcers",
+               "deep_extensive_mouth_ulcers","pus_from_eye","corneal_clouding","other_bacterial_cause"];
+  function val(id) { return document.getElementById(id).checked; }
+  function collect() {
+    var a = { age_months: parseInt(document.getElementById("age").value, 10), fever: true,
+              malaria_risk: document.getElementById("malaria_risk").value,
+              malaria_test: document.getElementById("malaria_test").value };
+    bools.forEach(function (b) { a[b] = val(b); });
+    return a;
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+  function render(res) {
+    var host = document.getElementById("result");
+    host.innerHTML = "";
+    if (res.decision === "cannot_tell" || res.decision === "refuse_out_of_scope") {
+      var d = document.createElement("div");
+      d.className = "card grey";
+      d.innerHTML = "<div class='cls'>Cannot tell from what is here — escalate</div>" +
+        "<div class='meta'>" + esc(res.reason || "") + "</div>" +
+        "<div class='route'>Route: refer to a health worker. A missing answer is never read as a normal finding.</div>";
+      host.appendChild(d);
+      return;
+    }
+    res.classifications.forEach(function (c) {
+      var d = document.createElement("div");
+      d.className = "card " + c.severity;
+      var li = c.actions.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("");
+      d.innerHTML = "<div class='cls'>" + esc(c.classification) + "</div>" +
+        "<div class='meta'>" + esc(c.rule_id) + " · " + esc(c.source.document) + " " + esc(c.source.edition) +
+        ", p." + c.source.page + " · " + esc(c.source.row) + " · licence: " + esc(c.source.licence) + "</div>" +
+        "<ul>" + li + "</ul>";
+      host.appendChild(d);
+    });
+    var foot = document.createElement("div");
+    foot.className = "card grey";
+    foot.innerHTML = "<div class='route'>Route: " + esc(res.route) + ". Rules fired: " + esc(res.fired.join(", ")) +
+      ". Clinical sign-off: " + (res.clinical_signoff ? "yes" : "no") + ".</div>";
+    host.appendChild(foot);
+  }
+  document.getElementById("go").addEventListener("click", function () {
+    render(window.HedeEvaluator.evaluate(window.HEDE_MODULE, collect()));
+  });
+  render(window.HedeEvaluator.evaluate(window.HEDE_MODULE, collect()));
+})();
+</script>
+</body>
+</html>
