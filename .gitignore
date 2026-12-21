@@ -4,3 +4,5 @@ sources/
 # build artefacts
 __pycache__/
 *.pyc
+
+deck/preview-*/
