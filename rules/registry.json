@@ -2,7 +2,7 @@
   "registry_version": "1.0.0",
   "note": "Every module the engine can route to. Only 'implemented' modules may return an advice decision.",
   "modules": [
-    { "id": "newborn-0-to-2m", "label": "Birth up to 2 months", "age_band": [0, 1], "status": "not_implemented", "source_planned": "imci-2019-sick-young-infant" },
+    { "id": "newborn-0-to-2m", "label": "Birth up to 2 months", "age_band": [0, 1], "status": "implemented", "source_used": "imci-2019-sick-young-infant", "module_file": "imci-2019-newborn-0-to-2m", "rules": 9 },
     { "id": "fever-2m-to-5y", "label": "Fever, 2 months to under 5 years", "age_band": [2, 59], "status": "implemented", "source_used": "imci-2014-chartbooklet", "module_file": "imci-2014-fever-2m-to-5y", "rules": 10 },
     { "id": "child-5-to-15y", "label": "Child and adolescent 5 to 15 years", "age_band": [60, 191], "status": "not_implemented" },
     { "id": "adult-16y-plus", "label": "Adult 16 years and over", "age_band": [192, 1200], "status": "not_implemented" },

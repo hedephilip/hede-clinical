@@ -28,19 +28,40 @@ def _eval_condition(cond: dict, facts: dict) -> bool:
         raise KeyError(fact)
     value = facts[fact]
     if "is" in cond:
-        return value is cond["is"]
+        return value == cond["is"]
     if "in" in cond:
         return value in cond["in"]
     if "gte" in cond:
         return value >= cond["gte"]
     if "lte" in cond:
         return value <= cond["lte"]
+    if "lt" in cond:
+        return value < cond["lt"]
+    if "gt" in cond:
+        return value > cond["gt"]
     raise ValueError(f"unsupported condition operator: {cond}")
 
 
 def _with_derived(module: dict, facts: dict) -> dict:
     enriched = dict(facts)
     for rule in module.get("derived", []):
+        if "expr" in rule:
+            expr = rule["expr"]
+            conds = list(expr.get("all", [])) + list(expr.get("any", []))
+            if all(c["fact"] in enriched and enriched[c["fact"]] is not None for c in conds):
+                ok = True
+                if "all" in expr:
+                    ok = ok and all(_eval_condition(c, enriched) for c in expr["all"])
+                if "any" in expr:
+                    ok = ok and any(_eval_condition(c, enriched) for c in expr["any"])
+                enriched[rule["name"]] = ok
+            continue
+        if "count_of" in rule:
+            names = rule["count_of"]
+            if all(n in enriched and enriched[n] is not None for n in names):
+                found = sum(1 for n in names if enriched[n] is True)
+                enriched[rule["name"]] = found >= rule["at_least"]
+            continue
         names = rule["any_of"]
         if all(n in enriched and enriched[n] is not None for n in names):
             enriched[rule["name"]] = any(bool(enriched[n]) for n in names)
@@ -61,18 +82,28 @@ def _evaluable(rule: dict, facts: dict) -> bool:
 
 
 def evaluate(module: dict, answers: dict) -> dict:
-    age = answers.get("age_months")
     band = module["age_band"]
-    if age is None:
-        return {"decision": "cannot_tell", "reason": "age_missing", "fired": [], "unevaluable": []}
-    if not (band["min_months"] <= age <= band["max_months"]):
-        return {
-            "decision": "refuse_out_of_scope",
-            "reason": f"age {age} months outside this module ({band['min_months']}-{band['max_months']} months)",
-            "fired": [],
-            "unevaluable": [],
-            "route": "escalate",
-        }
+    band_days = module.get("age_band_days")
+    if band_days:
+        age = answers.get("age_days")
+        if age is None:
+            return {"decision": "cannot_tell", "reason": "age_missing", "fired": [], "unevaluable": []}
+        if not (band_days["min_days"] <= age <= band_days["max_days"]):
+            return {
+                "decision": "refuse_out_of_scope",
+                "reason": f"age {age} days outside this module ({band_days['min_days']}-{band_days['max_days']} days)",
+                "fired": [], "unevaluable": [], "route": "escalate",
+            }
+    else:
+        age = answers.get("age_months")
+        if age is None:
+            return {"decision": "cannot_tell", "reason": "age_missing", "fired": [], "unevaluable": []}
+        if not (band["min_months"] <= age <= band["max_months"]):
+            return {
+                "decision": "refuse_out_of_scope",
+                "reason": f"age {age} months outside this module ({band['min_months']}-{band['max_months']} months)",
+                "fired": [], "unevaluable": [], "route": "escalate",
+            }
 
     facts = _with_derived(module, answers)
     fired, unevaluable = [], []
@@ -153,6 +184,8 @@ def pick_module(age_months: int, registry: dict | None = None) -> dict | None:
 def route(answers: dict) -> dict:
     """Age in, module out. A band that exists but is not implemented is refused, not approximated."""
     age = answers.get("age_months")
+    if age is None and answers.get("age_days") is not None:
+        age = int(answers["age_days"]) // 30
     if age is None:
         return {"decision": "cannot_tell", "reason": "age_missing", "fired": [], "unevaluable": []}
     chosen = pick_module(int(age))

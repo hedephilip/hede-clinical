@@ -11,42 +11,42 @@ import engine  # noqa: E402
 class TestRouter(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.base = json.loads((ROOT / "tests" / "cases.json").read_text(encoding="utf-8"))["base"]
+        cls.fever = json.loads((ROOT / "tests" / "cases.json").read_text(encoding="utf-8"))["base"]
+        cls.newborn = json.loads((ROOT / "tests" / "cases-newborn.json").read_text(encoding="utf-8"))["base"]
         cls.registry = engine.load_registry()
 
-    def answers(self, age):
-        a = dict(self.base)
-        a["age_months"] = age
-        return a
-
-    def test_implemented_band_routes_and_answers(self):
-        res = engine.route(self.answers(30))
+    def test_age_30_routes_to_fever_band(self):
+        a = dict(self.fever); a["age_months"] = 30
+        res = engine.route(a)
         self.assertEqual(res["decision"], "green")
-        self.assertIn("2 months", res["band"])
+        self.assertIn("Fever", res["band"])
 
-    def test_newborn_band_is_refused_not_approximated(self):
-        res = engine.route(self.answers(1))
-        self.assertEqual(res["decision"], "refuse_out_of_scope")
-        self.assertIn("newborn", res["reason"])
+    def test_age_one_month_routes_to_newborn_band(self):
+        res = engine.route(dict(self.newborn))
+        self.assertEqual(res["decision"], "green")
+        self.assertIn("Birth", res["band"])
 
     def test_unimplemented_bands_are_refused(self):
         for age in (72, 300, 800):
             with self.subTest(age=age):
-                res = engine.route(self.answers(age))
+                a = dict(self.fever); a["age_months"] = age
+                res = engine.route(a)
                 self.assertEqual(res["decision"], "refuse_out_of_scope")
                 self.assertIn("not implemented", res["reason"])
 
+    def test_newborn_signs_do_not_leak_into_the_fever_band(self):
+        # A one-month-old given only fever-module answers must not receive a fever answer.
+        a = dict(self.fever); a["age_months"] = 1
+        res = engine.route(a)
+        self.assertNotEqual(res["decision"], "green")
+
     def test_every_band_in_registry_is_reachable(self):
-        bands = engine.load_registry()["modules"]
-        for m in bands:
-            lo, hi = m["age_band"]
+        for m in self.registry["modules"]:
             with self.subTest(band=m["id"]):
-                picked = engine.pick_module(lo, self.registry)
-                self.assertIsNotNone(picked)
+                self.assertIsNotNone(engine.pick_module(m["age_band"][0], self.registry))
 
     def test_missing_age(self):
-        a = dict(self.base)
-        a.pop("age_months", None)
+        a = dict(self.fever); a.pop("age_months", None)
         self.assertEqual(engine.route(a)["decision"], "cannot_tell")
 
 

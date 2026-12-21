@@ -1,0 +1,634 @@
+{
+  "module": "newborn-0-to-2m",
+  "version": "0.1.0",
+  "age_band": {
+    "min_months": 0,
+    "max_months": 1
+  },
+  "age_band_days": {
+    "min_days": 0,
+    "max_days": 59
+  },
+  "source_document": {
+    "document": "Young infant chart booklet (IMCI update)",
+    "edition": "22 July 2019",
+    "isbn": "978-92-4-151636-5",
+    "licence": "CC BY-NC-SA 3.0 IGO",
+    "note": "Decision structure transcribed from the chart pages; wording is ours. See audit/provenance-ledger.json."
+  },
+  "facts": [
+    {
+      "name": "age_days",
+      "type": "integer",
+      "required": true
+    },
+    {
+      "name": "feeding",
+      "type": "enum",
+      "values": [
+        "ok",
+        "not_well",
+        "not_able"
+      ],
+      "required": true
+    },
+    {
+      "name": "convulsions",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "severe_chest_indrawing",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "temperature",
+      "type": "enum",
+      "values": [
+        "normal",
+        "high",
+        "low"
+      ],
+      "required": true
+    },
+    {
+      "name": "movement",
+      "type": "enum",
+      "values": [
+        "normal",
+        "only_when_stimulated",
+        "none"
+      ],
+      "required": true
+    },
+    {
+      "name": "fast_breathing",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "umbilicus_red_or_pus",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "skin_pustules",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "jaundice",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "jaundice_onset",
+      "type": "enum",
+      "values": [
+        "none",
+        "under_24h",
+        "over_24h"
+      ],
+      "required": true
+    },
+    {
+      "name": "palms_soles_yellow",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "diarrhoea",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "name": "sunken_eyes",
+      "type": "boolean",
+      "required": false
+    },
+    {
+      "name": "skin_pinch",
+      "type": "enum",
+      "values": [
+        "normal",
+        "slow",
+        "very_slow"
+      ],
+      "required": false
+    },
+    {
+      "name": "restless_irritable",
+      "type": "boolean",
+      "required": false
+    }
+  ],
+  "derived": [
+    {
+      "name": "fb_lt7",
+      "expr": {
+        "all": [
+          {
+            "fact": "fast_breathing",
+            "is": true
+          },
+          {
+            "fact": "age_days",
+            "lt": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "fb_7plus",
+      "expr": {
+        "all": [
+          {
+            "fact": "fast_breathing",
+            "is": true
+          },
+          {
+            "fact": "age_days",
+            "gte": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "psbi_signs",
+      "expr": {
+        "any": [
+          {
+            "fact": "feeding",
+            "in": [
+              "not_able",
+              "not_well"
+            ]
+          },
+          {
+            "fact": "convulsions",
+            "is": true
+          },
+          {
+            "fact": "severe_chest_indrawing",
+            "is": true
+          },
+          {
+            "fact": "temperature",
+            "in": [
+              "high",
+              "low"
+            ]
+          },
+          {
+            "fact": "movement",
+            "in": [
+              "only_when_stimulated",
+              "none"
+            ]
+          },
+          {
+            "fact": "fb_lt7",
+            "is": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "local_signs",
+      "expr": {
+        "any": [
+          {
+            "fact": "umbilicus_red_or_pus",
+            "is": true
+          },
+          {
+            "fact": "skin_pustules",
+            "is": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "movement_abnormal",
+      "expr": {
+        "any": [
+          {
+            "fact": "movement",
+            "is": "only_when_stimulated"
+          },
+          {
+            "fact": "movement",
+            "is": "none"
+          }
+        ]
+      }
+    },
+    {
+      "name": "skin_pinch_very_slow",
+      "expr": {
+        "all": [
+          {
+            "fact": "skin_pinch",
+            "is": "very_slow"
+          }
+        ]
+      }
+    },
+    {
+      "name": "skin_pinch_slow",
+      "expr": {
+        "all": [
+          {
+            "fact": "skin_pinch",
+            "is": "slow"
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe_dehydration_two",
+      "count_of": [
+        "movement_abnormal",
+        "sunken_eyes",
+        "skin_pinch_very_slow"
+      ],
+      "at_least": 2
+    },
+    {
+      "name": "some_dehydration_two",
+      "count_of": [
+        "restless_irritable",
+        "sunken_eyes",
+        "skin_pinch_slow"
+      ],
+      "at_least": 2
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "IMCI-NB-001",
+      "module": "newborn-0-to-2m",
+      "title": "Any sign of possible serious bacterial infection",
+      "severity": "pink",
+      "classification": "Serious bacterial infection or very severe disease",
+      "when": {
+        "all": [
+          {
+            "fact": "psbi_signs",
+            "is": true
+          }
+        ]
+      },
+      "requires": [
+        "psbi_signs"
+      ],
+      "actions": [
+        "Give the first dose of intramuscular antibiotics",
+        "Treat to prevent low blood sugar",
+        "Keep the infant warm during transfer",
+        "Refer urgently to hospital",
+        "If referral is refused or impossible, treat locally and refer once it becomes possible"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 5,
+        "row": "chart 1, PSBI row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "IMCI-NB-002",
+      "module": "newborn-0-to-2m",
+      "title": "Fast breathing from day 7, no other danger sign",
+      "severity": "yellow",
+      "classification": "PNEUMONIA",
+      "when": {
+        "all": [
+          {
+            "fact": "fb_7plus",
+            "is": true
+          },
+          {
+            "fact": "psbi_signs",
+            "is": false
+          }
+        ]
+      },
+      "requires": [
+        "fb_7plus",
+        "psbi_signs"
+      ],
+      "actions": [
+        "Give oral amoxicillin for 7 days",
+        "Explain home care",
+        "Review in 3 days"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 5,
+        "row": "chart 1, pneumonia row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "IMCI-NB-003",
+      "module": "newborn-0-to-2m",
+      "title": "Umbilical or skin infection without a general danger sign",
+      "severity": "yellow",
+      "classification": "LOCAL BACTERIAL INFECTION",
+      "when": {
+        "all": [
+          {
+            "fact": "local_signs",
+            "is": true
+          },
+          {
+            "fact": "psbi_signs",
+            "is": false
+          },
+          {
+            "fact": "fb_7plus",
+            "is": false
+          }
+        ]
+      },
+      "requires": [
+        "local_signs",
+        "psbi_signs",
+        "fb_7plus"
+      ],
+      "actions": [
+        "Give amoxicillin for 5 days",
+        "Show the carer how to treat the local infection at home",
+        "Review in 2 days"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 5,
+        "row": "chart 1, local bacterial infection row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "IMCI-NB-004",
+      "module": "newborn-0-to-2m",
+      "title": "No sign of infection",
+      "severity": "green",
+      "classification": "INFECTION UNLIKELY",
+      "when": {
+        "all": [
+          {
+            "fact": "psbi_signs",
+            "is": false
+          },
+          {
+            "fact": "fb_7plus",
+            "is": false
+          },
+          {
+            "fact": "local_signs",
+            "is": false
+          }
+        ]
+      },
+      "requires": [
+        "psbi_signs",
+        "fb_7plus",
+        "local_signs"
+      ],
+      "actions": [
+        "Explain home care to the carer"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 5,
+        "row": "chart 1, infection unlikely row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "IMCI-NB-005",
+      "module": "newborn-0-to-2m",
+      "title": "Jaundice in the first day, or palms and soles yellow",
+      "severity": "pink",
+      "classification": "SEVERE JAUNDICE",
+      "when": {
+        "all": [
+          {
+            "fact": "jaundice",
+            "is": true
+          }
+        ],
+        "any": [
+          {
+            "fact": "jaundice_onset",
+            "in": [
+              "under_24h"
+            ]
+          },
+          {
+            "fact": "palms_soles_yellow",
+            "is": true
+          }
+        ]
+      },
+      "requires": [
+        "jaundice",
+        "jaundice_onset",
+        "palms_soles_yellow"
+      ],
+      "actions": [
+        "Treat to prevent low blood sugar",
+        "Keep the infant warm during transfer",
+        "Refer urgently to hospital"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 6,
+        "row": "chart 2, severe jaundice row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "IMCI-NB-006",
+      "module": "newborn-0-to-2m",
+      "title": "Jaundice after 24 hours, palms and soles not yellow",
+      "severity": "yellow",
+      "classification": "JAUNDICE",
+      "when": {
+        "all": [
+          {
+            "fact": "jaundice",
+            "is": true
+          },
+          {
+            "fact": "jaundice_onset",
+            "in": [
+              "over_24h"
+            ]
+          },
+          {
+            "fact": "palms_soles_yellow",
+            "is": false
+          }
+        ]
+      },
+      "requires": [
+        "jaundice",
+        "jaundice_onset",
+        "palms_soles_yellow"
+      ],
+      "actions": [
+        "Explain home care",
+        "Tell the carer to return immediately if palms or soles turn yellow",
+        "If older than 3 weeks, refer to hospital for assessment",
+        "Review in 1 day"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 6,
+        "row": "chart 2, jaundice row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "IMCI-NB-007",
+      "module": "newborn-0-to-2m",
+      "title": "No jaundice",
+      "severity": "green",
+      "classification": "NO JAUNDICE",
+      "when": {
+        "all": [
+          {
+            "fact": "jaundice",
+            "is": false
+          }
+        ]
+      },
+      "requires": [
+        "jaundice"
+      ],
+      "actions": [
+        "Explain home care to the carer"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 6,
+        "row": "chart 2, no jaundice row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "IMCI-NB-008",
+      "module": "newborn-0-to-2m",
+      "title": "Diarrhoea with two signs of severe dehydration",
+      "severity": "pink",
+      "classification": "SEVERE DEHYDRATION",
+      "when": {
+        "all": [
+          {
+            "fact": "diarrhoea",
+            "is": true
+          },
+          {
+            "fact": "severe_dehydration_two",
+            "is": true
+          }
+        ]
+      },
+      "requires": [
+        "diarrhoea",
+        "severe_dehydration_two"
+      ],
+      "actions": [
+        "Where no other severe classification is present, give Plan C fluids",
+        "Where another severe classification is present, refer urgently and give frequent oral rehydration sips during transfer",
+        "Tell the carer to keep breastfeeding",
+        "Keep the infant warm during transfer"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 7,
+        "row": "chart 3, severe dehydration row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    },
+    {
+      "rule_id": "IMCI-NB-009",
+      "module": "newborn-0-to-2m",
+      "title": "Diarrhoea with two signs of some dehydration",
+      "severity": "yellow",
+      "classification": "SOME DEHYDRATION",
+      "when": {
+        "all": [
+          {
+            "fact": "diarrhoea",
+            "is": true
+          },
+          {
+            "fact": "some_dehydration_two",
+            "is": true
+          },
+          {
+            "fact": "severe_dehydration_two",
+            "is": false
+          }
+        ]
+      },
+      "requires": [
+        "diarrhoea",
+        "some_dehydration_two",
+        "severe_dehydration_two"
+      ],
+      "actions": [
+        "Give Plan B fluids and keep breastfeeding",
+        "Where another severe classification is present, refer urgently with oral rehydration sips during transfer",
+        "Tell the carer which signs mean return at once",
+        "Review in 2 days if no improvement"
+      ],
+      "source": {
+        "document": "WHO/UNICEF young infant chart booklet",
+        "edition": "2019",
+        "isbn": "978-92-4-151636-5",
+        "page": 7,
+        "row": "chart 3, some dehydration row",
+        "licence": "CC BY-NC-SA 3.0 IGO"
+      },
+      "transcription_verified": true,
+      "clinical_signoff": false
+    }
+  ]
+}
