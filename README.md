@@ -22,8 +22,7 @@ Three age bands of an age-banded triage system. Deterministic rules, cited to a 
 rules/imci-2014-fever-2m-to-5y.json   fever band, 10 rules
 rules/imci-2019-newborn-0-to-2m.json  newborn band, 9 rules
 rules/bec-2018-adult-16y-plus.json   adult band, 6 rules
-rules/imci-2019-newborn-0-to-2m.json  newborn band, 9 rules
-rules/registry.json                    the six age bands; two are implemented
+rules/registry.json                    the age bands; three are implemented
 engine/engine.py                       deterministic evaluator (Python)
 app/index.html + evaluator.js          offline page, opens with no network
 app/module.js                          generated from the rule file (tools/build_app.py)
