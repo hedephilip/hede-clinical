@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hede — fever triage, child 2 months to 5 years</title>
+<title>Hede — offline clinical triage</title>
 <style>
   :root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   body { margin: 0; background: #f4f5f2; color: #1c2420; font-size: 15px; line-height: 1.45; }
-  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
   h1 { font-size: 20px; margin: 0 0 4px; }
-  .banner { background: #fdf0e6; border: 1px solid #d98b4a; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 12px 0 18px; }
+  .banner { background: #fdf0e6; border: 1px solid #d98b4a; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 12px 0 16px; }
   fieldset { border: 1px solid #d7d9d2; border-radius: 10px; background: #fff; margin: 0 0 14px; padding: 10px 14px 14px; }
   legend { font-weight: 600; font-size: 13px; padding: 0 6px; color: #46514a; }
   label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; }
   label span { flex: 1; }
-  input[type=number], select { padding: 6px 8px; border: 1px solid #c3c7bd; border-radius: 6px; font: inherit; background: #fff; }
-  .row { display: flex; gap: 10px; align-items: center; padding: 5px 0; }
+  input[type=number], select { padding: 6px 8px; border: 1px solid #c3c7bd; border-radius: 6px; font: inherit; background: #fff; max-width: 100%; }
+  .row { display: flex; gap: 10px; align-items: center; padding: 6px 0; flex-wrap: wrap; }
+  .row label { padding: 0; flex: 1 1 240px; }
+  .row select, .row input[type=number] { flex: 0 0 auto; }
   button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 0; background: #2e5d45; color: #fff; cursor: pointer; }
-  #result { margin-top: 18px; }
+  button.ghost { background: #e6ebe5; color: #24352a; font-weight: 500; padding: 6px 12px; }
+  .band { font-size: 13px; color: #46514a; margin: 10px 0 12px; }
+  .band strong { color: #1c2420; }
+  #result { margin-top: 16px; }
   .card { border-radius: 10px; border: 1px solid #d7d9d2; background: #fff; padding: 14px 16px; margin-bottom: 12px; }
   .pink { border-left: 6px solid #c0392b; }
   .yellow { border-left: 6px solid #c99a1f; }
@@ -27,71 +32,199 @@
   .meta { font-size: 12px; color: #5a635c; margin-top: 6px; }
   ul { margin: 8px 0 0; padding-left: 20px; }
   .route { font-size: 13px; color: #3c4740; margin-top: 8px; }
+  .hidden { display: none; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Hede — fever triage</h1>
-  <div>Child aged 2 months to under 5 years. Works offline. No network requests.</div>
-  <div class="banner"><strong>Not clinically signed off.</strong> Rules transcribed from the WHO IMCI chart booklet (2014), page 8, by a non-clinician. Every rule carries <code>clinical_signoff: false</code>. Use for review and demonstration only.</div>
+  <h1>Hede — offline clinical triage</h1>
+  <div>Newborn, child, adult. Works offline. No network requests.</div>
+  <div class="banner"><strong>Not clinically signed off.</strong> Rules transcribed from cited WHO pages by a non-clinician. Every rule carries <code>clinical_signoff: false</code>. Use for review and demonstration only.</div>
 
-  <form id="f">
-    <fieldset>
-      <legend>Age</legend>
-      <div class="row"><label for="age" style="padding:0"><span>Age in months</span></label>
-        <input id="age" type="number" min="0" max="120" value="30" style="width:90px"></div>
-    </fieldset>
+  <fieldset>
+    <legend>Age</legend>
+    <div class="row">
+      <label for="ageVal"><span>Age</span></label>
+      <input id="ageVal" type="number" min="0" value="30" style="width:96px">
+      <select id="ageUnit">
+        <option value="days">days</option>
+        <option value="months" selected>months</option>
+        <option value="years">years</option>
+      </select>
+    </div>
+    <div class="band" id="bandInfo">Enter an age to choose the band.</div>
+  </fieldset>
 
-    <fieldset>
-      <legend>General danger signs</legend>
-      <label><input type="checkbox" id="unable_to_drink"><span>Not able to drink or breastfeed</span></label>
-      <label><input type="checkbox" id="vomits_everything"><span>Vomits everything</span></label>
-      <label><input type="checkbox" id="had_convulsions"><span>Convulsions at any point</span></label>
-      <label><input type="checkbox" id="lethargic_or_unconscious"><span>Lethargic or unconscious</span></label>
-      <label><input type="checkbox" id="convulsing_now"><span>Convulsing now</span></label>
-      <label><input type="checkbox" id="stiff_neck"><span>Stiff neck</span></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Measles</legend>
-      <label><input type="checkbox" id="measles_recent"><span>Measles now, or within the last 3 months</span></label>
-      <label><input type="checkbox" id="mouth_ulcers"><span>Mouth ulcers</span></label>
-      <label><input type="checkbox" id="deep_extensive_mouth_ulcers"><span>Mouth ulcers deep or extensive</span></label>
-      <label><input type="checkbox" id="pus_from_eye"><span>Pus draining from the eye</span></label>
-      <label><input type="checkbox" id="corneal_clouding"><span>Clouding of the cornea</span></label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Malaria</legend>
-      <div class="row"><label for="malaria_risk" style="padding:0"><span>Malaria risk in this setting</span></label>
-        <select id="malaria_risk"><option value="high">high</option><option value="low">low</option><option value="none">none</option></select></div>
-      <div class="row"><label for="malaria_test" style="padding:0"><span>Malaria test result</span></label>
-        <select id="malaria_test"><option value="positive">positive</option><option value="negative" selected>negative</option><option value="unavailable">not available</option></select></div>
-      <label><input type="checkbox" id="other_bacterial_cause" checked><span>Another bacterial cause of fever is present</span></label>
-    </fieldset>
-
+  <div id="formHost" class="hidden">
+    <div id="fields"></div>
     <button type="button" id="go">Evaluate</button>
-  </form>
+  </div>
 
   <div id="result"></div>
 </main>
 
-<script src="module.js"></script>
+<script src="data.js"></script>
 <script src="evaluator.js"></script>
 <script>
 (function () {
-  var bools = ["unable_to_drink","vomits_everything","had_convulsions","lethargic_or_unconscious",
-               "convulsing_now","stiff_neck","measles_recent","mouth_ulcers",
-               "deep_extensive_mouth_ulcers","pus_from_eye","corneal_clouding","other_bacterial_cause"];
-  function val(id) { return document.getElementById(id).checked; }
-  function collect() {
-    var a = { age_months: parseInt(document.getElementById("age").value, 10), fever: true,
-              malaria_risk: document.getElementById("malaria_risk").value,
-              malaria_test: document.getElementById("malaria_test").value };
-    bools.forEach(function (b) { a[b] = val(b); });
-    return a;
+  var D = window.HEDE_DATA, EV = window.HedeEvaluator;
+  var LABEL = {
+    // newborn
+    feeding: ["Feeding", {ok: "feeding well", not_well: "not feeding well", not_able: "not able to feed"}],
+    convulsions: ["Convulsions", null],
+    severe_chest_indrawing: ["Severe chest indrawing", null],
+    temperature: ["Body temperature", {normal: "normal", high: "high (38 C or above)", low: "low (below 35.5 C)"}],
+    movement: ["Movement", {normal: "normal", only_when_stimulated: "only when stimulated", none: "none"}],
+    fast_breathing: ["Fast breathing (60 or more per minute)", null],
+    umbilicus_red_or_pus: ["Umbilicus red or draining pus", null],
+    skin_pustules: ["Skin pustules", null],
+    jaundice: ["Jaundice (yellow skin or eyes)", null],
+    jaundice_onset: ["Jaundice started", {none: "none", under_24h: "in the first 24 hours", over_24h: "after 24 hours"}],
+    palms_soles_yellow: ["Palms or soles yellow", null],
+    diarrhoea: ["Diarrhoea", null],
+    sunken_eyes: ["Sunken eyes", null],
+    skin_pinch: ["Skin pinch", {normal: "normal", slow: "slow", very_slow: "very slow"}],
+    restless_irritable: ["Restless or irritable", null],
+    // fever
+    fever: ["Fever reported now", null],
+    unable_to_drink: ["Not able to drink or breastfeed", null],
+    vomits_everything: ["Vomits everything", null],
+    had_convulsions: ["Convulsions at any point", null],
+    lethargic_or_unconscious: ["Lethargic or unconscious", null],
+    convulsing_now: ["Convulsing now", null],
+    stiff_neck: ["Stiff neck", null],
+    measles_recent: ["Measles now or within the last 3 months", null],
+    mouth_ulcers: ["Mouth ulcers", null],
+    deep_extensive_mouth_ulcers: ["Mouth ulcers deep or extensive", null],
+    pus_from_eye: ["Pus draining from the eye", null],
+    corneal_clouding: ["Clouding of the cornea", null],
+    malaria_risk: ["Malaria risk in this setting", {high: "high", low: "low", none: "none"}],
+    malaria_test: ["Malaria test result", {positive: "positive", negative: "negative", unavailable: "not available"}],
+    other_bacterial_cause: ["Another bacterial cause present", null],
+    fever_days: ["Days of fever (optional)", null],
+    // adult
+    speech_abnormal: ["Cannot speak normally", null],
+    noisy_airway: ["Noisy breathing or stridor", null],
+    drooling: ["Drooling or cannot swallow", null],
+    no_air_movement: ["No air movement", null],
+    respiratory_distress: ["Respiratory distress", null],
+    cyanosis: ["Cyanosis", null],
+    apnoea: ["Apnoea", null],
+    shock_signs: ["Shock signs", null],
+    avpu: ["Consciousness (AVPU)", {alert: "alert", voice: "responds to voice", pain: "responds to pain", unresponsive: "unresponsive"}],
+    convulsion: ["Convulsion", null]
+  };
+  var DEFAULTS = {feeding: "ok", temperature: "normal", movement: "normal", jaundice_onset: "none",
+                  skin_pinch: "normal", malaria_risk: "high", malaria_test: "negative", avpu: "alert", fever: true};
+  var SKIP = {age_months: 1, age_days: 1};
+
+  function ages() {
+    var v = parseFloat(document.getElementById("ageVal").value);
+    var unit = document.getElementById("ageUnit").value;
+    if (isNaN(v)) return null;
+    if (unit === "days") return {days: Math.round(v), months: Math.floor(v / 30)};
+    if (unit === "months") return {days: Math.round(v * 30.44), months: Math.round(v)};
+    return {days: Math.round(v * 365), months: Math.round(v * 12)};
   }
+
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+
+  function refusal(text, detail) {
+    document.getElementById("formHost").className = "hidden";
+    document.getElementById("result").innerHTML =
+      "<div class='card grey'><div class='cls'>" + esc(text) + "</div><div class='meta'>" + esc(detail || "") +
+      "</div><div class='route'>Route: escalate to a health worker.</div></div>";
+  }
+
+  function renderFields(mod) {
+    var host = document.getElementById("fields");
+    host.innerHTML = "";
+    var signs = document.createElement("fieldset");
+    var legends = document.createElement("legend");
+    legends.textContent = "Signs and findings";
+    signs.appendChild(legends);
+    var others = document.createElement("fieldset");
+    var legendo = document.createElement("legend");
+    legendo.textContent = "Measurements and settings";
+    others.appendChild(legendo);
+
+    mod.facts.forEach(function (f) {
+      if (SKIP[f.name]) return;
+      var meta = LABEL[f.name] || [f.name.replace(/_/g, " "), null];
+      var label = meta[0], opts = meta[1];
+      if (f.type === "boolean") {
+        var lab = document.createElement("label");
+        var cb = document.createElement("input");
+        cb.type = "checkbox"; cb.id = "f_" + f.name;
+        if (DEFAULTS[f.name] === true) cb.checked = true;
+        var sp = document.createElement("span"); sp.textContent = label;
+        lab.appendChild(cb); lab.appendChild(sp);
+        signs.appendChild(lab);
+      } else if (f.type === "enum") {
+        var row = document.createElement("div"); row.className = "row";
+        var lab2 = document.createElement("label");
+        var sp2 = document.createElement("span"); sp2.textContent = label;
+        lab2.appendChild(sp2);
+        row.appendChild(lab2);
+        var sel = document.createElement("select");
+        sel.id = "f_" + f.name;
+        (opts ? Object.keys(opts) : f.values).forEach(function (v) {
+          var o = document.createElement("option");
+          o.value = v; o.textContent = opts ? opts[v] : v;
+          if (DEFAULTS[f.name] === v) o.selected = true;
+          sel.appendChild(o);
+        });
+        row.appendChild(sel); others.appendChild(row);
+      } else {
+        var r2 = document.createElement("div"); r2.className = "row";
+        var lab3 = document.createElement("label");
+        var sp3 = document.createElement("span"); sp3.textContent = label;
+        lab3.appendChild(sp3);
+        r2.appendChild(lab3);
+        var n = document.createElement("input");
+        n.type = "number"; n.id = "f_" + f.name; n.min = 0; n.style.width = "110px";
+        n.placeholder = f.required ? "" : "unknown";
+        r2.appendChild(n); others.appendChild(r2);
+      }
+    });
+    host.appendChild(signs);
+    host.appendChild(others);
+  }
+
+  var current = null;
+
+  function update() {
+    var a = ages();
+    if (!a) return;
+    var band = EV.pickBand(D.registry, a.months);
+    var info = document.getElementById("bandInfo");
+    if (!band) { refusal("No band for this age", a.months + " months"); info.textContent = ""; return; }
+    if (band.status !== "implemented") {
+      info.innerHTML = "<strong>" + esc(band.label) + "</strong>";
+      refusal(band.label + " is not implemented", "This band is declared in the registry but has no rules yet. It is refused rather than approximated.");
+      return;
+    }
+    current = {band: band, mod: D.modules[band.id]};
+    info.innerHTML = "<strong>" + esc(band.label) + "</strong> — " + current.mod.rules.length + " rules";
+    document.getElementById("formHost").className = "";
+    renderFields(current.mod);
+    document.getElementById("result").innerHTML = "";
+  }
+
+  function collect() {
+    var a = ages();
+    var answers = {age_months: a.months, age_days: a.days};
+    current.mod.facts.forEach(function (f) {
+      if (SKIP[f.name]) return;
+      var el = document.getElementById("f_" + f.name);
+      if (!el) return;
+      if (f.type === "boolean") answers[f.name] = el.checked;
+      else if (f.type === "integer") answers[f.name] = el.value === "" ? null : parseInt(el.value, 10);
+      else answers[f.name] = el.value;
+    });
+    return answers;
+  }
+
   function render(res) {
     var host = document.getElementById("result");
     host.innerHTML = "";
@@ -107,7 +240,7 @@
     res.classifications.forEach(function (c) {
       var d = document.createElement("div");
       d.className = "card " + c.severity;
-      var li = c.actions.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("");
+      var li = c.actions.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
       d.innerHTML = "<div class='cls'>" + esc(c.classification) + "</div>" +
         "<div class='meta'>" + esc(c.rule_id) + " · " + esc(c.source.document) + " " + esc(c.source.edition) +
         ", p." + c.source.page + " · " + esc(c.source.row) + " · licence: " + esc(c.source.licence) + "</div>" +
@@ -116,14 +249,27 @@
     });
     var foot = document.createElement("div");
     foot.className = "card grey";
-    foot.innerHTML = "<div class='route'>Route: " + esc(res.route) + ". Rules fired: " + esc(res.fired.join(", ")) +
-      ". Clinical sign-off: " + (res.clinical_signoff ? "yes" : "no") + ".</div>";
+    foot.innerHTML = "<div class='route'>Band: " + esc(res.band || current.band.label) + ". Route: " + esc(res.route) +
+      ". Rules fired: " + esc(res.fired.join(", ")) + ". Clinical sign-off: " + (res.clinical_signoff ? "yes" : "no") + ".</div>";
     host.appendChild(foot);
   }
+
   document.getElementById("go").addEventListener("click", function () {
-    render(window.HedeEvaluator.evaluate(window.HEDE_MODULE, collect()));
+    if (!current) return;
+    render(EV.route(D.modules, D.registry, collect()));
   });
-  render(window.HedeEvaluator.evaluate(window.HEDE_MODULE, collect()));
+
+  ["ageVal", "ageUnit"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", update);
+  });
+
+  // Optional deep link: index.html#age=5&unit=days
+  try {
+    var hp = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (hp.get("age")) document.getElementById("ageVal").value = hp.get("age");
+    if (hp.get("unit")) document.getElementById("ageUnit").value = hp.get("unit");
+  } catch (e) { /* no hash support, ignore */ }
+  update();
 })();
 </script>
 </body>

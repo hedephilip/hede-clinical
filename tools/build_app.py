@@ -1,9 +1,20 @@
-"""Build app/module.js from the rule file so the offline app carries the same data."""
+"""Assemble app/data.js from the rule files and registry, so the offline page carries the same data."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-module = json.loads((ROOT / "rules" / "imci-2014-fever-2m-to-5y.json").read_text(encoding="utf-8"))
-out = ROOT / "app" / "module.js"
-out.write_text("window.HEDE_MODULE = " + json.dumps(module, ensure_ascii=False) + ";\n", encoding="utf-8")
-print(f"wrote {out} ({out.stat().st_size:,} bytes), rules: {len(module['rules'])}")
+registry = json.loads((ROOT / "rules" / "registry.json").read_text(encoding="utf-8"))
+modules = {}
+for f in sorted((ROOT / "rules").glob("*.json")):
+    if f.name == "registry.json":
+        continue
+    m = json.loads(f.read_text(encoding="utf-8"))
+    modules[m["module"]] = m
+
+out = ROOT / "app" / "data.js"
+out.write_text(
+    "window.HEDE_DATA = " + json.dumps({"registry": registry, "modules": modules}, ensure_ascii=False) + ";\n",
+    encoding="utf-8",
+)
+print(f"wrote {out} ({out.stat().st_size:,} bytes): {len(modules)} modules, "
+      f"{sum(len(m['rules']) for m in modules.values())} rules")

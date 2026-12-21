@@ -14,7 +14,7 @@
   },
   "facts": [
     {
-      "name": "speech_normal",
+      "name": "speech_abnormal",
       "type": "boolean",
       "required": true
     },
@@ -76,8 +76,8 @@
       "expr": {
         "any": [
           {
-            "fact": "speech_normal",
-            "is": false
+            "fact": "speech_abnormal",
+            "is": true
           },
           {
             "fact": "noisy_airway",
