@@ -58,6 +58,26 @@ loop, the stopping rule, and an explicit list of what it refused to decide.
 - Demo links: `agent/index.html#age=5days` and `#age=5days&demo=worst`, which
   fills the most abnormal option to show the fastest emergency path.
 
+## The desktop app
+
+The same agent is the main screen of the Hede desktop app (Electron, at
+`C:\dev\HedeApp`). `tools/build_desktop.py` installs it:
+
+```powershell
+python tools\build_desktop.py --target "C:/dev/_hede_work/app/src/renderer"
+python tools\build_desktop.py --target "C:/dev/HedeApp/resources/app/src/renderer"
+"C:\dev\HedeApp\Hede.exe" --smoke      # prints SMOKE_RESULT, checks the page loads clean
+```
+
+It copies the data, evaluator and agent into `renderer/clinical/`, rewrites
+`renderer/index.html` to load them instead of an inline script, and adds a
+`connect-src 'none'` CSP. Run it after any rule change; the desktop copy is
+never edited by hand.
+
+The app's older local-model assistant is still there as `renderer/assistant.html`,
+reachable from the link under the header and marked as not used for any clinical
+decision. Its conversations, settings and Ollama wiring are untouched.
+
 `sources/` is not in this repo. The source PDFs are third-party copyrighted documents.
 
 ## Run it
