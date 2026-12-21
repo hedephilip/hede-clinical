@@ -12,7 +12,15 @@ Written 21 Dec 2026 for the entry form tabs: Concept, Market, Business Model, Te
 
 The dominant pattern in the agent space is: a general-purpose model, a cloud call, a subscription, and an answer every time. Those systems optimise for fluency and coverage. Their failure mode is a confident wrong sentence.
 
-## 2. Where this system differs — seven points
+## 1b. The structural difference — one system, different method per age band
+
+This is the part that is not a feature anyone copies in a week. **One system, different methods, every age.**
+
+WHO's charts are banded, but each band is a separate document: IMCI covers the child under five, its 2019 update covers the sick young infant, adult care lives in another publication entirely, and a health worker has to know which booklet applies before they can start. LLM assistants are the opposite failure: one method — a language model — applied to every age, with no band-specific danger signs, thresholds or sources. Hede keeps one engine, one rule format, one output shape, and swaps the *method* behind it. Newborn danger signs, child classifications, adult thresholds, pregnancy checks are separate modules, each with its own cited source, its own band, its own severity ranking. A district medical officer gets the same audit trail whatever age is in front of them.
+
+Coverage is declared, not implied: `rules/registry.json` names all six bands and says which are implemented. As of 21 Dec 2026 that is **one of six** — fever, 2 months to under 5. The design covers all ages; the build does not yet. Saying that plainly is part of the claim, not an apology for it.
+
+## 2. Where this system differs — seven further points
 
 | # | Difference | How it is true here | What it does not claim |
 |---|---|---|---|
