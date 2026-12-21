@@ -1,0 +1,2141 @@
+{
+  "note": "sha256 of whitespace-normalised page text, computed at transcription time",
+  "pages": [
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 1,
+      "sha256": "ef38481be7f58c41edccd9e480edf4013bce1242992a4ca7a87b79c6fce16935",
+      "chars": 67
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 2,
+      "sha256": "d8e166e7c84b2d869f14aaf90241ab6d03549da7ebf00c89b3d2c8fd7046e630",
+      "chars": 2653
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 3,
+      "sha256": "8ed512fd10c4e29d682b4d0936a490c5c355376b1278f6b77b2113f01b86db27",
+      "chars": 3161
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 4,
+      "sha256": "f9668d781fb01cc549c7bcd58c33129e5005553d3f950e4ad3a93554a1d4ec52",
+      "chars": 1793
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 5,
+      "sha256": "48513526f87c79d50355d62595f2dcdbac9af8aec8c1af309d8e0577e37ce47c",
+      "chars": 1064
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 6,
+      "sha256": "d5a4b49058a0faad035079cd5cf20d4971e65a9cd3011c46198566e19b59c1c7",
+      "chars": 2317
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 7,
+      "sha256": "77e6c8e8ca256dc560af3c34b15304e11932071af964b82883b1f0a325f0b1b4",
+      "chars": 2163
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 8,
+      "sha256": "c021199d22d06d007bcd15cf633526774408e97d48833e82f2b4c1f83e634792",
+      "chars": 3882
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 9,
+      "sha256": "27b4a8e8737299a10d9a981eb9bc5d5f281f76f52f6344f90b1306dafde3617a",
+      "chars": 917
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 10,
+      "sha256": "81896cf2798314777e0bc814e8e0b9b7489487849b36a5d6c0c780777928c477",
+      "chars": 2345
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 11,
+      "sha256": "e7bf7b1a44d8385e420f9e27593972f7abb80a861c7369a58c7a8ae68957a9f4",
+      "chars": 825
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 12,
+      "sha256": "b48f9b90ee8b5c1e258fd619c395f12174b215cf8569d31a572436576d2683d6",
+      "chars": 2007
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 13,
+      "sha256": "f0c69cf6605100e91a2fac37001d318c6ba5e78bfefa5c8458eb576a0868f152",
+      "chars": 1293
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 14,
+      "sha256": "0a500add905507a38cef85b2a7cfa36c5bcb5854e0916754c59020d6eb0c484f",
+      "chars": 2549
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 15,
+      "sha256": "a2d24f44b5279a6a309dc7d454dd3c7167a18e4f63f7aab90452d9478d2b5106",
+      "chars": 2105
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 16,
+      "sha256": "c10e4830ff377eebe6fe13745d46b54902ea5ed07f8b7ba754bdf56e2a51eb3e",
+      "chars": 2358
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 17,
+      "sha256": "30d239a29d8a7b56ab6884ea78a23f8af13f6a05464b3bf5b2faa0659060bad0",
+      "chars": 3143
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 18,
+      "sha256": "cdf4765b0e93a82b331b37dc9ddaf3c2c34ed5950f30544eb276298a5e755540",
+      "chars": 779
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 19,
+      "sha256": "ae42d894201128721d05b0eea724a80c0d36f72486746db6e41455deadcec7bd",
+      "chars": 2709
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 20,
+      "sha256": "e9534a5f9afdc9f3219c9b500cb9b44250337efcd5d483495460b0419582495d",
+      "chars": 1047
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 21,
+      "sha256": "2e640917f7028f048dad76b9de8994a6cd13a27a08e0d9ae9af826dcd583bd28",
+      "chars": 3552
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 22,
+      "sha256": "c19541a59149290ecedb84295a6ca088d311dde7df71681b6e09317001886188",
+      "chars": 759
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 23,
+      "sha256": "7d6d19ce8837805de2fe7190d0208b8f5d07ea4903a1fa390e02b6b8783b105b",
+      "chars": 3416
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 24,
+      "sha256": "9d1d0d9e8e14e4e80d77b5e986bbceee2d612684eac8e45c8cd2b60c18ffeeea",
+      "chars": 2115
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 25,
+      "sha256": "7be5cdfaeb8119855dfd0e84ea697d0d33ec1d449198b6fa5a4bc78e4014f310",
+      "chars": 1197
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 26,
+      "sha256": "0d3eaef60bede6dcc4841e16b7e2e59ab61b90384c7c911dc19bd041739a4edc",
+      "chars": 2175
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 27,
+      "sha256": "d8389242dab11d761b359b63d55b46266683abceeaa15710479f81301a3eb8cc",
+      "chars": 819
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 28,
+      "sha256": "45aefcef5bc2c66afb027018216c8da006869caaa21b7a9646b2bd6264170ab0",
+      "chars": 1264
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 29,
+      "sha256": "1533f85dbc69219de549ed9717ecfac3beb098960da91297d53476cc6e8f0437",
+      "chars": 1054
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 30,
+      "sha256": "db2f0c76d7fe4594d38317fdc5e47eb9511425c4cdb557dc6ba2788efd5cfd45",
+      "chars": 1770
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 31,
+      "sha256": "e29bdb70c9dd6ebc0d0e744368b66c8313e94ffc01a17b5d5c705c91c5ddf188",
+      "chars": 777
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 32,
+      "sha256": "fe24ac1c1473d4130f0df8f25d11cb8f34db8c81bcd384ddac518e7ffe7b92a6",
+      "chars": 3207
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 33,
+      "sha256": "f590a94cb71265ef4f617d47b45ac5531cb41dbe0900a838385b8631228aab8b",
+      "chars": 3067
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 34,
+      "sha256": "500a7f323f1e458175b9bf120e54288bc23e36e8f0950e19b05af02813916617",
+      "chars": 2583
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 35,
+      "sha256": "731709e101b9310a16c9c14583272688e7e4a0983cb7609ddf4c97792686fa64",
+      "chars": 2489
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 36,
+      "sha256": "33b82f0301dba804bede286007812d232e5ad8d9ede669d883677c12ea2bdee6",
+      "chars": 2224
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 37,
+      "sha256": "91c2fbcb08b1179b86c63e20b90cde4c850af540e81d18a62595272e6a208402",
+      "chars": 1325
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 38,
+      "sha256": "eb32198e0fbd232e4934f74d96861e567113f6d843cb95956762c756082a7c1b",
+      "chars": 1825
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 39,
+      "sha256": "12e69f120e826a7e90f6a42d3b919644b7c0357114f2dce2f8dd9fbde10c9e3d",
+      "chars": 3119
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 40,
+      "sha256": "2ad03f968cbb95f68d605ba9bab682f26d12648fb297908ccd9891b62e1b78ba",
+      "chars": 2734
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 41,
+      "sha256": "7a1b3a96a78425da49171733070c728bae292147d66d8d3774d9f1922f628c4d",
+      "chars": 1245
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 42,
+      "sha256": "179a81bc58ba7cef659bd72295e1e522bbf92a18200a57f6beab71f66c00cb47",
+      "chars": 1177
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 43,
+      "sha256": "86758f9137604dcb29dd38a9121e5f3f418e0f8367e68b020800daa534d817c3",
+      "chars": 1124
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 44,
+      "sha256": "64a44f47ff3376d5aa26b1dd7b7c9111bc270be29dcfbbb7f977b903339aa66a",
+      "chars": 475
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 45,
+      "sha256": "789c95db6200212e3810a253018e82fa4269eb1d38ebfcec48028d7a58937f9b",
+      "chars": 1844
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 46,
+      "sha256": "fa010a9c5f77a3f1e0c7aa46753c44af8bcaf8b55dea9f79be1e3580ce508304",
+      "chars": 2633
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 47,
+      "sha256": "91d65a928b2c4acdda896ab01d45d971a970028ab64c16cf276fd4599c137c64",
+      "chars": 1848
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 48,
+      "sha256": "5b06690ae8de0c506367217a6700e46222fed6b7f07f19e333091153c8c2209a",
+      "chars": 2881
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 49,
+      "sha256": "114e1eaf156ffe0bffe3351ef4928bd1671b3507ce6ceeb21d7a0f81479ba65b",
+      "chars": 1718
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 50,
+      "sha256": "3c712b5fd8ca9d68b6ed4943e74bcf9e7efc8cc7a86e1c4170db24f65a22425e",
+      "chars": 503
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 51,
+      "sha256": "bdd2032143c27e20ed7394896167553a4352664c9a117199364cd604cea69f2a",
+      "chars": 1662
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 52,
+      "sha256": "3e0a98140e0c3573a7faed4edbc0c3824830fbddba75c896bceee01d1fdb6eab",
+      "chars": 1585
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 53,
+      "sha256": "07c4f10cdcf4470d4027944e8142f02b57aacdeccfc075926f5aea1d15dde2f4",
+      "chars": 1222
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 54,
+      "sha256": "9cc9be0a49e17ee47a81607e3429036db0886a468aa7be9070f0c5512293a4eb",
+      "chars": 3423
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 55,
+      "sha256": "e2d3bbbad787edb020e0a8c6a63b1a6792611e76698c9a4a53fd4db02f7d7caa",
+      "chars": 933
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 56,
+      "sha256": "e12a2d2c3e263a0d33e1ce8634f76d6a5a5d8bc7026eb297207aed431076a9ea",
+      "chars": 943
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 57,
+      "sha256": "f5fc6cf8ca67121a8553b4b3ead65862bd73e990854c3b74aa341197f33bf5d0",
+      "chars": 2172
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 58,
+      "sha256": "1ea7283cd5cfe7922755bf28ee5f010ee445419e93a1ce4773a759d426210396",
+      "chars": 735
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 59,
+      "sha256": "770920091ffa05c4b35c67fb196cd91976c4ef81649f2d61758760b6c1e72325",
+      "chars": 59
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 60,
+      "sha256": "03b49b6b0fcbf2dc532fc98a2996437d3e00f4419fe8c43572bbee8d0d0c3ed7",
+      "chars": 1542
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 61,
+      "sha256": "33c84999d244794c8ee1ad22e74efa8a81c37219aa678aa8a85be0c6e52e5809",
+      "chars": 1432
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 62,
+      "sha256": "9278d27ef3a8cbbb81bc28464db9183dc28269e2f15f45987df18a8353d8be25",
+      "chars": 1366
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 63,
+      "sha256": "731b668930528d9e50d5539130364bdcfd3486877c882ea42d0c0aaee6b7fd91",
+      "chars": 802
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 64,
+      "sha256": "2cf035501b29ddf2d30039ddbf4a538082a09629615df2d284414a6da8e87155",
+      "chars": 4186
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 65,
+      "sha256": "091075e7b98baf8a0abbc32bd9d5d495737e4c4f2deaade77dc1f3f53997c5c1",
+      "chars": 236
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 66,
+      "sha256": "42a5582fe600a6d2c9a994b5fad639e120bbf3ad15af2c203ea26d89788bf5fe",
+      "chars": 1779
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 67,
+      "sha256": "ccd1b46b89d7cded224ac2fb83011d9784ddd7315a747f5f0a968ab219b10f0d",
+      "chars": 113
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 68,
+      "sha256": "e981eb45521fd1842e2b259d579936fdb0bf05e7e5585c2e355fcb77fd00a6f3",
+      "chars": 3132
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 69,
+      "sha256": "cfed8ac4020954bb6f59ca7ed535480471158920030fd3e74020a951a1c97998",
+      "chars": 36
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 70,
+      "sha256": "a37216fafd4aafc38600366abcf681aa2055ebae115ee172c8ecfdbee214ad5e",
+      "chars": 3050
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 71,
+      "sha256": "3446d5de784447d3b5e9021b6be8cc9336fd7643425fc50558762834124b3234",
+      "chars": 151
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 72,
+      "sha256": "fcd69689b2c2ee32a0c8315a1dad68cdd1dcb8e4934398e9bb1805a50751a009",
+      "chars": 91
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 73,
+      "sha256": "0cfe0e48d5b2b5f88d34efd938cf0a7021000e110c5facceba9c4b1bb08353c9",
+      "chars": 90
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 74,
+      "sha256": "af660f20fa757bfe3ad933dca7c9f1ef5a59e55ac145a37d69d4ed0c75905393",
+      "chars": 93
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 75,
+      "sha256": "9a5affa4bacf3bc282fa0bc84edb00e8a99d8bb639d23a9c632b892c849907fa",
+      "chars": 97
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 76,
+      "sha256": "932c0f276b1ad9af1f0f4f4ddee23dd2138e62789925a599c412cd8816de3386",
+      "chars": 115
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 77,
+      "sha256": "a40276d1005fbd81b91e57ed48874326e852fe37035d3e4587c92b99c8256ca0",
+      "chars": 88
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 78,
+      "sha256": "17824540e45a75d46ce1625fb8a252c5cf2454e6dd33e8e1aa75f984971d3a87",
+      "chars": 849
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 79,
+      "sha256": "9c4f8f8a211453d58ab91559232f6cefecc194d4e9e15d1420c634f0dbf4b5fd",
+      "chars": 1662
+    },
+    {
+      "doc_id": "imci-2014-chartbooklet",
+      "page": 80,
+      "sha256": "82175ac218f967770074b08e31c9113408c9fe6e07f591dc590e77452e7d1f87",
+      "chars": 14
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 1,
+      "sha256": "c7aedd8e9addca36b621bb78eeda7078b062dab26f4d7afaf53f28d9be0c9fb0",
+      "chars": 140
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 2,
+      "sha256": "b8bfa60d6802d92d925b5ff1f33b918b33b5647dd2c99306df564c29ba8b0487",
+      "chars": 3448
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 3,
+      "sha256": "bf247abd63ebc5e8711936f79986549208cfe8e392783951a92bd9912fd62d3d",
+      "chars": 147
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 4,
+      "sha256": "993d6207deb64749a1f1ef918dd1fc53c07e132d9723852be19163f80a4c3436",
+      "chars": 2621
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 5,
+      "sha256": "e8d4fd3c85d32c59a052e27088c69d8c7491973a11abe6b365192f13bf0fdd98",
+      "chars": 5279
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 6,
+      "sha256": "141df8ada51aceb35fa45a436802bfc06a6ad4770a47ae8ee3b030ee2b239a5c",
+      "chars": 1026
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 7,
+      "sha256": "f7ce108ef367a76bddcaf1dea281d2048706da59f0f5a8540ebe0d79d821b72d",
+      "chars": 2079
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 8,
+      "sha256": "2322d1787cd86cd75aa90080dbf28187ad4bebbf17ca4954d29d75e67b44c10e",
+      "chars": 5329
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 9,
+      "sha256": "09617d1cb0cd1b7ba7d9f6c0eb4b9d19b0cf478d3b845572e72bce671b58fcdc",
+      "chars": 3194
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 10,
+      "sha256": "e0e28cc72706839ce48e53e7df5524352b74169162dafa299ddfc5f8b40d5ca0",
+      "chars": 1996
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 11,
+      "sha256": "f1ed417276508dec329e02265917d08561ad7d377244fdf56f901d0b59cdbfd7",
+      "chars": 766
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 12,
+      "sha256": "c80e8a0e82da4384fb1253f0b1e51ed36fa2e77572c6e635aba2670007e3f7c7",
+      "chars": 2409
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 13,
+      "sha256": "2db3d7012aa637c7bf0391d5014178912999ec9ccfe2e21c5bde521a892b1522",
+      "chars": 1694
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 14,
+      "sha256": "05cf3e388fb99fa36075453367ebe3de6ca532d7cb83129995776a774b5bdbc6",
+      "chars": 922
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 15,
+      "sha256": "cd9dad06ffc2377a92ee33e0022f25bbf2f6ebaa1178900191b4fb4fa84b429f",
+      "chars": 3519
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 16,
+      "sha256": "8b1cd3e61acfbf6ffb8a41edac3c9d40b55dce6310b9bd5ab42a0689ec02c013",
+      "chars": 2028
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 17,
+      "sha256": "3b2eb249833c0dee6063fb3285e68715e68da16024ed901a0021b168f87dc241",
+      "chars": 4154
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 18,
+      "sha256": "c3abfa60c714ce1b87a24921e2f745c5e4395641640c8637988fafbbae8302e6",
+      "chars": 3167
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 19,
+      "sha256": "2c1eb8a8c341dc40aa889694f6497de9c6abb02408d0f0fac12eb58498325ed5",
+      "chars": 1940
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 20,
+      "sha256": "a4278f4575e39360682c71925281b8701f4f2a9dbc6a97e4f4d78231cd1e57c1",
+      "chars": 1835
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 21,
+      "sha256": "fe492e2e0eb9022f94a78b024f4e965619df9cabd0447db7236361355e8194ed",
+      "chars": 2096
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 22,
+      "sha256": "722dead13d25964720f3269a89e652bbe5fa77dd124efb5cec429cf43b75f035",
+      "chars": 1388
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 23,
+      "sha256": "7108d5138b2c92581fae3c6b7ee23ef0f889692b6f9ee0f3e2291e1c5ad2697d",
+      "chars": 1279
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 24,
+      "sha256": "d1212e8297868225ef966f5061f7d4cb0e06f42b9245a68d259bad82013fa068",
+      "chars": 1866
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 25,
+      "sha256": "c3073ee942a667256903d1c889f6996ff56b2bbbdfd7e72a6b523562dc6f21ad",
+      "chars": 3259
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 26,
+      "sha256": "71f7294ca65b9b9ec11f4e396da0ad74ac97b71218d064d897f9646951ec2bab",
+      "chars": 957
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 27,
+      "sha256": "814dfa967cf887b09f700390abd3a01ab0c69fa6797f67da5448bbd098936367",
+      "chars": 1972
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 28,
+      "sha256": "c6e983163a896287f0138e0aa18d85d2649dfa04c80a103730bae8e77096a0b6",
+      "chars": 1433
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 29,
+      "sha256": "04f4225d937e8f5d95d48cc846c68c806769beaef73ca33bd7b5743639f2a3b7",
+      "chars": 3147
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 30,
+      "sha256": "5b2016408ddd080fd7905f9a5c3ae02045af79f3dde3276ee3113de30f7cb921",
+      "chars": 311
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 31,
+      "sha256": "c420a347334f00ff272dda21f5d3bd4d714f3d499f972ac6c84a2409f6fea713",
+      "chars": 58
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 32,
+      "sha256": "0bc6288eb095d0a35c22091cfdb93635e23353f28d99ab7dad1bb9f80f1fc4f7",
+      "chars": 2543
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 33,
+      "sha256": "a983b62acdd48668a33a00a3208b240164a805f42e716534b3b8fa6733d7e693",
+      "chars": 1272
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 34,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 35,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0
+    },
+    {
+      "doc_id": "imci-2019-sick-young-infant",
+      "page": 36,
+      "sha256": "3da7c8f49493e1f6c21f837e6bcc08daee06e4548e7fdac8e3c7d790396e1796",
+      "chars": 263
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 1,
+      "sha256": "4b9ef35b07ae43c7250c976f456dde436431a75937769330c2a7c80568cbef99",
+      "chars": 82
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 2,
+      "sha256": "1d987200fb00ae664b8b002fdb8df7a29f8f16ddb9efa1c92d2074b0c223a087",
+      "chars": 39
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 3,
+      "sha256": "d83e1333c4f5d2a92f1a67d65d4bc7a7f410135ebe2437dcbbc7bf335df85c7c",
+      "chars": 60
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 4,
+      "sha256": "e0942acdf75c22c93a903846c70cf41f760e9eb6dd1e1e5202e9172cd57a0612",
+      "chars": 4098
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 5,
+      "sha256": "a042288ccfa05f6ea0bfac23efc2be4702891af0e048ebea5c647925c57215e4",
+      "chars": 2525
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 6,
+      "sha256": "14c5c1cdd27f46f621ffb7b5e58235ef0229080aab30e3f5503e060225ad72f7",
+      "chars": 1486
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 7,
+      "sha256": "b8cf32ddcc37ca017a4698b0e07da71d55250cae5172398c7a819a1ba5e93000",
+      "chars": 1866
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 8,
+      "sha256": "c0ff93ea8927a7366db0331e5fd9d19f438614c305b66cd24d7c873f77b63b7b",
+      "chars": 2
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 9,
+      "sha256": "5844a6a87719a0ea2de57f56af1e17f6726b7e0bd90c3f809fbe11b9b55e4cfd",
+      "chars": 2870
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 10,
+      "sha256": "59a0eec310222ce0ab634af9543fe8334438d39273a21a0400a851c46cc1b40d",
+      "chars": 2362
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 11,
+      "sha256": "443de795e2b078e93c115d087ff65b9e40938b64f3d85fb3b7300e6829833c74",
+      "chars": 2977
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 12,
+      "sha256": "fad65b611862b2495586f2901ac9f6e4f3a51110c6feff16e23e06d490b7a15f",
+      "chars": 2692
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 13,
+      "sha256": "adaf78c52e6d619bee43f65c92658c1edfb93b014511b6078680ee0a5bb332a3",
+      "chars": 2214
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 14,
+      "sha256": "eb10377bb9744645f5c7e941e4b5533768051addc2254100f894c0e3514d5760",
+      "chars": 2702
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 15,
+      "sha256": "f3410199488909b477c714ab516211acd9400554983666a4da827a2fecfc30d7",
+      "chars": 3170
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 16,
+      "sha256": "515d90d8a21bd212d86ccd82f75ede532a319c1d4edf4401a494f5963285fd56",
+      "chars": 2024
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 17,
+      "sha256": "48875d6ddddbd0407b24d99ddc32debce82c34a5863ae4ac26104c190093e8ba",
+      "chars": 60
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 18,
+      "sha256": "727fdf371cf897cffb141a5fb707c0d7b2c4d1a5b17214f35d9cd809685a4e0e",
+      "chars": 1844
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 19,
+      "sha256": "fe18fec7f64049a8432662ecfd6d88669c2ac4a172f16cac1e9260e372831255",
+      "chars": 1586
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 20,
+      "sha256": "02b544c30c3a09db7299c86ca52ca385ec439ce1f8ffc1566581139f063cae4c",
+      "chars": 466
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 21,
+      "sha256": "c00e02f51c9e2a9259554007cc218a4e448a735e817e5444e0aecf4af73151dc",
+      "chars": 417
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 22,
+      "sha256": "d3f3d32a6a3d5b95f73613ad8264c6a4008f501f52e34ba1c5396b32d82b2034",
+      "chars": 304
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 23,
+      "sha256": "aef95a6b54ab0b86813ad2bfd51375a1b59f5c910ef2d326e4ba3503d338e4e2",
+      "chars": 2433
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 24,
+      "sha256": "db21ffa012383afc889d7201a0495f5dbae7b30757f7068ce81b18a5b1fa3432",
+      "chars": 2399
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 25,
+      "sha256": "f3c90425ad8ecb007994f43f9b5846aa8e89ae9f6219ca285d2579913ec16ae8",
+      "chars": 1142
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 26,
+      "sha256": "dba8953681e8d93f78bedc8ed466f6060ac3615aed4f0728629c5d2a965e155c",
+      "chars": 2292
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 27,
+      "sha256": "5bd3745ac5c094031ab4d56496f91feeb6493cad6facc7b0afc8db8fc9fb78d6",
+      "chars": 3151
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 28,
+      "sha256": "6c9faa3cda7dd23a13ed07fb92e3a45f76f02abd785fd9de2ee6aa90500eff40",
+      "chars": 2176
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 29,
+      "sha256": "8c3f92d57b6a6e9579edf296d40b35398dec999f8c5bb758ec2f758566524c27",
+      "chars": 2200
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 30,
+      "sha256": "53819a385bc5806bcc7cad9ce64c2122d80087135adae626c7d5a96a85702d47",
+      "chars": 1935
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 31,
+      "sha256": "a1a62100fb0d85c17597ae76e9ac75c163ac5714acf1eaaf00a99084ab8e40ba",
+      "chars": 2394
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 32,
+      "sha256": "dc8f20064abfd792ff773818025ae75016704bdb17c3a219e9e8732eb85120a6",
+      "chars": 2768
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 33,
+      "sha256": "14ab1e1f310ae6a57bcaf17808a7f87d4075eae8e7cc2143f60bbff2e21d2a7d",
+      "chars": 2551
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 34,
+      "sha256": "4ea1d22130198a4303e1430b712d6511e80ad001f957871c3d05206b5d91c566",
+      "chars": 1887
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 35,
+      "sha256": "345f3595b4960d2cb522cdf30d4132458afed8c928526e60bccc6198f89999ac",
+      "chars": 1426
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 36,
+      "sha256": "707b0f55ccfe035aa0f2825ce8b1b212b0a6593aadb55ae93c46d9972636c27c",
+      "chars": 2146
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 37,
+      "sha256": "61bbb42f58be9244e1f63be668366808b4aea5ec9735382204ea463b0879688f",
+      "chars": 1841
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 38,
+      "sha256": "6a4f404f0dee8745605e390e9b8138a457cdaed3b8ce66e87dbf8854be168a18",
+      "chars": 1638
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 39,
+      "sha256": "5d4fe8aee5aad6c841165bd447b517e9208be29b1ec5ac49d86845c54b9933e0",
+      "chars": 1658
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 40,
+      "sha256": "7d0a304b3dc25f7e526bbcc4a5f5c44570f73c43b3f198f11967e22a919fb566",
+      "chars": 1722
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 41,
+      "sha256": "7fc5a46acf6f89df1cc936488047b58839cae46e85961e27c2a97e88029f5cda",
+      "chars": 1395
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 42,
+      "sha256": "c602a8dc993056dec1ce6f4ca1964fd5aadc4c99d49e26b56b83173b6260276e",
+      "chars": 1503
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 43,
+      "sha256": "d70677d56fab6696fd4bc5a508c0d66b9a2d9fb0fe507584306e2f204582aeaa",
+      "chars": 1003
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 44,
+      "sha256": "7cb9189c4b94bdc88fd0c7250312d220ad53c72f650ea76c94fa8751e873e441",
+      "chars": 1844
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 45,
+      "sha256": "c6e9b1eebae40e111a1aee59994955c1280c3ea60f90c75f99f33f8db33a3401",
+      "chars": 1431
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 46,
+      "sha256": "84418e57e795a1346c089fa683b804cff4b0ece9dbc818fd19451ccb42a76741",
+      "chars": 333
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 47,
+      "sha256": "5714b857009b0963e6d3d37ab1581348f8ed89c191877fd31d580ac5d03ded3b",
+      "chars": 352
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 48,
+      "sha256": "f9e6e722aa58a82b46f5ef7082c480ef06d158dfd2f0f78d899fcd941c0f0707",
+      "chars": 1450
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 49,
+      "sha256": "68e35b9651027676160ae3e0ff48879e70afabae8d5e95d23c240b83bda43236",
+      "chars": 2661
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 50,
+      "sha256": "b827de394362241cc9ae8ce4d8546b423e738f54192c0eede45010a047add4b5",
+      "chars": 2177
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 51,
+      "sha256": "919eb4f1bdddaa83c5669d67954df9e102240b61008ec9c3d4817a4f8502fe80",
+      "chars": 1451
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 52,
+      "sha256": "d15eec0c4f74579866e6e45d8b597af47ac4c0b1e002e125ab6ba04cc23cf8b1",
+      "chars": 2227
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 53,
+      "sha256": "02d3910ad3922851cc904b251c622bec3607dc3feabaa8699eaa3a75af4b74da",
+      "chars": 2367
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 54,
+      "sha256": "2e8b9530e2c8b490e11b38b1bed944ebd7fb0e9e840fb1f95e8a9eec2e323e03",
+      "chars": 2236
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 55,
+      "sha256": "48fdfe2e8d1f1fa5c8640e2fcfa82d0fd2f5cef98ebf7f8e1b3d7dce8c086406",
+      "chars": 2236
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 56,
+      "sha256": "e001a504eec0735a966e0d7e3eec86396a0850fc02837cc85da908928ed121da",
+      "chars": 2059
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 57,
+      "sha256": "080c953778afcc92465996a2612462854f46a200b929152c635bbb80f9a392a5",
+      "chars": 1935
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 58,
+      "sha256": "ff200e15b371328063d2843520952b8ea7faddb07b92352ed6f00d6eaa022a92",
+      "chars": 2249
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 59,
+      "sha256": "e731c3649d0bbecbd075bf99efa521b6c9d619d8cdfa3eaef29fdfd42870ee14",
+      "chars": 3630
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 60,
+      "sha256": "28434ebf393d9e8ffb0800a05aa0fd72702ad16060751f27881728d186d9f318",
+      "chars": 2505
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 61,
+      "sha256": "713c843daac85663409babb2ff6b73eadf2a693946f833cfc0c15495560e0d0c",
+      "chars": 1866
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 62,
+      "sha256": "d8d4415a637a57ccbb8334c21068cc74c4a027085b4e47c2490872f1095b3846",
+      "chars": 1577
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 63,
+      "sha256": "4752cd647f0fa1716c241432588496d9e570b164ef300466bb3605b1b72ac0de",
+      "chars": 1064
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 64,
+      "sha256": "b2cfcfde6e708b99ae823a52098c3dc42f63f7661b814b480d6b9c2f631673dd",
+      "chars": 839
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 65,
+      "sha256": "b404c60f2b99bd7a614db74c80406ad712a8f468f24fe28094c56b1ca6c817a7",
+      "chars": 2543
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 66,
+      "sha256": "1781e167f934628e972f143f7a32d3fdd8eddc2a4e673ff0417ffe3971458e7a",
+      "chars": 2459
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 67,
+      "sha256": "566aa64d198b8e4b1e2cab8c28c6baad4897462989256763dd72364f9be730fa",
+      "chars": 2892
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 68,
+      "sha256": "e2f2fdc2a4fb3c477ec9495abbfeb938a61cb530fa24b12c020bd2428c6fe645",
+      "chars": 2084
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 69,
+      "sha256": "543c1816c4c08ab50ec88afc5115fd8cdbc2d73399d44341a0d3e57d47dcb024",
+      "chars": 1462
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 70,
+      "sha256": "fa6fb2e1b9091d666d8b381ced81424a1ef74db64447ab8866d8cbd959b56c31",
+      "chars": 2179
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 71,
+      "sha256": "58e5383e14949672b1941421fb30434cbd43039087d5a88f386dd8c42a257e1c",
+      "chars": 1722
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 72,
+      "sha256": "b4b6b70eecb3c4269afe8f8e3739450a6c30e89191936eeaaf36f7a25bc08844",
+      "chars": 937
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 73,
+      "sha256": "14ddbcca8c3e665b4ce88c593d05a42bbaff94312ee50a06489fdb391d3acb78",
+      "chars": 2233
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 74,
+      "sha256": "7b6b61a5e313be5c8f8259bd16b2f311d384ec4265bddba70ed7e6358065ad09",
+      "chars": 556
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 75,
+      "sha256": "32ff151828ff82fb1cd12dc1ce8240c89defe2548a799d9e7af5b7d33cc1308d",
+      "chars": 1308
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 76,
+      "sha256": "56082b91fdf163e4170ce82e8d79a691e8a7642b2f12e9d746a3e4c7182b8ad1",
+      "chars": 1414
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 77,
+      "sha256": "06c62830803ba78d550076a6c56196640ef23c1f4b3d5996708814d763b6424a",
+      "chars": 1861
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 78,
+      "sha256": "1da4780a59c83d39d709ae9d4fbad02d9b3d1622e07cb63d9f03977c1611d7b9",
+      "chars": 1336
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 79,
+      "sha256": "9d3f92ea1e61207d1dced1ea569e1836236bda2e459523f11ae1fb2bc2b43be8",
+      "chars": 1833
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 80,
+      "sha256": "11b92fb51c24d7eb33bd1f39dbe71b80b27db5e86f09cfddfdedb063c5b1a571",
+      "chars": 776
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 81,
+      "sha256": "fd97a83a92ff3963ca6dd2d629d0029a71214bbb5ae90bf68c2e0126f80c4891",
+      "chars": 2124
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 82,
+      "sha256": "2f828987467c261a83d7b9eef77fa135d192843072116bf18042371cbc1ea8c0",
+      "chars": 1844
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 83,
+      "sha256": "6c1927e178898e6159a404dc221ab1451b6971c3c9aa7e4144b3765bbb082371",
+      "chars": 839
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 84,
+      "sha256": "72f63fd80f84c3b64a349ddf474f05ed388dfb7442719c4ec93dd45e5fc105a6",
+      "chars": 369
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 85,
+      "sha256": "03a2cb336d66f7660854ae861b7087fda6c84615db9136190d413c9f1743ea9a",
+      "chars": 1515
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 86,
+      "sha256": "4678470f24bda0c28938c03a4acf7ed71dbbe519b8ab1cdd3f7a0bd9cff048fc",
+      "chars": 1548
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 87,
+      "sha256": "1f679d96fef078b9f5bf3bfd00a6b137201c18e76358fe10cdb6d04213bef244",
+      "chars": 2244
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 88,
+      "sha256": "ae120b3f38b956b2bb4fb5926844de2d03da7cd93dfa1b062791a7eca6b4709a",
+      "chars": 2622
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 89,
+      "sha256": "f77a2b822701c6ad95ff0d70dfebeb790867d14670247e49573abe25b359d763",
+      "chars": 2293
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 90,
+      "sha256": "49197d5c1683de03e1dba8301c7f10497aea222fb9904d32b29eb12e86ec5f90",
+      "chars": 1723
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 91,
+      "sha256": "38fe97fc16f7278e975222344a2f54fa88cda75406c464ed79f6cee4bf8d4d25",
+      "chars": 2448
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 92,
+      "sha256": "1d764c58e501625f2f9285dc9acef3b215c19d4751193528e3c201cc21ffb7dd",
+      "chars": 1763
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 93,
+      "sha256": "170cdb6e14f8d1525b20aae6c4c116805fd0d311d9e766797853eabe580dec4a",
+      "chars": 1758
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 94,
+      "sha256": "a1666cdd0920962f4c7137a1041d410b6b91365668bbd2215c0a80843aaf6e82",
+      "chars": 1670
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 95,
+      "sha256": "2c5a86c394b6fcfd9095d5c2587a42b40736e76a039b2b52e4222780663164fe",
+      "chars": 937
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 96,
+      "sha256": "f7c5781e215f63c2f26a5fd559a3bb1d8ce927cd4089dc66c76b306c965b07b5",
+      "chars": 1336
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 97,
+      "sha256": "138374ca7cdc09978df5687674b1fc9f2786c7343e45cbc1dfbbb12e4dfb8914",
+      "chars": 3115
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 98,
+      "sha256": "dd0b38d41c81e0a0c059e03885636057a537237a847231f06a3a41eb58810969",
+      "chars": 1600
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 99,
+      "sha256": "696eef489d02d16677aefc062124229d07020bbb07d8cbb24b9f33bb4f4a4d42",
+      "chars": 1693
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 100,
+      "sha256": "0d0425b03eb01e337140c78653d58c1a8072ce4947a105e88b04d8f2b856b901",
+      "chars": 1182
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 101,
+      "sha256": "a2ccded60adb725c87d80c3af15f4bd6ab1bc0879565e2c5467f4a85b2f9f14a",
+      "chars": 786
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 102,
+      "sha256": "d39abc9a1312843f646f92fb814ad238a1fcfb70c5b5676b22537464c2c18acc",
+      "chars": 1502
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 103,
+      "sha256": "394e92ad34b094f75e794c1af4ec9b1f1fb0a68e40ec534b614357c55a203068",
+      "chars": 889
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 104,
+      "sha256": "ff895b2053db7e4e30c181431c9efb140013162deb25daced7088e3f09b279a3",
+      "chars": 327
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 105,
+      "sha256": "0f1640bd04ca28b0295a0b14f3b8c41f2539b3c62abdab3f07f01d7938034b4c",
+      "chars": 2137
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 106,
+      "sha256": "34fadbfb73751766f242e2d89c8f43e266b7ab75640cff46a6424cdd15048fc3",
+      "chars": 1656
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 107,
+      "sha256": "52d13b1f3a05648c77db62793895a9653751b6506838bb94479cc171825755b4",
+      "chars": 2240
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 108,
+      "sha256": "f0456baa9c13475d38872a8c47b2b74530d70eda039a22db291d7e0c3b28fcf4",
+      "chars": 2029
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 109,
+      "sha256": "6d9d8139e98b13777c47d8946afba13acea86e87ff5e4b880d745a0f30f7a509",
+      "chars": 2393
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 110,
+      "sha256": "7ce06c69fb003a81917d21ce2886f6265141fb0d86ec3852c966ad0175b743e1",
+      "chars": 2039
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 111,
+      "sha256": "07b7defb7b6d63535c439c790c968433da31cb7105bc5a44713ae24ec85bb0a9",
+      "chars": 1727
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 112,
+      "sha256": "0bfed17e6bb85ede5a904d74ac8cb307236ea59455593d1a5ce3521aa08fa3c3",
+      "chars": 1639
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 113,
+      "sha256": "bb09b6e6e77459c59013303fa033c4fbb3d3003cb21b148939d99dd00ce1fbe2",
+      "chars": 1232
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 114,
+      "sha256": "54ece6afd98603b7cf601147aa35ed6a30d080efb22d45927f5082206bf9ef5c",
+      "chars": 1634
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 115,
+      "sha256": "837c17dafaf1cf6bd91f63377437ec54f97d17da77bba5e73ac0c0e8bb1cb9dc",
+      "chars": 1508
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 116,
+      "sha256": "58fc3be71f9cd8ddba8b67f30c5227ab73993a9b85e67d8902d3fa205dc9de95",
+      "chars": 1604
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 117,
+      "sha256": "6ff275ea39dd945bdecebdc0ced94051c504423962e4cd12a34dd7678f6301b7",
+      "chars": 1579
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 118,
+      "sha256": "157e3e70be77a6820e7fc365cd5e79652776b9e549477ca5b4e675740199c5e1",
+      "chars": 2284
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 119,
+      "sha256": "d4e2c24f500dcb3e17301ac3071a107c2ee8310a8f2cefebfe51b1f87640ad10",
+      "chars": 2387
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 120,
+      "sha256": "2408dc5954bc38dfb54ff73b442fc50fb5c27fc9bcfbe927d361ea36277ec5b5",
+      "chars": 2185
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 121,
+      "sha256": "9865a1e09d6840300d981b2ed65c533f107c44559148fe9264ad572f1e8eb865",
+      "chars": 2043
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 122,
+      "sha256": "195d84dbe1397af79ca617d8208ee8f63f7695b58ee074ba0844108b3b36cf1f",
+      "chars": 1123
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 123,
+      "sha256": "dfdc2ae9ae87dc0dd23f91bd495c6c1f1b49c293cd4da2dbe9ac1f91a47411d8",
+      "chars": 883
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 124,
+      "sha256": "04dcc3255579f9a9d00a801a765addb8204dd0c6e1ed8623f6de39dcbc612775",
+      "chars": 1688
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 125,
+      "sha256": "dda5f483a31bc93eb6a9ddae71e8b82be571c88d1fee7f7520f0e1f545306afc",
+      "chars": 647
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 126,
+      "sha256": "01347472cfea2b09814681bc61498bb7789d0ebea53f2601aebfba8d5e204000",
+      "chars": 1845
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 127,
+      "sha256": "e369b1119322867d4f28d94fe7740442fe006400d9960fdcf5c66c5d2faf26b6",
+      "chars": 881
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 128,
+      "sha256": "7041ca73e7241733291a0ad340d5dae7f9fe34136be623e2d035061bf74e7182",
+      "chars": 301
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 129,
+      "sha256": "deefa9e4c74b89e7a36df99eeb1697b53ed022c78f39da3e89ede94d2d35acdc",
+      "chars": 1638
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 130,
+      "sha256": "8813ce62f21c02e14c9e91c9168f349324b74de1eee2240001e7f8aa5c28bd34",
+      "chars": 2385
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 131,
+      "sha256": "3330e1387597bd0080a9cc908bc4f7ee5856dfa5c862035a5dde0c4f0716c3e9",
+      "chars": 2471
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 132,
+      "sha256": "cd994e67c236478b76558d48fe8247f801e72c8ebdaac20c9847bd9d4243ea0a",
+      "chars": 2215
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 133,
+      "sha256": "26adeed6f49d80b25879daf41a0db5abc7653dc30581b8c13f79cb4aa4fda570",
+      "chars": 2331
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 134,
+      "sha256": "7a9ef2926d882c1e8e2a56453facdeb25f3572d80596b1bb1a634de71ae6c6d5",
+      "chars": 2051
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 135,
+      "sha256": "1b6c05ca9d528794a7cc31bd8d6f6161ba5c41bc77130e73f21524e29180c37c",
+      "chars": 2752
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 136,
+      "sha256": "1ea13b4d78a3641e15017f59fb661d4cb18aa33b0b13a25202dd698bf41b59c2",
+      "chars": 2277
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 137,
+      "sha256": "cef7b1dc8c09665832e5822b1ab77bb3dc9e16be783923bc59653efd222d8d41",
+      "chars": 1603
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 138,
+      "sha256": "12643e8d05ff77545dcf63dd08b320409654ea4230c478759fae6a9ae9418af6",
+      "chars": 1285
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 139,
+      "sha256": "1558dbfa384f1e60fc3f2f99646b78853318c3c0a396b66b927f08a523f2e44c",
+      "chars": 1306
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 140,
+      "sha256": "4ba7a2be7c372e8ed96007b1c5117065be5affa34bd33726f3211e8e3552bb73",
+      "chars": 1696
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 141,
+      "sha256": "20b2d40027ed71792f4bb8d70af143ffd2277f2812ee34bc31ed6fccbdd76a61",
+      "chars": 2617
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 142,
+      "sha256": "b19fe596070ad20a3ac248e4d2d54d1e7d8e80f2127ea4367a3a9a5b6a2b7616",
+      "chars": 1622
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 143,
+      "sha256": "985270a85573b756fd5857dd0534711057500e5c75174eb1dc12941c176e2d5a",
+      "chars": 2478
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 144,
+      "sha256": "ee612fc278b2767820c96e77067b3d555a68f3cadb247c5b1c21936269386638",
+      "chars": 1725
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 145,
+      "sha256": "c07c8781d12927df7fc6076ae8575dfe7cf0f0d45cdb2f7f47955b0b3c519dfa",
+      "chars": 2170
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 146,
+      "sha256": "c64abf9c7d867e4fb7e6cc1b393526a86681a7d859b35c6ce4bebb3659137758",
+      "chars": 983
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 147,
+      "sha256": "de0145efc49f4a02750c22925d7db1a03e4257640e55fc58c06cdee2b25b31c2",
+      "chars": 1602
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 148,
+      "sha256": "573bced69b0ce9e38c1c201bdb0428775743967cd495672fda6723153b0de18c",
+      "chars": 1845
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 149,
+      "sha256": "613e4d764664d5c76c7be89f3fc4828f0bc454dec72cb6949118517e5ae9199d",
+      "chars": 131
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 150,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 151,
+      "sha256": "fd4f65a003355708dc5d0ad668aea43819a4b8b99adc9712ce026028155b6fdf",
+      "chars": 3347
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 152,
+      "sha256": "3bc02ff82e76fd0d95be9df57e1b528766723a9a29be99896da2d89a2735878d",
+      "chars": 3016
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 153,
+      "sha256": "285317db0f4da9ed3890e99cb6fa00e9d0ef4f9255affa342edca2dc47cc432d",
+      "chars": 1788
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 154,
+      "sha256": "924eca085ffa7c7936aa4f5ed9c99c705d472a4841bb0b38468d48fd7bfe0b4f",
+      "chars": 1139
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 155,
+      "sha256": "a3cb179eaf47f9c0197332fce40c5aa466492d403678ac9ca826ab77658536d3",
+      "chars": 2123
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 156,
+      "sha256": "25443c3940876c47a14ea9445fa532e68bea2b0a0b68be50397867141e9fccf2",
+      "chars": 803
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 157,
+      "sha256": "c48199f219fd354e4a5065f8fca4a683230bef58efc6547c1970ebcf79082000",
+      "chars": 2585
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 158,
+      "sha256": "2812f3e1bf79343b6a8a67767c199ac72f5b04264dd0d850a92e7b0f2e927372",
+      "chars": 1618
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 159,
+      "sha256": "f358c4293a1aad211320a85f57cacc525b1106c3aac3adfba36f59f892288e19",
+      "chars": 1810
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 160,
+      "sha256": "22ac11d6fd12f001c2a828ae7b26d0d4267f435b906eb3f480d05c205d5648fe",
+      "chars": 1863
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 161,
+      "sha256": "429ef9b0aa5b3c3ce572f142f439ffaea9efb6455c9962b47af4890c3cba336d",
+      "chars": 1015
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 162,
+      "sha256": "f2760bfa7ba4d58d1b945bbd5d435a7c2dbdfed5fbbe4b05f982a838fdeb8727",
+      "chars": 3723
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 163,
+      "sha256": "dc683849481baeaf7aa6ff661908753fa23e7832b8a43dd80da5d731ae8480a5",
+      "chars": 2828
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 164,
+      "sha256": "188a0817980b4d13c0d2503205769d9b37f8abd6784ab598a428e4b0e0cfd623",
+      "chars": 2301
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 165,
+      "sha256": "246c48e1da3e9745f1800a76e37071208086cc6b7b1500920b4946c065657a15",
+      "chars": 1873
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 166,
+      "sha256": "4c390a19476fd3d13844070112995f5a5330b189538bb6f9502849fb1d08bc27",
+      "chars": 1756
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 167,
+      "sha256": "5c8802630e06bd796de733595601267f3583eab629421da11a16cbe6102a2c19",
+      "chars": 1859
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 168,
+      "sha256": "c4c6fe3378924f7eeb899873727ec58e9a94415f56092b75dc174baa6c0e9cc0",
+      "chars": 896
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 169,
+      "sha256": "ebb6397ce3f3c59627c9d37b9d365ac4579c560c19eb3e5965bfa613042778e1",
+      "chars": 1879
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 170,
+      "sha256": "2ea1b080752ec026fec833ff2b4b1e1c735d59423f76f69e551244029bb131a6",
+      "chars": 3434
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 171,
+      "sha256": "3d4ab3fc0fde809b0545fa89119b39e79603431eb6154d64cee2a0d9c7cb6896",
+      "chars": 1311
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 172,
+      "sha256": "bc3a1eabb4efc70a906440484635c0dc476c51c0457970b27e2670b69e229e17",
+      "chars": 1057
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 173,
+      "sha256": "1b25d3349b6fc33feb0f867eb8beb650ca6f318d7afac9cb1b5ed8aefb33a59a",
+      "chars": 2964
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 174,
+      "sha256": "555b75e4c123953868bf4d3ddca9fd86dd3d5a44742c7e59c973597f25a74ab2",
+      "chars": 1607
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 175,
+      "sha256": "270198e4b02b38f00f66ed7f6d0326ad4de28e2d911ffa8a97503195bea627f1",
+      "chars": 1719
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 176,
+      "sha256": "328331b3fe649fc8d2570a00f843a6a250bbce14811f5cbdde01dfcf25b5ee1b",
+      "chars": 2006
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 177,
+      "sha256": "28aeadef149f5bd1261f73fe3a4a7a71c1525d0fa3dd6909f967ec3c8fd70c86",
+      "chars": 1914
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 178,
+      "sha256": "c7cb75c5fe0c320c1b297f8ac3ba56b4ba53506591a7968746843ae98cdeda30",
+      "chars": 3704
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 179,
+      "sha256": "928255927b56e050df9c773da8d0fb985dbbf770712b721e473e4eb4151b4f1a",
+      "chars": 2467
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 180,
+      "sha256": "d12f884baef9670f53f8c2562bebefb27c0ddf7bfca2978568fe4d948f8ab625",
+      "chars": 1755
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 181,
+      "sha256": "e3d31284bc88835fdadd014d8fbac2fb628f524a259ec2bcf5580cca92a05b14",
+      "chars": 1824
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 182,
+      "sha256": "aaf8c2072918f812e3bc822a9a3850e1847465627021f0a677f0fd11e5871e59",
+      "chars": 1788
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 183,
+      "sha256": "f76963e233dae78108f752cd6dcf3eb446912db8f9d718b4fb21817f096fee4c",
+      "chars": 1541
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 184,
+      "sha256": "4522d701409166292a185e715617b25691618d1dc6a6c59aeac3e57c3e3e2865",
+      "chars": 2033
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 185,
+      "sha256": "7205b4a1df3572c96f1206a23f8fe7f74fd2ef518cb8dc49b8cc56eed4ffb2a8",
+      "chars": 1679
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 186,
+      "sha256": "9b8cfbfef8be49c2b3cf02daf61eb832d6e1460156269beeaf51590417aa9f8b",
+      "chars": 892
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 187,
+      "sha256": "0882da8f0911772e6f649c9bccd283b1524b57a38a21d0b975cfe7d9fc7c7655",
+      "chars": 1834
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 188,
+      "sha256": "d00a503d265b83a83f051714c86af24990b37d404d73dd8b169059974e2ae5c0",
+      "chars": 1672
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 189,
+      "sha256": "8cea8503603194e584e36caaf02eaef143c39d618ec22a77a756ec116801a1b8",
+      "chars": 1681
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 190,
+      "sha256": "0684eb94dfd218fc11f86efa332ab37ee6038973a386c9b1898b4c609b01af3d",
+      "chars": 579
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 191,
+      "sha256": "8043ac4ec3f461d024c80b68d6d466096489cd5b57fd1c4591f1307743f732a0",
+      "chars": 2649
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 192,
+      "sha256": "6e463b5fc01f3c95bc466bc719c9601b7b73035adf26981c0eff5309f0f0dd4f",
+      "chars": 2452
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 193,
+      "sha256": "2d035af6d5a3fd7d0fcf288ac0bf64718aada973cd11767a173d154d9427c52e",
+      "chars": 1345
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 194,
+      "sha256": "89bcbce6d4c8b0c492eeebd7ce6cff5ed02821889a6b78c3dc56ab2660193ce4",
+      "chars": 1615
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 195,
+      "sha256": "8e26430a88339258b7f47c382b1a52a41ae6a50a99f73a46fad96b6cb5d09605",
+      "chars": 1298
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 196,
+      "sha256": "35a3be3b1616ca4bdf86d343ee3f6f330f79f87616bf3af80884f6f1db9b9c6a",
+      "chars": 2081
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 197,
+      "sha256": "f47b2cf5e9ef929f0e2fdc3b8ec4e5452de8cf1589331b35ccf0a3df4bdc4106",
+      "chars": 1040
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 198,
+      "sha256": "25aae61b44295c2b72d3ad623ef428537f806b06c05cf60f12668b7e29914e41",
+      "chars": 936
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 199,
+      "sha256": "5f0fd3579c99ff7a84534faac9a2845ff6252229038f4ad8a12ae9df3a9888db",
+      "chars": 2567
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 200,
+      "sha256": "c45546a74beb9f4492795ef41e6f0b55555726b7147c4b504da70ce2896d76bd",
+      "chars": 2133
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 201,
+      "sha256": "ed17f26629336f988218c825ace94e8dfb4e94e9daef8cf817585907be54828c",
+      "chars": 1502
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 202,
+      "sha256": "43537e66a521a4484752cd51666c507a9425e65d8ad170a713a8047ede83b525",
+      "chars": 2102
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 203,
+      "sha256": "d96d88ed4d69f1d5a14f43e5d981e66af4df96d9c24b79e4c317ea31430218cb",
+      "chars": 2034
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 204,
+      "sha256": "828a3d90b5d575e6e70d9aab22ecc70737c1e740cb8fc2e19cd76727d88cb968",
+      "chars": 979
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 205,
+      "sha256": "ee45e6650e2e1f510ee056e46cac22bef47ad7099350ded1b45dc87c5756fe3b",
+      "chars": 2029
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 206,
+      "sha256": "b35b06ee31f32a5f8b08d9701dcccd4cd0f1418665bffcfc985b12b468070252",
+      "chars": 2256
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 207,
+      "sha256": "ed94320e804e4bd9d26a6573dff7a95a0e9a9af528897d6b104304a55b9f05a5",
+      "chars": 3360
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 208,
+      "sha256": "193eff5bf9677496eac3c84cbca1c607b9d42c9c6cf2a0fb7428104469dcbd4f",
+      "chars": 2394
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 209,
+      "sha256": "784321ff7ff7e82ddade6f7c0cb2b1bf5c85f11b73cf99ce40639fed46d4a582",
+      "chars": 2649
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 210,
+      "sha256": "03a5dbd84b9636b48d03a111a76a61b194b29f5a0eb03174ef68ff6c21db041b",
+      "chars": 1845
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 211,
+      "sha256": "b8c37d73f8e08784807d0e75bf352f6596d24e6f34bc746b3beeafffe5523d30",
+      "chars": 1400
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 212,
+      "sha256": "7f9ff8f475e82a2b7d1a8a62eadc8e582e086f820a099fe630b7183b612385d3",
+      "chars": 1590
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 213,
+      "sha256": "db0b61d1fa879a64e56e0b239bf8a326c54ef1c675d8c345721f4eadfecb8816",
+      "chars": 1638
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 214,
+      "sha256": "f2a3ffbe20c79422c6756b068e7a7931d9ca0f501ea778658a7b854a19014a89",
+      "chars": 1770
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 215,
+      "sha256": "c71eba0bdedc0c43a16055378e218909889c8ad16eb22439fb092e33bf71e6d5",
+      "chars": 1685
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 216,
+      "sha256": "778d20ac9be1e4461b96a2bb99fab9434b49e1d20161cd09712855e77a20f466",
+      "chars": 1125
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 217,
+      "sha256": "254f2d96ea37edce98a151b160e7289e8ca6e95703f33d8e104410fe1a1d46a0",
+      "chars": 1843
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 218,
+      "sha256": "838f5277da967f2fc9c4e4a5b0f6656256ecf97183d4d9c4b2afbd56e0ab2e0f",
+      "chars": 1655
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 219,
+      "sha256": "d5d5a4aac8771b490aef21c31e7e7f8b370ae6b381b4f9b0a50d2bcea51dba35",
+      "chars": 1565
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 220,
+      "sha256": "829112b1c3663874bf98498185d5db1e9528aa1c7357ba8e3a1a16ecdd3bab60",
+      "chars": 1613
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 221,
+      "sha256": "7e00b4e226d4a026ef28ea07aa5afaa4d1738492c258d21fff13ce700a9cb2cb",
+      "chars": 1460
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 222,
+      "sha256": "66cc98dcf5cd02f4f39848a9a3c1d0070de422d01a9f6797610e5223f89bce96",
+      "chars": 404
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 223,
+      "sha256": "6b6c218f42a7990c3ddfbe27c3b4607867828852b51bf1c705877a5fca6ab287",
+      "chars": 132
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 224,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 225,
+      "sha256": "2eb16ca459bfb6633514b951b822e2f171b4f07db5eabf06df79a152506951ff",
+      "chars": 2569
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 226,
+      "sha256": "301f13258f2e02dba515360cdb0f40639f835c6fcf4c9117efa969256668c44e",
+      "chars": 4808
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 227,
+      "sha256": "332f3841deab9ae92e101824392781aeeadfa728b3ccd34592b38b7b85e3b344",
+      "chars": 2415
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 228,
+      "sha256": "c35579f98b1e86e03808fb1f2d3cf9cc89d333418a1744254ba6bd1dc02bb7bb",
+      "chars": 4686
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 229,
+      "sha256": "e2f87859b1c96c1cedbc8f1b7d98d4eb004b7b880d58c1632012e03b8acc6a1e",
+      "chars": 1922
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 230,
+      "sha256": "b7d6d80028784d4e726d0dae2fa84cdd74aa06b8e087171c15755b81e945f529",
+      "chars": 2311
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 231,
+      "sha256": "ddee4ced78adc8c1865d8eaa92c8ddd39893ca5885ce09d01c4d882771fd1701",
+      "chars": 5196
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 232,
+      "sha256": "8d668eabd3bd1136b4240ff2f5ec9d476356375cef1aa66ce7495b924253fd92",
+      "chars": 3543
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 233,
+      "sha256": "525f3f7693261e63bf5527b207d06e55b20c306c66e9b4fa0432e3374b7d19ab",
+      "chars": 1628
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 234,
+      "sha256": "32da2a8b039099a66588fce306ee26aecbc43d8f796518da1b698435a431ec4c",
+      "chars": 1962
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 235,
+      "sha256": "554aa56a1d53b61d468752f964180c5ff7c86f0a04208dea816f6275061415ea",
+      "chars": 2327
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 236,
+      "sha256": "d5cda2f59ac41d527be6e2477510a02fb112cf0a8fb5edd1f3f2b3a5a0e4bdf1",
+      "chars": 1452
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 237,
+      "sha256": "ffe5f95c7c2aa32dbc07d529a2c3ee61927b944b3da84cca8ccb1fab0660b866",
+      "chars": 4181
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 238,
+      "sha256": "5c0a3a55843f71cd75fb62b6c4356e6a3493da2364e309d735c27bdfab9c0360",
+      "chars": 1248
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 239,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0
+    },
+    {
+      "doc_id": "bec-2018",
+      "page": 240,
+      "sha256": "70352bb9a9d3805415b70212e073a7b7a9734f9ad47ade6a8e0bcfb29b7c02fb",
+      "chars": 182
+    }
+  ]
+}

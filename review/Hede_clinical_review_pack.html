@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hede clinical review pack</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #1c2420; font-size: 11pt; line-height: 1.4; margin: 0; }
+.page { page-break-after: always; padding: 0 0 6mm; }
+.page:last-child { page-break-after: auto; }
+.kicker { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: #5c665e; }
+h1 { font-size: 20pt; margin: 4mm 0 2mm; font-weight: normal; }
+h2 { font-size: 15pt; margin: 2mm 0 1mm; font-weight: normal; }
+.ruleid { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9pt; color: #5c665e; }
+.sev { display: inline-block; font-family: 'Segoe UI', Arial, sans-serif; font-size: 9pt; color: #fff; padding: 1mm 3mm; border-radius: 2mm; }
+.cls { font-size: 13pt; margin: 3mm 0 1mm; }
+table { width: 100%; border-collapse: collapse; margin: 3mm 0; }
+td, th { text-align: left; vertical-align: top; border-bottom: 0.3pt solid #c9c7bd; padding: 1.6mm 1mm; font-size: 10pt; }
+th { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; color: #5c665e; border-bottom: 0.8pt solid #1c2420; }
+.box { border: 0.8pt solid #1c2420; padding: 3mm 4mm; margin-top: 5mm; }
+.tick { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt; margin-right: 10mm; display: inline-block; }
+.line { border-bottom: 0.3pt solid #9a9a90; display: inline-block; min-width: 55mm; }
+.small { font-size: 9pt; color: #5c665e; }
+.note { background: #f4f2ea; padding: 2.5mm 3mm; font-size: 9.5pt; margin: 2mm 0; }
+ul { margin: 1mm 0 0 5mm; padding: 0; }
+li { margin: 0.6mm 0; }
+</style></head><body>
+<div class="page">
+<div class="kicker">Hede — offline clinical triage</div>
+<h1>Clinical review pack</h1>
+<p>Every rule below is transcribed from a guideline page and marked <em>clinical_signoff: false</em>. Nothing here may be used to advise a health worker until a named clinician has read the cited page and marked the sign-off box.</p>
+<table>
+<tr><th>Modules</th><th>Rules</th><th>Signed off</th><th>Transcription verified</th></tr>
+<tr><td>adult-16y-plus, fever-2m-to-5y, newborn-0-to-2m</td><td>25</td><td>0</td><td>all</td></tr>
+</table>
+<h2>How to review one rule</h2>
+<ul>
+<li>Open the source page cited in the row. A page hash is recorded for it, so the page you read is the page transcribed.</li>
+<li>Compare the conditions and the action against that page. Tick <strong>agree</strong>, <strong>disagree</strong> or <strong>amend</strong>.</li>
+<li>If you disagree, write the corrected wording on the line. Disagreements are logged, not silently fixed.</li>
+<li>Initial and date the box. A rule with no box ticked stays unsigned and the system refuses to advise from it.</li>
+</ul>
+<div class="note">This pack is a review instrument, not a clinical claim. The engine returns one of three outcomes and two refusals; it never diagnoses and it never prescribes a dose.</div>
+<div class="small" style="margin-top:6mm">Generated from rules/*.json. Coverage: newborn 0–2 months, fever 2 months to under 5 years, adult 16 years and over.</div>
+</div>
+<div class="page">
+<div class="kicker">adult-16y-plus &nbsp;·&nbsp; rule 1 of 25</div>
+<div class="ruleid">BEC-AD-001</div>
+<h2>Airway or speech affected</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">AIRWAY EMERGENCY</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>airway threatened is true</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>airway threatened</strong> — any of: speech normal is false; noisy airway is true; drooling is true; no air movement is true</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Open the airway by the method that matches the cause</li><li>Clear fluid or a foreign body from the airway</li><li>Give oxygen</li><li>Reassess after each step</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO-ICRC Basic Emergency Care 2018</td><td>26</td><td>Module 1, ABCDE table, airway row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">adult-16y-plus &nbsp;·&nbsp; rule 2 of 25</div>
+<div class="ruleid">BEC-AD-002</div>
+<h2>Breathing compromised</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">BREATHING EMERGENCY</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>breathing emergency is true</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>breathing emergency</strong> — any of: respiratory distress is true; cyanosis is true; apnoea is true</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give oxygen</li><li>Assist breathing if breathing is inadequate</li><li>Reassess after each step</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO-ICRC Basic Emergency Care 2018</td><td>27</td><td>Module 1, ABCDE table, breathing row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">adult-16y-plus &nbsp;·&nbsp; rule 3 of 25</div>
+<div class="ruleid">BEC-AD-003</div>
+<h2>Circulation compromised</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">CIRCULATORY EMERGENCY</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>shock signs is true</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give oxygen</li><li>Obtain intravenous or intraosseous access</li><li>Give fluids and reassess</li><li>Look for a bleeding source or another cause</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO-ICRC Basic Emergency Care 2018</td><td>27</td><td>Module 1, ABCDE table, circulation row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">adult-16y-plus &nbsp;·&nbsp; rule 4 of 25</div>
+<div class="ruleid">BEC-AD-004</div>
+<h2>Reduced consciousness or convulsion</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">DISABILITY EMERGENCY</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>disability emergency is true</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>disability emergency</strong> — any of: avpu is one of: pain, unresponsive; convulsion is true</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Check the glucose level</li><li>Check pupils and limb movement</li><li>Protect the airway during a convulsion</li><li>Reassess after each step</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO-ICRC Basic Emergency Care 2018</td><td>28</td><td>Module 1, ABCDE table, disability row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">adult-16y-plus &nbsp;·&nbsp; rule 5 of 25</div>
+<div class="ruleid">BEC-AD-005</div>
+<h2>Responds only to voice</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">ALTERED MENTAL STATUS</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>avpu is one of: voice</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Check the glucose level</li><li>Reassess consciousness</li><li>Look for a cause before handing over</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO-ICRC Basic Emergency Care 2018</td><td>28</td><td>Module 1, ABCDE table, disability row, AVPU</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">adult-16y-plus &nbsp;·&nbsp; rule 6 of 25</div>
+<div class="ruleid">BEC-AD-006</div>
+<h2>No emergency sign in the ABCDE screen</h2>
+<div><span class="sev" style="background:#2e7d4f">GREEN</span> <span class="cls">NO EMERGENCY SIGN FOUND</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>airway threatened is false</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>breathing emergency is false</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>shock signs is false</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>disability emergency is false</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>airway threatened</strong> — any of: speech normal is false; noisy airway is true; drooling is true; no air movement is true</li><li><strong>breathing emergency</strong> — any of: respiratory distress is true; cyanosis is true; apnoea is true</li><li><strong>disability emergency</strong> — any of: avpu is one of: pain, unresponsive; convulsion is true</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Continue the assessment and repeat the screen if the condition changes</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO-ICRC Basic Emergency Care 2018</td><td>26</td><td>Module 1, ABCDE screen, all rows negative</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 7 of 25</div>
+<div class="ruleid">IMCI-FV-001</div>
+<h2>Danger sign present with fever</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">VERY SEVERE FEBRILE DISEASE</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>any general danger sign is true</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>any general danger sign</strong> — any of: unable to drink; vomits everything; had convulsions; lethargic or unconscious; convulsing now</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Start the first dose of an appropriate antibiotic</li><li>Treat to prevent low blood sugar</li><li>Refer urgently to hospital</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 fever chart, pink row, first condition</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 8 of 25</div>
+<div class="ruleid">IMCI-FV-002</div>
+<h2>Stiff neck with fever</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">VERY SEVERE FEBRILE DISEASE</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>stiff neck is true</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Start the first dose of an appropriate antibiotic</li><li>Treat to prevent low blood sugar</li><li>Refer urgently to hospital</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 fever chart, pink row, second condition</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 9 of 25</div>
+<div class="ruleid">IMCI-FV-003</div>
+<h2>Measles with a severe complication sign</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">SEVERE COMPLICATED MEASLES</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>measles recent is true</td></tr><tr><td style='width:22mm' class='small'>ANY</td><td>any general danger sign is true</td></tr><tr><td style='width:22mm' class='small'>ANY</td><td>corneal clouding is true</td></tr><tr><td style='width:22mm' class='small'>ANY</td><td>deep extensive mouth ulcers is true</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>any general danger sign</strong> — any of: unable to drink; vomits everything; had convulsions; lethargic or unconscious; convulsing now</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give vitamin A treatment</li><li>Start the first dose of an appropriate antibiotic</li><li>If eye pus or corneal clouding, apply tetracycline eye ointment</li><li>Refer urgently to hospital</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 measles table, pink row</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 10 of 25</div>
+<div class="ruleid">IMCI-FV-004</div>
+<h2>Measles with eye or mouth complication</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">MEASLES WITH EYE OR MOUTH COMPLICATIONS</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>measles recent is true</td></tr><tr><td style='width:22mm' class='small'>ANY</td><td>pus from eye is true</td></tr><tr><td style='width:22mm' class='small'>ANY</td><td>mouth ulcers is true</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give vitamin A treatment</li><li>If eye pus, treat the eye infection with tetracycline eye ointment</li><li>If mouth ulcers, treat with gentian violet</li><li>Review in 3 days</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 measles table, yellow row</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 11 of 25</div>
+<div class="ruleid">IMCI-FV-005</div>
+<h2>Measles without eye or mouth complication</h2>
+<div><span class="sev" style="background:#2e7d4f">GREEN</span> <span class="cls">MEASLES</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>measles recent is true</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give vitamin A treatment</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 measles table, green row</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 12 of 25</div>
+<div class="ruleid">IMCI-FV-006</div>
+<h2>Malaria test positive</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">MALARIA</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>malaria test is one of: positive</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give the recommended first-line oral antimalarial</li><li>Give antibiotic treatment if a bacterial cause is identified</li><li>Tell the carer when to return immediately</li><li>Review in 3 days if fever persists</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 fever chart, yellow row, test positive</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 13 of 25</div>
+<div class="ruleid">IMCI-FV-007</div>
+<h2>Malaria test negative, another cause found</h2>
+<div><span class="sev" style="background:#2e7d4f">GREEN</span> <span class="cls">FEVER: NO MALARIA</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>malaria test is one of: negative</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>other bacterial cause is true</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give antibiotic treatment for the identified bacterial cause</li><li>Tell the carer when to return immediately</li><li>Review in 3 days if fever persists</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 fever chart, green row, test negative</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 14 of 25</div>
+<div class="ruleid">IMCI-FV-008</div>
+<h2>Fever where malaria is not a risk and no danger sign is present</h2>
+<div><span class="sev" style="background:#2e7d4f">GREEN</span> <span class="cls">FEVER</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>malaria risk is one of: none</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>any general danger sign is false</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>stiff neck is false</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>any general danger sign</strong> — any of: unable to drink; vomits everything; had convulsions; lethargic or unconscious; convulsing now</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give antibiotic treatment for any identified bacterial cause</li><li>Tell the carer when to return immediately</li><li>Review in 2 days if fever persists</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 fever chart, green row, no malaria risk</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 15 of 25</div>
+<div class="ruleid">IMCI-FV-009</div>
+<h2>No malaria test available, high-risk setting</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">MALARIA</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>malaria test is one of: unavailable</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>malaria risk is one of: high</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Classify as malaria and treat as malaria</li><li>Review in 3 days if fever persists</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 footnote 3, high-risk arm</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">fever-2m-to-5y &nbsp;·&nbsp; rule 16 of 25</div>
+<div class="ruleid">IMCI-FV-010</div>
+<h2>No malaria test available, low-risk setting, no obvious cause</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">MALARIA</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>malaria test is one of: unavailable</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>malaria risk is one of: low</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>other bacterial cause is false</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Classify as malaria and treat as malaria</li><li>Review in 3 days if fever persists</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>IMCI Chart Booklet 2014</td><td>8</td><td>p8 footnote 3, low-risk arm</td><td>All rights reserved</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 17 of 25</div>
+<div class="ruleid">IMCI-NB-001</div>
+<h2>Any sign of possible serious bacterial infection</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">Serious bacterial infection or very severe disease</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>psbi signs is true</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>psbi signs</strong> — any of: feeding is one of: not able, not well; convulsions is true; severe chest indrawing is true; temperature is one of: high, low; movement is one of: only when stimulated, none; fb lt7 is true</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give the first dose of intramuscular antibiotics</li><li>Treat to prevent low blood sugar</li><li>Keep the infant warm during transfer</li><li>Refer urgently to hospital</li><li>If referral is refused or impossible, treat locally and refer once it becomes possible</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>5</td><td>chart 1, PSBI row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 18 of 25</div>
+<div class="ruleid">IMCI-NB-002</div>
+<h2>Fast breathing from day 7, no other danger sign</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">PNEUMONIA</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>fb 7plus is true</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>psbi signs is false</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>fb 7plus</strong> — all of: fast breathing is true; age days >= 7</li><li><strong>psbi signs</strong> — any of: feeding is one of: not able, not well; convulsions is true; severe chest indrawing is true; temperature is one of: high, low; movement is one of: only when stimulated, none; fb lt7 is true</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give oral amoxicillin for 7 days</li><li>Explain home care</li><li>Review in 3 days</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>5</td><td>chart 1, pneumonia row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 19 of 25</div>
+<div class="ruleid">IMCI-NB-003</div>
+<h2>Umbilical or skin infection without a general danger sign</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">LOCAL BACTERIAL INFECTION</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>local signs is true</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>psbi signs is false</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>fb 7plus is false</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>local signs</strong> — any of: umbilicus red or pus is true; skin pustules is true</li><li><strong>psbi signs</strong> — any of: feeding is one of: not able, not well; convulsions is true; severe chest indrawing is true; temperature is one of: high, low; movement is one of: only when stimulated, none; fb lt7 is true</li><li><strong>fb 7plus</strong> — all of: fast breathing is true; age days >= 7</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give amoxicillin for 5 days</li><li>Show the carer how to treat the local infection at home</li><li>Review in 2 days</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>5</td><td>chart 1, local bacterial infection row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 20 of 25</div>
+<div class="ruleid">IMCI-NB-004</div>
+<h2>No sign of infection</h2>
+<div><span class="sev" style="background:#2e7d4f">GREEN</span> <span class="cls">INFECTION UNLIKELY</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>psbi signs is false</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>fb 7plus is false</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>local signs is false</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>psbi signs</strong> — any of: feeding is one of: not able, not well; convulsions is true; severe chest indrawing is true; temperature is one of: high, low; movement is one of: only when stimulated, none; fb lt7 is true</li><li><strong>fb 7plus</strong> — all of: fast breathing is true; age days >= 7</li><li><strong>local signs</strong> — any of: umbilicus red or pus is true; skin pustules is true</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Explain home care to the carer</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>5</td><td>chart 1, infection unlikely row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 21 of 25</div>
+<div class="ruleid">IMCI-NB-005</div>
+<h2>Jaundice in the first day, or palms and soles yellow</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">SEVERE JAUNDICE</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>jaundice is true</td></tr><tr><td style='width:22mm' class='small'>ANY</td><td>jaundice onset is one of: under 24h</td></tr><tr><td style='width:22mm' class='small'>ANY</td><td>palms soles yellow is true</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Treat to prevent low blood sugar</li><li>Keep the infant warm during transfer</li><li>Refer urgently to hospital</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>6</td><td>chart 2, severe jaundice row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 22 of 25</div>
+<div class="ruleid">IMCI-NB-006</div>
+<h2>Jaundice after 24 hours, palms and soles not yellow</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">JAUNDICE</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>jaundice is true</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>jaundice onset is one of: over 24h</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>palms soles yellow is false</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Explain home care</li><li>Tell the carer to return immediately if palms or soles turn yellow</li><li>If older than 3 weeks, refer to hospital for assessment</li><li>Review in 1 day</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>6</td><td>chart 2, jaundice row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 23 of 25</div>
+<div class="ruleid">IMCI-NB-007</div>
+<h2>No jaundice</h2>
+<div><span class="sev" style="background:#2e7d4f">GREEN</span> <span class="cls">NO JAUNDICE</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>jaundice is false</td></tr></table>
+
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Explain home care to the carer</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>6</td><td>chart 2, no jaundice row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 24 of 25</div>
+<div class="ruleid">IMCI-NB-008</div>
+<h2>Diarrhoea with two signs of severe dehydration</h2>
+<div><span class="sev" style="background:#b03a2b">PINK</span> <span class="cls">SEVERE DEHYDRATION</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>diarrhoea is true</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>severe dehydration two is true</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>severe dehydration two</strong> — at least 2 of: movement abnormal; sunken eyes; skin pinch very slow</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Where no other severe classification is present, give Plan C fluids</li><li>Where another severe classification is present, refer urgently and give frequent oral rehydration sips during transfer</li><li>Tell the carer to keep breastfeeding</li><li>Keep the infant warm during transfer</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>7</td><td>chart 3, severe dehydration row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div><div class="page">
+<div class="kicker">newborn-0-to-2m &nbsp;·&nbsp; rule 25 of 25</div>
+<div class="ruleid">IMCI-NB-009</div>
+<h2>Diarrhoea with two signs of some dehydration</h2>
+<div><span class="sev" style="background:#b07d16">YELLOW</span> <span class="cls">SOME DEHYDRATION</span></div>
+<table><tr><th>Group</th><th>Condition</th></tr><tr><td style='width:22mm' class='small'>ALL</td><td>diarrhoea is true</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>some dehydration two is true</td></tr><tr><td style='width:22mm' class='small'>ALL</td><td>severe dehydration two is false</td></tr></table>
+<div class='note'><strong>Derived signs used above</strong><ul><li><strong>some dehydration two</strong> — at least 2 of: restless irritable; sunken eyes; skin pinch slow</li><li><strong>severe dehydration two</strong> — at least 2 of: movement abnormal; sunken eyes; skin pinch very slow</li></ul></div>
+<table><tr><th>Actions the system will show</th></tr><tr><td><ul><li>Give Plan B fluids and keep breastfeeding</li><li>Where another severe classification is present, refer urgently with oral rehydration sips during transfer</li><li>Tell the carer which signs mean return at once</li><li>Review in 2 days if no improvement</li></ul></td></tr></table>
+<table><tr><th>Source</th><th>Page</th><th>Row</th><th>Licence</th></tr>
+<tr><td>WHO/UNICEF young infant chart booklet 2019</td><td>7</td><td>chart 3, some dehydration row</td><td>CC BY-NC-SA 3.0 IGO</td></tr></table>
+<div class="box">
+<div class="tick">&#9744; agree</div><div class="tick">&#9744; disagree</div><div class="tick">&#9744; amend</div>
+<p class="small" style="margin-top:3mm">Correction: <span class="line"></span></p>
+<p class="small">Reviewer initials <span class="line" style="min-width:25mm"></span> &nbsp; Date <span class="line" style="min-width:25mm"></span></p>
+</div>
+</div></body></html>
