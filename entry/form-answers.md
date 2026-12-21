@@ -1,0 +1,92 @@
+# Entry form answers — Create AI Agents Championship (Hede)
+
+Written 21 Dec 2026. Every claim below is traceable to this repo or to a source read in session.
+Labels: numbers from sources are marked with the source; planning assumptions are named as assumptions.
+
+---
+
+## Tab 1 — AI Agent Concept and Solution
+
+**1. AI Agent Business Description / Hook**
+
+Hede is an offline clinical triage agent for frontline health workers who have no laboratory, no connectivity and often no clinician. It takes only the observations they can actually make, applies a small rule pack in which every rule cites a guideline page, and returns one of three answers: treat and review, refer urgently, or "cannot tell". It never invents a diagnosis, and it prints the rule it decided from.
+
+**2. Problem Statement**
+
+4.9 million children died before their fifth birthday in 2024, including 2.3 million newborns (UN Inter-agency Group for Child Mortality Estimation, reported by WHO, 18 March 2026). The decision that matters happens at first contact: a health worker must separate a child who can be treated from one who must be referred, with no laboratory and often no doctor. Existing tools fail at that point. Paper charts are correct but hard to navigate under pressure. Cloud symptom checkers need connectivity. Generative models are fluent but not auditable: a 2025 meta-analysis of 83 studies reported 52.1% diagnostic accuracy for generative AI and significantly worse performance than expert physicians. No ministry can ask one of them which rule produced the answer.
+
+**3. Proposed AI Agent Business Solution**
+
+A deterministic triage agent. It collects what is observable, evaluates a rule pack transcribed from a named guideline, and returns three outcomes plus two refusals, never a disease guess it cannot support. Two safety properties are enforced in code and covered by tests: a missing answer is never read as a normal finding, and a severe rule that cannot be evaluated blocks a milder answer. Every output prints rule id, source page and licence. The first module is fever in a child aged 2 months to under 5 years, 10 rules. It runs air-gapped on any phone, in milliseconds, at zero marginal cost. Actions are protocol-level only: refer, or first dose as the chart directs. It never selects a drug or a dose.
+
+**4. Existing Solutions**
+
+Three groups. Paper and PDF guidelines: WHO IMCI charts are the standard and remain correct, but they assume a trained reader and are slow to search. Commercial symptom checkers and triage apps: cloud-connected, broad, aimed at well-resourced users, and always answer; one published evaluation reported symptom checkers gathered only 32% of relevant findings. LLM chat assistants and LLM triage projects: a GitHub search returns 13 repositories matching "IMCI triage", all created in 2026, typically relying on cloud or hybrid inference (for example Firebase AI Logic). They answer fluently but cannot cite a row, cannot refuse, and cannot be audited. None of the three groups can hand a district medical officer a decision trail.
+
+**5. Ideal Customer Persona**
+
+Primary user: a community health worker or midwife in a low-connectivity district, aged 25 to 45, phone-first, may carry a thermometer or pulse oximeter but no laboratory, often working alone, seeing 20 to 40 children a week, judged on whether she refers in time. Second user: the NGO health coordinator or district medical officer who is accountable for those decisions and needs an audit trail. Third: a ministry digital health unit. They choose tools on trust, cost and offline capability, not novelty; they cannot pay per query and cannot send patient data off the device.
+
+---
+
+## Tab 2 — Market Opportunity and Competitive Landscape
+
+**6. AI Agent Functionality and Capabilities**
+
+Inputs: age in months; five general danger signs; stiff neck; measles now or within three months; mouth ulcers and their severity; eye signs; malaria risk setting; malaria test result; whether another bacterial cause is present. Output: a classification, a short action list, the rule ids that fired and their cited page. Decisions: deterministic and fully specified by the rule pack, with no autonomy beyond it. Time and cost per action: one evaluation completes in milliseconds on a local device; no API call and no tokens, so marginal cost is zero. No external tools at runtime. The rule pack is the knowledge base; nothing is learned, no patient record is stored.
+
+**7. Target Market and Market Size**
+
+TAM: every community health worker worldwide, 7.6 million (IHME global health workforce estimate for 2023, reported August 2026); at an assumed USD 20 per seat per year that is roughly USD 152 million a year. SAM: the subset in low- and lower-middle-income countries with unreliable connectivity; until we hold per-country data we use a planning assumption of 25 percent, about 1.9 million seats. SOM: first three years, one Malaysian district programme plus one NGO pilot, about 2,000 seats. The price is an assumption and is labelled as one; the workforce figure is sourced. The thing being sized is decision support, not device sales.
+
+**8. Market Opportunity / Market Demand**
+
+Demand is established as need, not yet as purchase. Ministries and NGOs already spend on IMCI training and printed charts, which is the budget line this supports. The unmet need is not the guideline, which exists, but its usable, auditable application at the point of first contact, by a worker who may be alone and offline. Scale indicators: 4.9 million under-five deaths in 2024, 7.6 million community health workers. What we do not have is a signed pilot or a letter of intent, and we state that rather than imply demand we have not tested.
+
+**9. Competitors**
+
+(1) WHO IMCI chart booklet and its PDF - the incumbent, correct, free to read, poor to search, and its 2014 edition is all rights reserved. (2) Ada Health and WebMD symptom checkers - commercial, cloud-based, broad coverage, always answer, no row-level citation. (3) LLM-based triage projects on GitHub, metadata checked 21 December 2026 and code not read: Triageos/triageos (MIT, described as offline-first IMCI decision support, effectively a stub), Chisom-Umeh/ndu-triage (Apache-2.0, describes Firebase AI Logic hybrid inference), Ausamapta/Imci-triage (Swahili-first, no licence detected). Each answers; none we found publishes a rule-level audit trail or a tested refusal path.
+
+**10. Key Differentiators and Unique Value Proposition**
+
+Seven, in order: no generative model in the decision path; refusal as a first-class output, including a tested guard where an unevaluable severe rule blocks a milder answer; every answer prints rule id, source page and licence; zero network at runtime; zero marginal cost and local latency; a licence ledger with third-party sources excluded from the repository; coverage declared in a registry, currently one of six age bands. The one-line position: everything else answers, Hede can decline and shows the row it decided from. The honest limit: the advantage today is mechanism, not evidence.
+
+---
+
+## Tab 3 — Business Model and Commercial Strategy
+
+**11. Go-to-Market Plan**
+
+Twelve months, sequenced around a single constraint: the founder has limited mobility, so field work is done by partner staff. Months 1 to 3: clinical sign-off of the ten fever rules by one named clinician, then publication of the audit record. Months 4 to 6: one pilot with a community health worker network in Sabah, 20 to 30 users, paper-backed where phones are shared. Months 7 to 9: measure missed-emergency and over-referral rates against clinician review, publish the result whether or not it is flattering. Months 10 to 12: approach one NGO procurement channel and one ministry digital health unit with the pilot data. Channels: professional and NGO networks, no paid acquisition.
+
+**12. Revenue Model**
+
+Free individual tier: rule packs offline, no account, no data collected. Institutional licence: annual per-seat fee, priced by country income band, free at point of use in low-income settings, paid in middle- and high-income settings; this is the main line. Services: rule-pack authoring and clinical certification for institutions, priced per module. No per-query charge, because there is no server cost per query. No data monetisation of any kind. Profitability comes from near-zero marginal cost: the recurring cost is guideline transcription and clinician review, not compute. Price levels in section 7 are assumptions, not quotes.
+
+**13. Scalability and Future Development**
+
+Scale by module, not by prompt. Each age band is a separate module with its own danger signs, thresholds and sources: newborn from the 2019 sick young infant booklet, then child, adolescent, adult, pregnancy, older adult. WHO-ICRC Basic Emergency Care (2018) is the planned source for trauma, including its conflict-related injury material. Every module requires three things before it ships: transcription checked against the page, clinician sign-off, licence clearance. Later features: thermometer and pulse oximeter readings only where the guideline gives a threshold; Bahasa Malaysia, English and Arabic interfaces; pictogram and spoken output for low literacy. The deterministic core does not change.
+
+---
+
+## Tab 4 — Technical Development and AI Architecture
+
+**Checkbox: Development Approach** -> Full-Stack / Custom Development
+**Checkbox: Technology Stack** -> Programming languages and frameworks
+(Ticks reflect the build: HTML, CSS, JavaScript and Python. No LLM and no cloud infrastructure are used at runtime, so those options are left unticked deliberately.)
+
+**14. AI Agent Architecture and Workflow**
+
+Input: age, danger signs, symptom answers, optional readings. Step 1, validation: if a required fact is absent the result is "cannot tell", never a default. Step 2, derived facts: any general danger sign is the OR of five observed signs. Step 3, rule evaluation: each rule declares the facts it needs; a rule with a missing fact is recorded as unevaluable, not as false. Step 4, ranking: pink, then yellow, then green. Step 5, guard: if an unevaluable rule is more severe than the fired rule, the result becomes "cannot tell". Step 6, output: classifications, actions, rule ids, source page, licence and sign-off status. No model, no network, no stored state.
+
+**15. Data Sources and Integrations**
+
+Rule packs are transcribed from WHO IMCI Chart Booklet, March 2014, page 8, which is marked all rights reserved; the transcription is paraphrased, citations are page pointers, and the source PDFs are excluded from the repository. Planned sources: WHO IMCI sick young infant 2019 and WHO-ICRC Basic Emergency Care 2018, both CC BY-NC-SA 3.0 IGO. A provenance ledger records title, edition, ISBN, licence, pages read and permission status per document. At runtime: no API, no database, no analytics, no telemetry. Device readings are accepted only where a device exists and the guideline supplies a threshold.
+
+**16. Testing, Performance and Reliability**
+
+14 written cases cover all 10 rules plus both refusal paths. Invariants tested: a missing fact is not read as false; an unevaluable severe rule blocks a milder answer; age outside the band is refused. Python and JavaScript implementations are checked for identical decisions, 14 of 14. A script flags any eight-word verbatim overlap with the source text, currently 0 of 254 strings. Defects found during the build were fixed and recorded: 51 overlaps removed, one guard rewritten. Not yet tested against patients, clinicians or field conditions; no accuracy claim is made, and the metrics that will be reported are missed-emergency rate and over-referral rate.
+
+**17. Data Privacy, Security and Human Oversight**
+
+No network, no account, no telemetry: input stays in the page and is gone when it closes. If counters are kept they are aggregates only, never per-child records. Human oversight is structural: every rule carries a clinical sign-off flag, the interface displays that flag, and the current build reports 0 of 10 signed off, so the banner reads "not clinically signed off" on every screen. Rules without sign-off may be shown for review but may not be used to advise. The agent does not choose a drug or a dose; actions are protocol-level, such as refer urgently or start the first dose as the chart directs.
