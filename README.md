@@ -39,6 +39,12 @@ tests/                                 cases, python tests, JS parity, agent tes
 site/ + tools/build_site.py            the served page and its two offline copies
 tools/check_site.py                    fails if the offline layer is incomplete
 tools/make_icons.py                    draws the install icons
+tools/benchmark.py                     time, cost, determinism -> audit/benchmark.json
+tools/fuzz_invariants.py               two invariants over 4,500 random partial sets
+tools/score_vignettes.py               scores any vignette set; missed vs over-referral
+.github/workflows/ci.yml               runs every check on push
+deck/build_deck.py                     builds the 14-slide pitch deck
+review/submission/                     Agent Card, canvas, summary, scripts, kits
 ```
 
 ## The agent
@@ -140,7 +146,7 @@ never computes an answer.
 |---|---|---|
 | Signal available, nothing installed | <https://hedephilip.github.io/hede-clinical/> | one visit, then cached |
 | Signal today, none tomorrow | the same URL, installed from the browser menu | one visit, then no network |
-| No network at all, or no hosting at all | `docs/hede-offline.html`, one 83 KB file | a phone, a USB stick or an SD card |
+| No network at all, or no hosting at all | `docs/hede-offline.html`, one 84 KB file | a phone, a USB stick or an SD card |
 
 - `site/sw.js` becomes `docs/sw.js`: network first, cache second. An online
   visit always picks up changed rules; an offline visit answers from the copy on
@@ -161,6 +167,20 @@ never computes an answer.
   but that is a batch job: it can re-run the tests nightly or rebuild `docs/`, it
   cannot answer a request, and it stops after 60 days of repository inactivity.
   Pages stays a file host. Nothing here needs it.
+
+## Submission package
+
+`review/submission/` holds what the championship asks for beyond the prototype:
+Agent Card (13 prompts), AI Agent Business Canvas (12 × 4), summary report,
+clinician sign-off kit, interview kit, 2-minute demo script, 6-minute pitch
+script, blinded vignette protocol, and the licence and route-to-market
+decision. `deck/Hede_pitch_deck.pptx` is cover + 12 content slides + closing,
+rebuilt from the repository with `python deck/build_deck.py`.
+
+Three of these need a person, not a script, and the repository says so wherever
+it counts them: clinician sign-off (0 of 25), user interviews (0 of 6), and the
+recorded videos (scripts only). The deck and the entry answers are regenerated
+from the repo, so their numbers match `audit/benchmark.json` on the build date.
 
 ## Licence
 

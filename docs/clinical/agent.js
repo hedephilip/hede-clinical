@@ -16,6 +16,11 @@
   // How much a question is worth asking, by the severity of the rule it unlocks.
   var SEVW = { pink: 60, yellow: 6, green: 1 };
 
+  // Plausible whole-number ranges for numeric findings. Outside the range the
+  // answer is rejected and the question is asked again; it is never stored and
+  // never read as a value. Bounds are a data-entry guard, not a clinical cutoff.
+  var RANGES = { fever_days: { min: 0, max: 30, unit: "days" } };
+
   function parseAge(text) {
     var t = String(text || "").toLowerCase().trim();
     if (/^(newborn|new born|birth|at birth)$/.test(t)) return { days: 0, months: 0 };
@@ -255,6 +260,20 @@
         return advance();
       },
       answer: function (fact, value) {
+        // A number outside its plausible range is sent back, not recorded.
+        if (value !== null && value !== undefined && RANGES[fact]) {
+          var r = RANGES[fact];
+          var ok = typeof value === "number" && isFinite(value) && Math.floor(value) === value &&
+            value >= r.min && value <= r.max;
+          if (!ok) {
+            return {
+              kind: "invalid",
+              fact: fact,
+              text: "Enter a whole number of " + r.unit + " between " + r.min + " and " + r.max + ".",
+              value: value
+            };
+          }
+        }
         s.answers[fact] = value;
         s.asked[fact] = true;
         return advance();

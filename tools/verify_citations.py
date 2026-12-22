@@ -41,9 +41,12 @@ def page_text(doc_id: str, page: int):
 
 
 def main() -> int:
+    # --no-sources: the source PDFs are not in the repository, so a machine
+    # without them (CI) checks the ledger and the recorded hashes only.
+    no_sources = "--no-sources" in sys.argv[1:]
     by_isbn = {d.get("isbn"): d for d in LEDGER["documents"] if d.get("isbn")}
     hash_index = {(p["doc_id"], p["page"]): p["sha256"] for p in HASHES["pages"]}
-    problems, checked = [], 0
+    problems, checked, skipped = [], 0, 0
 
     for rule_file in sorted((ROOT / "rules").glob("*.json")):
         data = json.loads(rule_file.read_text(encoding="utf-8"))
@@ -63,6 +66,9 @@ def main() -> int:
                 continue
             text = page_text(doc["doc_id"], src["page"])
             if text is None:
+                if no_sources:
+                    skipped += 1
+                    continue
                 problems.append(f"{rule['rule_id']}: page {src['page']} not in local copy")
                 continue
             if hashlib.sha256(text.encode("utf-8")).hexdigest() != recorded:
@@ -70,7 +76,9 @@ def main() -> int:
             if rule["transcription_verified"] and not doc.get("pages_read"):
                 problems.append(f"{rule['rule_id']}: marked verified but ledger has no pages_read")
 
-    print(f"rules checked: {checked} | problems: {len(problems)}")
+    print(f"rules checked: {checked} | problems: {len(problems)} | pages re-hashed: {checked - skipped}")
+    if skipped:
+        print(f"  note: {skipped} pages not re-hashed (sources/ absent, --no-sources); run without the flag locally")
     for p in problems:
         print("  " + p)
     return 1 if problems else 0

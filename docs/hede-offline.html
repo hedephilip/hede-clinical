@@ -6,7 +6,7 @@
 <title>Hede — offline clinical triage</title>
 <meta name="description" content="Hede: an offline, deterministic triage agent. One system, a different clinical method per age band, every answer cited to a hashed source page.">
 <meta name="theme-color" content="#1a6b47">
-<meta name="hede-build" content="581d94e8f2cd">
+<meta name="hede-build" content="ee4ceac073b7">
 <style>
   :root {
     --bg: #eef2ee;
@@ -542,6 +542,11 @@ window.HEDE_LABELS = {
   // How much a question is worth asking, by the severity of the rule it unlocks.
   var SEVW = { pink: 60, yellow: 6, green: 1 };
 
+  // Plausible whole-number ranges for numeric findings. Outside the range the
+  // answer is rejected and the question is asked again; it is never stored and
+  // never read as a value. Bounds are a data-entry guard, not a clinical cutoff.
+  var RANGES = { fever_days: { min: 0, max: 30, unit: "days" } };
+
   function parseAge(text) {
     var t = String(text || "").toLowerCase().trim();
     if (/^(newborn|new born|birth|at birth)$/.test(t)) return { days: 0, months: 0 };
@@ -781,6 +786,20 @@ window.HEDE_LABELS = {
         return advance();
       },
       answer: function (fact, value) {
+        // A number outside its plausible range is sent back, not recorded.
+        if (value !== null && value !== undefined && RANGES[fact]) {
+          var r = RANGES[fact];
+          var ok = typeof value === "number" && isFinite(value) && Math.floor(value) === value &&
+            value >= r.min && value <= r.max;
+          if (!ok) {
+            return {
+              kind: "invalid",
+              fact: fact,
+              text: "Enter a whole number of " + r.unit + " between " + r.min + " and " + r.max + ".",
+              value: value
+            };
+          }
+        }
         s.answers[fact] = value;
         s.asked[fact] = true;
         return advance();
@@ -921,7 +940,8 @@ window.HEDE_LABELS = {
                 '<input id="numInput" type="number" inputmode="numeric" min="0" step="1" aria-label="' + esc(q.text) + '">' +
                 '<button class="btn primary" type="button" id="numGo">Enter</button>' +
                 '<button class="btn ghost" type="button" id="numSkip">Not measured</button>' +
-              '</div>';
+              '</div>' +
+              '<p class="sub" id="numErr" role="alert" style="color:var(--pink);margin:8px 0 0"></p>';
     }
 
     html += '<div class="qfoot"><span class="tiny">' + esc(q.band) + ' · rule set ' + esc(q.bandId) + '</span><span class="spacer"></span>' +
@@ -941,7 +961,7 @@ window.HEDE_LABELS = {
       var num = document.getElementById("numInput");
       document.getElementById("numGo").addEventListener("click", function () {
         if (num.value === "") { num.style.borderColor = "var(--pink)"; num.focus(); return; }
-        answer(q.fact, parseInt(num.value, 10), num.value);
+        answer(q.fact, Number(num.value), num.value);
       });
       document.getElementById("numSkip").addEventListener("click", function () { answer(q.fact, null, "Not measured"); });
       num.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("numGo").click(); } });
@@ -963,8 +983,16 @@ window.HEDE_LABELS = {
   }
 
   function answer(fact, value, label) {
+    var next = agent.answer(fact, value);
+    if (next.kind === "invalid") {
+      var err = document.getElementById("numErr");
+      if (err) err.textContent = next.text;
+      var box = document.getElementById("numInput");
+      if (box) { box.style.borderColor = "var(--pink)"; box.focus(); }
+      return;
+    }
     history.push({ fact: fact, value: value, label: label });
-    current = agent.answer(fact, value);
+    current = next;
     render();
   }
 

@@ -1,0 +1,46 @@
+name: ci
+
+# Runs on every push and pull request. No secrets, no network at test time.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Python tests
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest tests -q
+
+      - name: Browser engine parity
+        run: node tests/parity.js
+
+      - name: Partial-answer parity (1,200 sets)
+        run: node tests/parity_partial.js
+
+      - name: Agent tests
+        run: node tests/test_agent.js
+
+      - name: Fuzz invariants (4,500 partial answer sets)
+        run: python tools/fuzz_invariants.py
+
+      - name: Citations (ledger and recorded hashes; sources are not in the repo)
+        run: python tools/verify_citations.py --no-sources
+
+      - name: Site and offline layer
+        run: python tools/check_site.py
+
+      - name: Benchmark
+        run: python tools/benchmark.py

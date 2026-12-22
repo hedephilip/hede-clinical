@@ -126,7 +126,8 @@
                 '<input id="numInput" type="number" inputmode="numeric" min="0" step="1" aria-label="' + esc(q.text) + '">' +
                 '<button class="btn primary" type="button" id="numGo">Enter</button>' +
                 '<button class="btn ghost" type="button" id="numSkip">Not measured</button>' +
-              '</div>';
+              '</div>' +
+              '<p class="sub" id="numErr" role="alert" style="color:var(--pink);margin:8px 0 0"></p>';
     }
 
     html += '<div class="qfoot"><span class="tiny">' + esc(q.band) + ' · rule set ' + esc(q.bandId) + '</span><span class="spacer"></span>' +
@@ -146,7 +147,7 @@
       var num = document.getElementById("numInput");
       document.getElementById("numGo").addEventListener("click", function () {
         if (num.value === "") { num.style.borderColor = "var(--pink)"; num.focus(); return; }
-        answer(q.fact, parseInt(num.value, 10), num.value);
+        answer(q.fact, Number(num.value), num.value);
       });
       document.getElementById("numSkip").addEventListener("click", function () { answer(q.fact, null, "Not measured"); });
       num.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("numGo").click(); } });
@@ -168,8 +169,16 @@
   }
 
   function answer(fact, value, label) {
+    var next = agent.answer(fact, value);
+    if (next.kind === "invalid") {
+      var err = document.getElementById("numErr");
+      if (err) err.textContent = next.text;
+      var box = document.getElementById("numInput");
+      if (box) { box.style.borderColor = "var(--pink)"; box.focus(); }
+      return;
+    }
     history.push({ fact: fact, value: value, label: label });
-    current = agent.answer(fact, value);
+    current = next;
     render();
   }
 

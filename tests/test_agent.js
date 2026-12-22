@@ -111,5 +111,20 @@ check("record has a time and sign-off line", /HEDE DECISION RECORD/.test(step.re
 check("record mentions no network", /no network/.test(step.record));
 check("trace records tool calls", step.trace.length >= 2, JSON.stringify(step.trace.map(t => t.tool)));
 
+/* 9. a number outside its range is sent back, not stored */
+{
+  const a = newAgent();
+  a.start();
+  a.setAge({ days: 913, months: 30 });
+  const bad = a.answer("fever_days", -3);
+  check("negative days rejected", bad.kind === "invalid", bad.kind);
+  check("rejected value is not stored", a.state().answers.fever_days === undefined, String(a.state().answers.fever_days));
+  check("400 days rejected", a.answer("fever_days", 400).kind === "invalid");
+  check("a fraction is rejected", a.answer("fever_days", 2.5).kind === "invalid");
+  const ok = a.answer("fever_days", 2);
+  check("a valid number is accepted", ok.kind === "question" || ok.kind === "result", ok.kind);
+  check("valid number is stored", a.state().answers.fever_days === 2, String(a.state().answers.fever_days));
+}
+
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

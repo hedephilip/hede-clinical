@@ -4,7 +4,7 @@
 // Strategy: network first, cache second. Online, the newest rules always win.
 // With no signal, the copy already on this device answers. Only same-origin
 // GETs are touched; nothing is sent anywhere.
-const VERSION = "581d94e8f2cd";
+const VERSION = "ee4ceac073b7";
 const ASSETS = [
   "./",
   "./index.html",

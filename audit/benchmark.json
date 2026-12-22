@@ -1,0 +1,32 @@
+{
+  "measured_at": "2026-12-22T06:20:52+00:00",
+  "host": "Windows 11 \u00b7 Python 3.12.2",
+  "rules": 25,
+  "bands_implemented": 3,
+  "vignettes": 37,
+  "samples": 14800,
+  "rounds_per_vignette": 400,
+  "time_per_task_ms": {
+    "mean": 0.07064,
+    "p95": 0.1537,
+    "max": 7.029
+  },
+  "determinism": {
+    "outputs_compared": 14800,
+    "mismatches": 0
+  },
+  "cost_per_task_usd": {
+    "value": 0.0,
+    "basis": "no network call, no model call, no server; compute is the reader's own device",
+    "not_included": "device purchase, charging, clinician time"
+  },
+  "human_approval_share": {
+    "value": 1.0,
+    "basis": "every output is advisory; a health worker acts on it; nothing is auto-executed",
+    "clinician_signoff": "0 of 25 rules signed"
+  },
+  "unknowns": [
+    "time per task without the agent (paper chart lookup) has not been measured",
+    "no patient outcomes measured"
+  ]
+}
