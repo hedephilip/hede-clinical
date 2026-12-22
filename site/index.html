@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hede — offline clinical triage</title>
+<meta name="description" content="Hede: an offline, deterministic triage agent. One system, a different clinical method per age band, every answer cited to a hashed source page.">
+<style>
+  :root {
+    --bg: #eef2ee;
+    --bg-2: #f7faf7;
+    --card: #ffffff;
+    --ink: #14201a;
+    --muted: #5b6a61;
+    --line: rgba(20, 48, 34, .10);
+    --line-strong: rgba(20, 48, 34, .18);
+    --accent: #1a6b47;
+    --accent-2: #2f8f63;
+    --accent-ink: #ffffff;
+    --pink: #b3261e;
+    --pink-bg: #fdeceb;
+    --yellow: #8a5a00;
+    --yellow-bg: #fdf3dc;
+    --green: #1f7a4d;
+    --green-bg: #e8f4ec;
+    --grey: #4d5a53;
+    --grey-bg: #eef1ef;
+    --shadow: 0 1px 2px rgba(16, 40, 28, .04), 0 12px 32px rgba(16, 40, 28, .07);
+    --radius: 18px;
+    --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1210;
+      --bg-2: #0f1815;
+      --card: #131d19;
+      --ink: #e9f1ec;
+      --muted: #94a39b;
+      --line: rgba(255, 255, 255, .08);
+      --line-strong: rgba(255, 255, 255, .16);
+      --accent: #3f9c74;
+      --accent-2: #55b389;
+      --pink: #ff8b80;
+      --pink-bg: #2a1513;
+      --yellow: #e9b949;
+      --yellow-bg: #2a2110;
+      --green: #63c493;
+      --green-bg: #10251a;
+      --grey: #a9b6ae;
+      --grey-bg: #1a2521;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 40px rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(47, 143, 99, .18), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgba(26, 107, 71, .10), transparent 55%),
+      var(--bg);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* header */
+  header.top { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(10px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
+  .top-in { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+  .mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #fff; background: linear-gradient(150deg, var(--accent-2), var(--accent)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 14px rgba(26,107,71,.28); }
+  .brand b { display: block; font-size: 17px; letter-spacing: -.01em; line-height: 1.1; }
+  .brand small { display: block; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+  .top-actions { margin-left: auto; display: flex; gap: 8px; }
+
+  .pill { font: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; transition: background .16s, border-color .16s, transform .16s; }
+  .pill:hover { background: var(--card); transform: translateY(-1px); }
+  .pill.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pill.primary:hover { background: var(--accent-2); }
+  .pill.sm { padding: 7px 12px; font-size: 13px; }
+
+  /* hero */
+  .hero { padding: 34px 0 10px; }
+  body.running .hero { display: none; }
+  .hero h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 10px; font-weight: 800; }
+  .hero p.lede { margin: 0; max-width: 60ch; color: var(--muted); font-size: 16.5px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .fact { font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+  .fact b { color: var(--ink); }
+
+  /* card */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-top: 18px; }
+  .card-pad { padding: 22px 22px 24px; }
+  @media (max-width: 520px) { .card-pad { padding: 18px 16px 20px; } }
+
+  .stepbar { height: 5px; background: var(--line); position: relative; }
+  .stepbar > i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+  .kicker { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+  .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+
+  h2.q { font-size: clamp(21px, 2.6vw, 26px); letter-spacing: -.02em; line-height: 1.2; margin: 0; font-weight: 750; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+  /* age form */
+  .age-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; margin-top: 16px; }
+  input[type=number] { font: inherit; font-size: 26px; font-weight: 700; width: 132px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--bg-2); color: var(--ink); text-align: left; -webkit-appearance: none; appearance: textfield; }
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input::placeholder { color: var(--muted); opacity: .55; font-weight: 600; }
+  h2.q:focus { outline: none; }
+  input[type=number]:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; border-color: var(--accent); }
+  .seg { display: inline-flex; padding: 4px; border-radius: 14px; background: var(--bg-2); border: 1.5px solid var(--line-strong); gap: 2px; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 650; padding: 9px 13px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px dashed var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; }
+  .chip:hover { border-style: solid; color: var(--ink); }
+  .chip.static { cursor: default; border-style: solid; background: var(--bg-2); color: var(--ink); }
+  .chip.static:hover { color: var(--ink); }
+
+  .btn { font: inherit; font-weight: 700; border-radius: 14px; cursor: pointer; border: 1.5px solid transparent; transition: transform .12s, background .16s, border-color .16s, box-shadow .16s; }
+  .btn:active { transform: translateY(1px) scale(.995); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); padding: 14px 22px; font-size: 15.5px; box-shadow: 0 8px 18px rgba(26,107,71,.22); }
+  .btn.primary:hover { background: var(--accent-2); }
+  .btn.ghost { background: transparent; color: var(--muted); border-color: var(--line-strong); padding: 12px 16px; font-size: 14px; }
+  .btn.ghost:hover { color: var(--ink); background: var(--bg-2); }
+  .btn.primary:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+
+  /* options */
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
+  .opt { font: inherit; font-size: 16px; font-weight: 650; text-align: left; padding: 16px 16px; min-height: 56px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--bg-2); color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform .12s, border-color .16s, background .16s, box-shadow .16s; }
+  .opt:hover { border-color: var(--accent); background: var(--card); box-shadow: 0 6px 16px rgba(26,107,71,.10); transform: translateY(-1px); }
+  .opt .bullet { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); flex: none; }
+  .opt:hover .bullet { background: var(--accent-2); }
+  .opt.skip { border-style: dashed; color: var(--muted); font-weight: 600; background: transparent; }
+  .opt.skip:hover { color: var(--ink); }
+  .opt.typed { grid-column: 1 / -1; display: none; }
+  .opt.typed.on { display: flex; }
+
+  .numeric { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
+  .numeric input { font-size: 22px; width: 140px; }
+
+  .qfoot { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .qfoot .spacer { flex: 1; }
+  .tiny { font-size: 12.5px; color: var(--muted); }
+
+  /* result */
+  .verdict { border-radius: 16px; padding: 18px 18px 16px; border: 1px solid var(--line); border-left: 7px solid var(--grey); background: var(--grey-bg); }
+  .verdict.pink { border-left-color: var(--pink); background: var(--pink-bg); }
+  .verdict.yellow { border-left-color: var(--yellow); background: var(--yellow-bg); }
+  .verdict.green { border-left-color: var(--green); background: var(--green-bg); }
+  .verdict .tag { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .verdict .big { font-size: clamp(22px, 3.2vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-top: 4px; }
+  .verdict.pink .big { color: var(--pink); }
+  .verdict.yellow .big { color: var(--yellow); }
+  .verdict.green .big { color: var(--green); }
+  .verdict ul { margin: 12px 0 0; padding-left: 20px; }
+  .verdict li { margin: 4px 0; }
+
+  .cite { margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--card) 70%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; line-height: 1.45; }
+  .cite b { color: var(--ink); font-weight: 600; }
+
+  .metarow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .meta { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); }
+  .meta b { color: var(--ink); }
+
+  details.sheet { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+  details.sheet > summary { cursor: pointer; padding: 11px 14px; font-weight: 650; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 8px; }
+  details.sheet > summary::-webkit-details-marker { display: none; }
+  details.sheet > summary::before { content: "›"; font-size: 18px; color: var(--muted); transition: transform .16s; display: inline-block; }
+  details.sheet[open] > summary::before { transform: rotate(90deg); }
+  details.sheet pre { margin: 0; padding: 0 14px 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+  .sheet-actions { display: flex; gap: 8px; padding: 0 14px 14px; flex-wrap: wrap; }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* drawer */
+  .scrim { position: fixed; inset: 0; background: rgba(8, 14, 11, .45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 30; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); background: var(--card); border-left: 1px solid var(--line); box-shadow: -18px 0 50px rgba(0,0,0,.18); transform: translateX(102%); transition: transform .26s cubic-bezier(.2,.8,.2,1); z-index: 31; display: flex; flex-direction: column; }
+  .drawer.on { transform: translateX(0); }
+  .drawer header { display: flex; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .drawer header b { font-size: 16px; }
+  .drawer .body { padding: 16px 18px 24px; overflow-y: auto; }
+  .drawer p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .scenario { display: block; width: 100%; text-align: left; font: inherit; padding: 13px 14px; border-radius: 13px; border: 1.5px solid var(--line-strong); background: var(--bg-2); color: var(--ink); cursor: pointer; margin-bottom: 9px; transition: border-color .16s, transform .12s; }
+  .scenario:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .scenario strong { display: block; font-size: 14.5px; }
+  .scenario span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .note { font-size: 12px; color: var(--muted); padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px dashed var(--line-strong); }
+
+  footer { padding: 30px 0 44px; color: var(--muted); font-size: 12.5px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    header.top, .hero, footer, .qfoot, .row, .drawer, .scrim, .stepbar { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">H</span>
+      <span><b>Hede</b><small>offline clinical triage</small></span>
+    </a>
+    <nav class="top-actions">
+      <button class="pill" id="btnJudge" type="button">Judge mode</button>
+      <button class="pill" id="btnAbout" type="button">About</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="hero" id="hero">
+    <h1>One system.<br>A different clinical method for every age.</h1>
+    <p class="lede">Hede asks the questions a health worker would ask, routes to the right age band, and returns a cited decision — or refuses, when the rules cannot settle it. No network, no model in the decision path.</p>
+    <div class="facts">
+      <span class="fact"><b id="fRules">25</b> cited rules</span>
+      <span class="fact"><b>3</b> age bands live</span>
+      <span class="fact"><b>0</b> network calls</span>
+      <span class="fact"><b>0 / 25</b> clinically signed off</span>
+    </div>
+  </section>
+
+  <section class="card" id="flow" aria-live="polite">
+    <div class="stepbar"><i id="bar"></i></div>
+    <div class="card-pad" id="stage"></div>
+  </section>
+
+  <footer>
+    <p><strong>Not a medical device.</strong> Rules are paraphrased from cited WHO documents and have not been reviewed by a clinician. Review and demonstration only. <a href="https://github.com/hedephilip/hede-clinical" target="_blank" rel="noopener">Source, audit trail and review pack on GitHub</a>.</p>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="about" aria-hidden="true" aria-label="About Hede">
+  <header><b>About this build</b><span style="flex:1"></span><button class="pill sm" data-close type="button">Close</button></header>
+  <div class="body">
+    <p><strong>What it does.</strong> Reads an age, picks one age band, asks the findings that band needs, and returns the band's own classification with the rule and page it came from.</p>
+    <p><strong>What it refuses.</strong> Ages outside a built band are refused by name. A rule that cannot be evaluated blocks any milder answer. A finding that was not measured is never read as normal.</p>
+    <p><strong>What is not true yet.</strong> 25 rules, 3 of 5 declared bands, 0 of 25 rules clinically signed off, no patient testing. One author wrote both the rules and the test cases, so the tests prove the engine, not the medicine.</p>
+    <p><strong>How it is checked.</strong> Every rule points at a source page whose text is hashed at transcription time; <code>tools/verify_citations.py</code> fails the build if a page drifts. The JavaScript engine is checked against the Python one on 1,200 random partial answer sets.</p>
+    <p style="margin-top:14px"><a href="https://github.com/hedephilip/hede-clinical" target="_blank" rel="noopener">Repository</a> · <a href="https://github.com/hedephilip/hede-clinical/blob/main/review/Hede_clinical_review_pack.pdf" target="_blank" rel="noopener">Clinician review pack (PDF)</a></p>
+  </div>
+</aside>
+
+<aside class="drawer" id="judge" aria-hidden="true" aria-label="Judge mode">
+  <header><b>Judge mode</b><span style="flex:1"></span><button class="pill sm" data-close type="button">Close</button></header>
+  <div class="body">
+    <p>Four runs that show what the agent does, including what it refuses. Answers are filled automatically so you can watch the path; press <em>New assessment</em> to answer by hand.</p>
+    <button class="scenario" type="button" data-demo="newborn-pink"><strong>Sick newborn, one question</strong><span>5 days old · emergency reached on the first finding</span></button>
+    <button class="scenario" type="button" data-demo="fever-worst"><strong>Febrile child, danger signs</strong><span>30 months · general danger signs present</span></button>
+    <button class="scenario" type="button" data-demo="unimplemented"><strong>Child aged 10 years</strong><span>No band implemented · refused, not approximated</span></button>
+    <button class="scenario" type="button" data-demo="unknown"><strong>Newborn, nothing measured</strong><span>Every finding skipped · cannot tell, not green</span></button>
+    <div class="note">A demo fills answers with the most abnormal option. It is labelled on screen and is not a claim about any real patient.</div>
+  </div>
+</aside>
+
+<script src="clinical/data.js"></script>
+<script src="clinical/labels.js"></script>
+<script src="clinical/evaluator.js"></script>
+<script src="clinical/agent.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

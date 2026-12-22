@@ -109,3 +109,23 @@ Three outcomes only: **pink** (urgent referral), **yellow** (treat and review), 
 ## Licence
 
 The source document (WHO IMCI Chart Booklet, 2014) is marked *all rights reserved*. The rule text here is a paraphrased transcription of the decision structure; citations are page pointers, not quotations. `tools/overlap_check.py` reports no 8-word overlap with the source text. Short classification labels and action fragments follow the source wording and would need re-drafting or permission before commercial release. This repository redistributes no part of the source document.
+
+## Public site (judges)
+
+GitHub Pages serves `docs/` at <https://hedephilip.github.io/hede-clinical/>.
+`python tools/build_site.py` rebuilds it from `site/` plus the same rule files the
+desktop app uses; `docs/` is generated and never edited by hand.
+
+The page is the agent itself, not a description of it. **Judge mode** runs four
+paths in one click: a sick newborn reaching an emergency on the first finding, a
+febrile child with danger signs, a 10-year-old refused because no band is
+implemented, and a newborn where nothing was measured (cannot tell, not green).
+Those runs are labelled as demos on screen.
+
+Deep links: `#demo=newborn-pink`, `#demo=fever-worst`, `#demo=unimplemented`,
+`#demo=unknown`, `#age=5days`, `#drawer=judge`.
+
+## Licence
+
+MIT for the code (`LICENSE`). `NOTICE.md` records the cited WHO documents and the
+limits of what is paraphrased.

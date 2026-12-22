@@ -139,6 +139,7 @@
         text: meta[0],
         type: fact.type,
         band: s.band.label,
+        bandId: s.band.id,
         asked: Object.keys(s.asked).filter(function (k) {
           return k !== "age_days" && k !== "age_months";
         }).length
