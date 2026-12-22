@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hede — offline clinical triage</title>
 <meta name="description" content="Hede: an offline, deterministic triage agent. One system, a different clinical method per age band, every answer cited to a hashed source page.">
+<meta name="theme-color" content="#1a6b47">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   :root {
     --bg: #eef2ee;
@@ -257,6 +261,7 @@
     <p><strong>What it refuses.</strong> Ages outside a built band are refused by name. A rule that cannot be evaluated blocks any milder answer. A finding that was not measured is never read as normal.</p>
     <p><strong>What is not true yet.</strong> 25 rules, 3 of 5 declared bands, 0 of 25 rules clinically signed off, no patient testing. One author wrote both the rules and the test cases, so the tests prove the engine, not the medicine.</p>
     <p><strong>How it is checked.</strong> Every rule points at a source page whose text is hashed at transcription time; <code>tools/verify_citations.py</code> fails the build if a page drifts. The JavaScript engine is checked against the Python one on 1,200 random partial answer sets.</p>
+    <p><strong>What runs where.</strong> Nothing runs on a server. GitHub Pages only hands over these few files once; the rules, the engine and the agent are the same files and they run inside this browser, on this device. After that first visit the page is kept for offline use — install it from the browser menu, then it opens with no signal. For a copy that needs no hosting at all, download <a href="hede-offline.html" download>hede-offline.html</a>: one file that runs from a USB stick, an SD card or a shared folder with no network and no power at the other end.</p>
     <p style="margin-top:14px"><a href="https://github.com/hedephilip/hede-clinical" target="_blank" rel="noopener">Repository</a> · <a href="https://github.com/hedephilip/hede-clinical/blob/main/review/Hede_clinical_review_pack.pdf" target="_blank" rel="noopener">Clinician review pack (PDF)</a></p>
   </div>
 </aside>
@@ -278,5 +283,17 @@
 <script src="clinical/evaluator.js"></script>
 <script src="clinical/agent.js"></script>
 <script src="app.js"></script>
+<script>
+  // Offline copy: after one visit the page is cached on this device and opens
+  // with no signal. Skipped on file:// where a single-file copy needs no worker.
+  (function () {
+    if (!("serviceWorker" in navigator)) return;
+    var h = location.hostname;
+    if (location.protocol !== "https:" && h !== "localhost" && h !== "127.0.0.1") return;
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  })();
+</script>
 </body>
 </html>

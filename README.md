@@ -36,6 +36,9 @@ review/Hede_clinical_review_pack.pdf   one page per rule, with sign-off boxes
 tools/overlap_check.py                 flags verbatim overlap with source text
 tools/verify_citations.py              fails if a rule drifts from its cited page
 tests/                                 cases, python tests, JS parity, agent tests
+site/ + tools/build_site.py            the served page and its two offline copies
+tools/check_site.py                    fails if the offline layer is incomplete
+tools/make_icons.py                    draws the install icons
 ```
 
 ## The agent
@@ -124,6 +127,40 @@ Those runs are labelled as demos on screen.
 
 Deep links: `#demo=newborn-pink`, `#demo=fever-worst`, `#demo=unimplemented`,
 `#demo=unknown`, `#age=5days`, `#drawer=judge`.
+
+## Running with no computer of yours
+
+Nothing runs on a server, so no machine has to stay on. GitHub Pages only hands
+over 14 small files; the rules, the engine and the agent are the same files the
+desktop app uses, and they run in the browser of the device in front of the
+health worker. The author's laptop is not involved at any point, and the host
+never computes an answer.
+
+| Situation | What to use | What it needs |
+|---|---|---|
+| Signal available, nothing installed | <https://hedephilip.github.io/hede-clinical/> | one visit, then cached |
+| Signal today, none tomorrow | the same URL, installed from the browser menu | one visit, then no network |
+| No network at all, or no hosting at all | `docs/hede-offline.html`, one 83 KB file | a phone, a USB stick or an SD card |
+
+- `site/sw.js` becomes `docs/sw.js`: network first, cache second. An online
+  visit always picks up changed rules; an offline visit answers from the copy on
+  the device. `VERSION` is a hash of every cached asset, so any rule change
+  produces a new worker and the old cache is dropped.
+- `docs/hede-offline.html` is generated with the five scripts inlined and no
+  external file reference; it opens over `file://`. Copy it to a phone, open it
+  once, and it keeps working with the phone in flight mode.
+- `python tools/check_site.py` checks the worker version against the files, the
+  cache list, the manifest and icon sizes, and that the single file is complete.
+  A headless browser run confirmed the worker installs (11 assets cached), that
+  the page reloads with the network cut, and that the sick-newborn demo still
+  returns PINK offline.
+- Honest limit: with no electricity at all, nothing electronic runs. The
+  fallback is paper — `review/Hede_clinical_review_pack.pdf` is every rule,
+  printable, one page each.
+- GitHub can also run a scheduled workflow (`.github/workflows`, `schedule:`),
+  but that is a batch job: it can re-run the tests nightly or rebuild `docs/`, it
+  cannot answer a request, and it stops after 60 days of repository inactivity.
+  Pages stays a file host. Nothing here needs it.
 
 ## Licence
 

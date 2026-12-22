@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hede — offline clinical triage</title>
+<meta name="description" content="Hede: an offline, deterministic triage agent. One system, a different clinical method per age band, every answer cited to a hashed source page.">
+<meta name="theme-color" content="#1a6b47">
+<meta name="hede-build" content="581d94e8f2cd">
+<style>
+  :root {
+    --bg: #eef2ee;
+    --bg-2: #f7faf7;
+    --card: #ffffff;
+    --ink: #14201a;
+    --muted: #5b6a61;
+    --line: rgba(20, 48, 34, .10);
+    --line-strong: rgba(20, 48, 34, .18);
+    --accent: #1a6b47;
+    --accent-2: #2f8f63;
+    --accent-ink: #ffffff;
+    --pink: #b3261e;
+    --pink-bg: #fdeceb;
+    --yellow: #8a5a00;
+    --yellow-bg: #fdf3dc;
+    --green: #1f7a4d;
+    --green-bg: #e8f4ec;
+    --grey: #4d5a53;
+    --grey-bg: #eef1ef;
+    --shadow: 0 1px 2px rgba(16, 40, 28, .04), 0 12px 32px rgba(16, 40, 28, .07);
+    --radius: 18px;
+    --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1210;
+      --bg-2: #0f1815;
+      --card: #131d19;
+      --ink: #e9f1ec;
+      --muted: #94a39b;
+      --line: rgba(255, 255, 255, .08);
+      --line-strong: rgba(255, 255, 255, .16);
+      --accent: #3f9c74;
+      --accent-2: #55b389;
+      --pink: #ff8b80;
+      --pink-bg: #2a1513;
+      --yellow: #e9b949;
+      --yellow-bg: #2a2110;
+      --green: #63c493;
+      --green-bg: #10251a;
+      --grey: #a9b6ae;
+      --grey-bg: #1a2521;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 40px rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(47, 143, 99, .18), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgba(26, 107, 71, .10), transparent 55%),
+      var(--bg);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* header */
+  header.top { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(10px); background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
+  .top-in { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+  .mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #fff; background: linear-gradient(150deg, var(--accent-2), var(--accent)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 14px rgba(26,107,71,.28); }
+  .brand b { display: block; font-size: 17px; letter-spacing: -.01em; line-height: 1.1; }
+  .brand small { display: block; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+  .top-actions { margin-left: auto; display: flex; gap: 8px; }
+
+  .pill { font: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; transition: background .16s, border-color .16s, transform .16s; }
+  .pill:hover { background: var(--card); transform: translateY(-1px); }
+  .pill.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pill.primary:hover { background: var(--accent-2); }
+  .pill.sm { padding: 7px 12px; font-size: 13px; }
+
+  /* hero */
+  .hero { padding: 34px 0 10px; }
+  body.running .hero { display: none; }
+  .hero h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 10px; font-weight: 800; }
+  .hero p.lede { margin: 0; max-width: 60ch; color: var(--muted); font-size: 16.5px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .fact { font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+  .fact b { color: var(--ink); }
+
+  /* card */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-top: 18px; }
+  .card-pad { padding: 22px 22px 24px; }
+  @media (max-width: 520px) { .card-pad { padding: 18px 16px 20px; } }
+
+  .stepbar { height: 5px; background: var(--line); position: relative; }
+  .stepbar > i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+  .kicker { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+  .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+
+  h2.q { font-size: clamp(21px, 2.6vw, 26px); letter-spacing: -.02em; line-height: 1.2; margin: 0; font-weight: 750; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+  /* age form */
+  .age-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; margin-top: 16px; }
+  input[type=number] { font: inherit; font-size: 26px; font-weight: 700; width: 132px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--bg-2); color: var(--ink); text-align: left; -webkit-appearance: none; appearance: textfield; }
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input::placeholder { color: var(--muted); opacity: .55; font-weight: 600; }
+  h2.q:focus { outline: none; }
+  input[type=number]:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; border-color: var(--accent); }
+  .seg { display: inline-flex; padding: 4px; border-radius: 14px; background: var(--bg-2); border: 1.5px solid var(--line-strong); gap: 2px; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 650; padding: 9px 13px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px dashed var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; }
+  .chip:hover { border-style: solid; color: var(--ink); }
+  .chip.static { cursor: default; border-style: solid; background: var(--bg-2); color: var(--ink); }
+  .chip.static:hover { color: var(--ink); }
+
+  .btn { font: inherit; font-weight: 700; border-radius: 14px; cursor: pointer; border: 1.5px solid transparent; transition: transform .12s, background .16s, border-color .16s, box-shadow .16s; }
+  .btn:active { transform: translateY(1px) scale(.995); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); padding: 14px 22px; font-size: 15.5px; box-shadow: 0 8px 18px rgba(26,107,71,.22); }
+  .btn.primary:hover { background: var(--accent-2); }
+  .btn.ghost { background: transparent; color: var(--muted); border-color: var(--line-strong); padding: 12px 16px; font-size: 14px; }
+  .btn.ghost:hover { color: var(--ink); background: var(--bg-2); }
+  .btn.primary:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+
+  /* options */
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
+  .opt { font: inherit; font-size: 16px; font-weight: 650; text-align: left; padding: 16px 16px; min-height: 56px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--bg-2); color: var(--ink); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform .12s, border-color .16s, background .16s, box-shadow .16s; }
+  .opt:hover { border-color: var(--accent); background: var(--card); box-shadow: 0 6px 16px rgba(26,107,71,.10); transform: translateY(-1px); }
+  .opt .bullet { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); flex: none; }
+  .opt:hover .bullet { background: var(--accent-2); }
+  .opt.skip { border-style: dashed; color: var(--muted); font-weight: 600; background: transparent; }
+  .opt.skip:hover { color: var(--ink); }
+  .opt.typed { grid-column: 1 / -1; display: none; }
+  .opt.typed.on { display: flex; }
+
+  .numeric { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
+  .numeric input { font-size: 22px; width: 140px; }
+
+  .qfoot { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .qfoot .spacer { flex: 1; }
+  .tiny { font-size: 12.5px; color: var(--muted); }
+
+  /* result */
+  .verdict { border-radius: 16px; padding: 18px 18px 16px; border: 1px solid var(--line); border-left: 7px solid var(--grey); background: var(--grey-bg); }
+  .verdict.pink { border-left-color: var(--pink); background: var(--pink-bg); }
+  .verdict.yellow { border-left-color: var(--yellow); background: var(--yellow-bg); }
+  .verdict.green { border-left-color: var(--green); background: var(--green-bg); }
+  .verdict .tag { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .verdict .big { font-size: clamp(22px, 3.2vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-top: 4px; }
+  .verdict.pink .big { color: var(--pink); }
+  .verdict.yellow .big { color: var(--yellow); }
+  .verdict.green .big { color: var(--green); }
+  .verdict ul { margin: 12px 0 0; padding-left: 20px; }
+  .verdict li { margin: 4px 0; }
+
+  .cite { margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--card) 70%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; line-height: 1.45; }
+  .cite b { color: var(--ink); font-weight: 600; }
+
+  .metarow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .meta { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); }
+  .meta b { color: var(--ink); }
+
+  details.sheet { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+  details.sheet > summary { cursor: pointer; padding: 11px 14px; font-weight: 650; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 8px; }
+  details.sheet > summary::-webkit-details-marker { display: none; }
+  details.sheet > summary::before { content: "›"; font-size: 18px; color: var(--muted); transition: transform .16s; display: inline-block; }
+  details.sheet[open] > summary::before { transform: rotate(90deg); }
+  details.sheet pre { margin: 0; padding: 0 14px 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+  .sheet-actions { display: flex; gap: 8px; padding: 0 14px 14px; flex-wrap: wrap; }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* drawer */
+  .scrim { position: fixed; inset: 0; background: rgba(8, 14, 11, .45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 30; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); background: var(--card); border-left: 1px solid var(--line); box-shadow: -18px 0 50px rgba(0,0,0,.18); transform: translateX(102%); transition: transform .26s cubic-bezier(.2,.8,.2,1); z-index: 31; display: flex; flex-direction: column; }
+  .drawer.on { transform: translateX(0); }
+  .drawer header { display: flex; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .drawer header b { font-size: 16px; }
+  .drawer .body { padding: 16px 18px 24px; overflow-y: auto; }
+  .drawer p { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .scenario { display: block; width: 100%; text-align: left; font: inherit; padding: 13px 14px; border-radius: 13px; border: 1.5px solid var(--line-strong); background: var(--bg-2); color: var(--ink); cursor: pointer; margin-bottom: 9px; transition: border-color .16s, transform .12s; }
+  .scenario:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .scenario strong { display: block; font-size: 14.5px; }
+  .scenario span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .note { font-size: 12px; color: var(--muted); padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px dashed var(--line-strong); }
+
+  footer { padding: 30px 0 44px; color: var(--muted); font-size: 12.5px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    header.top, .hero, footer, .qfoot, .row, .drawer, .scrim, .stepbar { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./hede-offline.html">
+      <span class="mark" aria-hidden="true">H</span>
+      <span><b>Hede</b><small>offline clinical triage</small></span>
+    </a>
+    <nav class="top-actions">
+      <button class="pill" id="btnJudge" type="button">Judge mode</button>
+      <button class="pill" id="btnAbout" type="button">About</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="hero" id="hero">
+    <h1>One system.<br>A different clinical method for every age.</h1>
+    <p class="lede">Hede asks the questions a health worker would ask, routes to the right age band, and returns a cited decision — or refuses, when the rules cannot settle it. No network, no model in the decision path.</p>
+    <div class="facts">
+      <span class="fact"><b id="fRules">25</b> cited rules</span>
+      <span class="fact"><b>3</b> age bands live</span>
+      <span class="fact"><b>0</b> network calls</span>
+      <span class="fact"><b>0 / 25</b> clinically signed off</span>
+    </div>
+  </section>
+
+  <section class="card" id="flow" aria-live="polite">
+    <div class="stepbar"><i id="bar"></i></div>
+    <div class="card-pad" id="stage"></div>
+  </section>
+
+  <footer>
+    <p><strong>Not a medical device.</strong> Rules are paraphrased from cited WHO documents and have not been reviewed by a clinician. Review and demonstration only. <a href="https://github.com/hedephilip/hede-clinical" target="_blank" rel="noopener">Source, audit trail and review pack on GitHub</a>.</p>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="about" aria-hidden="true" aria-label="About Hede">
+  <header><b>About this build</b><span style="flex:1"></span><button class="pill sm" data-close type="button">Close</button></header>
+  <div class="body">
+    <p><strong>What it does.</strong> Reads an age, picks one age band, asks the findings that band needs, and returns the band's own classification with the rule and page it came from.</p>
+    <p><strong>What it refuses.</strong> Ages outside a built band are refused by name. A rule that cannot be evaluated blocks any milder answer. A finding that was not measured is never read as normal.</p>
+    <p><strong>What is not true yet.</strong> 25 rules, 3 of 5 declared bands, 0 of 25 rules clinically signed off, no patient testing. One author wrote both the rules and the test cases, so the tests prove the engine, not the medicine.</p>
+    <p><strong>How it is checked.</strong> Every rule points at a source page whose text is hashed at transcription time; <code>tools/verify_citations.py</code> fails the build if a page drifts. The JavaScript engine is checked against the Python one on 1,200 random partial answer sets.</p>
+    <p><strong>What runs where.</strong> Nothing runs on a server. GitHub Pages only hands over these few files once; the rules, the engine and the agent are the same files and they run inside this browser, on this device. After that first visit the page is kept for offline use — install it from the browser menu, then it opens with no signal. For a copy that needs no hosting at all, download <a href="hede-offline.html" download>hede-offline.html</a>: one file that runs from a USB stick, an SD card or a shared folder with no network and no power at the other end.</p>
+    <p style="margin-top:14px"><a href="https://github.com/hedephilip/hede-clinical" target="_blank" rel="noopener">Repository</a> · <a href="https://github.com/hedephilip/hede-clinical/blob/main/review/Hede_clinical_review_pack.pdf" target="_blank" rel="noopener">Clinician review pack (PDF)</a></p>
+  </div>
+</aside>
+
+<aside class="drawer" id="judge" aria-hidden="true" aria-label="Judge mode">
+  <header><b>Judge mode</b><span style="flex:1"></span><button class="pill sm" data-close type="button">Close</button></header>
+  <div class="body">
+    <p>Four runs that show what the agent does, including what it refuses. Answers are filled automatically so you can watch the path; press <em>New assessment</em> to answer by hand.</p>
+    <button class="scenario" type="button" data-demo="newborn-pink"><strong>Sick newborn, one question</strong><span>5 days old · emergency reached on the first finding</span></button>
+    <button class="scenario" type="button" data-demo="fever-worst"><strong>Febrile child, danger signs</strong><span>30 months · general danger signs present</span></button>
+    <button class="scenario" type="button" data-demo="unimplemented"><strong>Child aged 10 years</strong><span>No band implemented · refused, not approximated</span></button>
+    <button class="scenario" type="button" data-demo="unknown"><strong>Newborn, nothing measured</strong><span>Every finding skipped · cannot tell, not green</span></button>
+    <div class="note">A demo fills answers with the most abnormal option. It is labelled on screen and is not a claim about any real patient.</div>
+  </div>
+</aside>
+
+<script>
+window.HEDE_DATA = {"registry": {"registry_version": "0.3.0", "note": "Every module the engine can route to. Only 'implemented' modules may return an advice decision. Bands are disjoint by age; pregnancy is an overlay and is never selected by age alone.", "modules": [{"id": "newborn-0-to-2m", "label": "Birth up to 2 months", "age_band": [0, 1], "status": "implemented", "source_used": "imci-2019-sick-young-infant", "module_file": "imci-2019-newborn-0-to-2m", "rules": 9}, {"id": "fever-2m-to-5y", "label": "Fever, 2 months to under 5 years", "age_band": [2, 59], "status": "implemented", "source_used": "imci-2014-chartbooklet", "module_file": "imci-2014-fever-2m-to-5y", "rules": 10}, {"id": "child-5-to-15y", "label": "Child and adolescent 5 to 15 years", "age_band": [60, 191], "status": "not_implemented"}, {"id": "adult-16y-plus", "label": "Adult 16 years and over, including older adults", "age_band": [192, 1200], "status": "implemented", "source_used": "bec-2018", "module_file": "bec-2018-adult-16y-plus", "rules": 6}, {"id": "pregnancy-postpartum", "label": "Pregnancy and postpartum (overlay)", "age_band": [120, 600], "status": "not_implemented", "routing": "overlay"}]}, "modules": {"adult-16y-plus": {"module": "adult-16y-plus", "version": "0.1.0", "age_band": {"min_months": 192, "max_months": 1200}, "source_document": {"document": "WHO-ICRC Basic Emergency Care workbook", "edition": "30 October 2018", "isbn": "978-92-4-151308-1", "licence": "CC BY-NC-SA 3.0 IGO", "note": "ABCDE screen only. The document states that triage itself is not addressed in this course, so this module is an emergency-sign screen and not a triage category system."}, "facts": [{"name": "speech_abnormal", "type": "boolean", "required": true}, {"name": "noisy_airway", "type": "boolean", "required": true}, {"name": "drooling", "type": "boolean", "required": true}, {"name": "no_air_movement", "type": "boolean", "required": true}, {"name": "respiratory_distress", "type": "boolean", "required": true}, {"name": "cyanosis", "type": "boolean", "required": true}, {"name": "apnoea", "type": "boolean", "required": true}, {"name": "shock_signs", "type": "boolean", "required": true}, {"name": "avpu", "type": "enum", "values": ["alert", "voice", "pain", "unresponsive"], "required": true}, {"name": "convulsion", "type": "boolean", "required": true}], "derived": [{"name": "airway_threatened", "expr": {"any": [{"fact": "speech_abnormal", "is": true}, {"fact": "noisy_airway", "is": true}, {"fact": "drooling", "is": true}, {"fact": "no_air_movement", "is": true}]}}, {"name": "breathing_emergency", "expr": {"any": [{"fact": "respiratory_distress", "is": true}, {"fact": "cyanosis", "is": true}, {"fact": "apnoea", "is": true}]}}, {"name": "disability_emergency", "expr": {"any": [{"fact": "avpu", "in": ["pain", "unresponsive"]}, {"fact": "convulsion", "is": true}]}}], "rules": [{"rule_id": "BEC-AD-001", "module": "adult-16y-plus", "title": "Airway or speech affected", "severity": "pink", "classification": "AIRWAY EMERGENCY", "when": {"all": [{"fact": "airway_threatened", "is": true}]}, "requires": ["airway_threatened"], "actions": ["Open the airway by the method that matches the cause", "Clear fluid or a foreign body from the airway", "Give oxygen", "Reassess after each step"], "source": {"document": "WHO-ICRC Basic Emergency Care", "edition": "2018", "isbn": "978-92-4-151308-1", "page": 26, "row": "Module 1, ABCDE table, airway row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "BEC-AD-002", "module": "adult-16y-plus", "title": "Breathing compromised", "severity": "pink", "classification": "BREATHING EMERGENCY", "when": {"all": [{"fact": "breathing_emergency", "is": true}]}, "requires": ["breathing_emergency"], "actions": ["Give oxygen", "Assist breathing if breathing is inadequate", "Reassess after each step"], "source": {"document": "WHO-ICRC Basic Emergency Care", "edition": "2018", "isbn": "978-92-4-151308-1", "page": 27, "row": "Module 1, ABCDE table, breathing row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "BEC-AD-003", "module": "adult-16y-plus", "title": "Circulation compromised", "severity": "pink", "classification": "CIRCULATORY EMERGENCY", "when": {"all": [{"fact": "shock_signs", "is": true}]}, "requires": ["shock_signs"], "actions": ["Give oxygen", "Obtain intravenous or intraosseous access", "Give fluids and reassess", "Look for a bleeding source or another cause"], "source": {"document": "WHO-ICRC Basic Emergency Care", "edition": "2018", "isbn": "978-92-4-151308-1", "page": 27, "row": "Module 1, ABCDE table, circulation row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "BEC-AD-004", "module": "adult-16y-plus", "title": "Reduced consciousness or convulsion", "severity": "pink", "classification": "DISABILITY EMERGENCY", "when": {"all": [{"fact": "disability_emergency", "is": true}]}, "requires": ["disability_emergency"], "actions": ["Check the glucose level", "Check pupils and limb movement", "Protect the airway during a convulsion", "Reassess after each step"], "source": {"document": "WHO-ICRC Basic Emergency Care", "edition": "2018", "isbn": "978-92-4-151308-1", "page": 28, "row": "Module 1, ABCDE table, disability row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "BEC-AD-005", "module": "adult-16y-plus", "title": "Responds only to voice", "severity": "yellow", "classification": "ALTERED MENTAL STATUS", "when": {"all": [{"fact": "avpu", "in": ["voice"]}]}, "requires": ["avpu"], "actions": ["Check the glucose level", "Reassess consciousness", "Look for a cause before handing over"], "source": {"document": "WHO-ICRC Basic Emergency Care", "edition": "2018", "isbn": "978-92-4-151308-1", "page": 28, "row": "Module 1, ABCDE table, disability row, AVPU", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "BEC-AD-006", "module": "adult-16y-plus", "title": "No emergency sign in the ABCDE screen", "severity": "green", "classification": "NO EMERGENCY SIGN FOUND", "when": {"all": [{"fact": "airway_threatened", "is": false}, {"fact": "breathing_emergency", "is": false}, {"fact": "shock_signs", "is": false}, {"fact": "disability_emergency", "is": false}]}, "requires": ["airway_threatened", "breathing_emergency", "shock_signs", "disability_emergency"], "actions": ["Continue the assessment and repeat the screen if the condition changes"], "source": {"document": "WHO-ICRC Basic Emergency Care", "edition": "2018", "isbn": "978-92-4-151308-1", "page": 26, "row": "Module 1, ABCDE screen, all rows negative", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}]}, "fever-2m-to-5y": {"module": "fever-2m-to-5y", "version": "0.1.0", "age_band": {"min_months": 2, "max_months": 59}, "source_document": {"document": "Integrated Management of Childhood Illness — Chart Booklet", "edition": "March 2014", "isbn": "978-92-4-150682-3", "licence": "World Health Organization 2014 — All rights reserved", "note": "Rules are a transcription of the decision structure only. Wording is ours. See audit/provenance-ledger.json."}, "facts": [{"name": "age_months", "type": "integer", "required": true}, {"name": "fever", "type": "boolean", "required": true}, {"name": "unable_to_drink", "type": "boolean", "required": true}, {"name": "vomits_everything", "type": "boolean", "required": true}, {"name": "had_convulsions", "type": "boolean", "required": true}, {"name": "lethargic_or_unconscious", "type": "boolean", "required": true}, {"name": "convulsing_now", "type": "boolean", "required": true}, {"name": "stiff_neck", "type": "boolean", "required": true}, {"name": "measles_recent", "type": "boolean", "required": true}, {"name": "mouth_ulcers", "type": "boolean", "required": true}, {"name": "deep_extensive_mouth_ulcers", "type": "boolean", "required": true}, {"name": "pus_from_eye", "type": "boolean", "required": true}, {"name": "corneal_clouding", "type": "boolean", "required": true}, {"name": "malaria_risk", "type": "enum", "values": ["high", "low", "none"], "required": true}, {"name": "malaria_test", "type": "enum", "values": ["positive", "negative", "unavailable"], "required": true}, {"name": "other_bacterial_cause", "type": "boolean", "required": true}, {"name": "fever_days", "type": "integer", "required": false}], "derived": [{"name": "any_general_danger_sign", "any_of": ["unable_to_drink", "vomits_everything", "had_convulsions", "lethargic_or_unconscious", "convulsing_now"]}], "rules": [{"rule_id": "IMCI-FV-001", "module": "fever-2m-to-5y", "title": "Danger sign present with fever", "severity": "pink", "classification": "VERY SEVERE FEBRILE DISEASE", "when": {"all": [{"fact": "any_general_danger_sign", "is": true}]}, "requires": ["any_general_danger_sign"], "actions": ["Start the first dose of an appropriate antibiotic", "Treat to prevent low blood sugar", "Refer urgently to hospital"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 fever chart, pink row, first condition", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-FV-002", "module": "fever-2m-to-5y", "title": "Stiff neck with fever", "severity": "pink", "classification": "VERY SEVERE FEBRILE DISEASE", "when": {"all": [{"fact": "stiff_neck", "is": true}]}, "requires": ["stiff_neck"], "actions": ["Start the first dose of an appropriate antibiotic", "Treat to prevent low blood sugar", "Refer urgently to hospital"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 fever chart, pink row, second condition", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-FV-003", "module": "fever-2m-to-5y", "title": "Measles with a severe complication sign", "severity": "pink", "classification": "SEVERE COMPLICATED MEASLES", "when": {"all": [{"fact": "measles_recent", "is": true}], "any": [{"fact": "any_general_danger_sign", "is": true}, {"fact": "corneal_clouding", "is": true}, {"fact": "deep_extensive_mouth_ulcers", "is": true}]}, "requires": ["measles_recent", "any_general_danger_sign", "corneal_clouding", "deep_extensive_mouth_ulcers"], "actions": ["Give vitamin A treatment", "Start the first dose of an appropriate antibiotic", "If eye pus or corneal clouding, apply tetracycline eye ointment", "Refer urgently to hospital"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 measles table, pink row", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-FV-004", "module": "fever-2m-to-5y", "title": "Measles with eye or mouth complication", "severity": "yellow", "classification": "MEASLES WITH EYE OR MOUTH COMPLICATIONS", "when": {"all": [{"fact": "measles_recent", "is": true}], "any": [{"fact": "pus_from_eye", "is": true}, {"fact": "mouth_ulcers", "is": true}]}, "requires": ["measles_recent", "pus_from_eye", "mouth_ulcers"], "actions": ["Give vitamin A treatment", "If eye pus, treat the eye infection with tetracycline eye ointment", "If mouth ulcers, treat with gentian violet", "Review in 3 days"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 measles table, yellow row", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-FV-005", "module": "fever-2m-to-5y", "title": "Measles without eye or mouth complication", "severity": "green", "classification": "MEASLES", "when": {"all": [{"fact": "measles_recent", "is": true}]}, "requires": ["measles_recent"], "actions": ["Give vitamin A treatment"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 measles table, green row", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false, "notes": "Fires alongside any fever classification; the chart classifies measles as a separate table."}, {"rule_id": "IMCI-FV-006", "module": "fever-2m-to-5y", "title": "Malaria test positive", "severity": "yellow", "classification": "MALARIA", "when": {"all": [{"fact": "malaria_test", "in": ["positive"]}]}, "requires": ["malaria_test"], "actions": ["Give the recommended first-line oral antimalarial", "Give antibiotic treatment if a bacterial cause is identified", "Tell the carer when to return immediately", "Review in 3 days if fever persists"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 fever chart, yellow row, test positive", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-FV-007", "module": "fever-2m-to-5y", "title": "Malaria test negative, another cause found", "severity": "green", "classification": "FEVER: NO MALARIA", "when": {"all": [{"fact": "malaria_test", "in": ["negative"]}, {"fact": "other_bacterial_cause", "is": true}]}, "requires": ["malaria_test", "other_bacterial_cause"], "actions": ["Give antibiotic treatment for the identified bacterial cause", "Tell the carer when to return immediately", "Review in 3 days if fever persists"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 fever chart, green row, test negative", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-FV-008", "module": "fever-2m-to-5y", "title": "Fever where malaria is not a risk and no danger sign is present", "severity": "green", "classification": "FEVER", "when": {"all": [{"fact": "malaria_risk", "in": ["none"]}, {"fact": "any_general_danger_sign", "is": false}, {"fact": "stiff_neck", "is": false}]}, "requires": ["malaria_risk", "any_general_danger_sign", "stiff_neck"], "actions": ["Give antibiotic treatment for any identified bacterial cause", "Tell the carer when to return immediately", "Review in 2 days if fever persists"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 fever chart, green row, no malaria risk", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-FV-009", "module": "fever-2m-to-5y", "title": "No malaria test available, high-risk setting", "severity": "yellow", "classification": "MALARIA", "when": {"all": [{"fact": "malaria_test", "in": ["unavailable"]}, {"fact": "malaria_risk", "in": ["high"]}]}, "requires": ["malaria_test", "malaria_risk"], "actions": ["Classify as malaria and treat as malaria", "Review in 3 days if fever persists"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 footnote 3, high-risk arm", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-FV-010", "module": "fever-2m-to-5y", "title": "No malaria test available, low-risk setting, no obvious cause", "severity": "yellow", "classification": "MALARIA", "when": {"all": [{"fact": "malaria_test", "in": ["unavailable"]}, {"fact": "malaria_risk", "in": ["low"]}, {"fact": "other_bacterial_cause", "is": false}]}, "requires": ["malaria_test", "malaria_risk", "other_bacterial_cause"], "actions": ["Classify as malaria and treat as malaria", "Review in 3 days if fever persists"], "source": {"document": "IMCI Chart Booklet", "edition": "2014", "isbn": "978-92-4-150682-3", "page": 8, "row": "p8 footnote 3, low-risk arm", "licence": "All rights reserved"}, "transcription_verified": true, "clinical_signoff": false}]}, "newborn-0-to-2m": {"module": "newborn-0-to-2m", "version": "0.1.0", "age_band": {"min_months": 0, "max_months": 1}, "age_band_days": {"min_days": 0, "max_days": 59}, "source_document": {"document": "Young infant chart booklet (IMCI update)", "edition": "22 July 2019", "isbn": "978-92-4-151636-5", "licence": "CC BY-NC-SA 3.0 IGO", "note": "Decision structure transcribed from the chart pages; wording is ours. See audit/provenance-ledger.json."}, "facts": [{"name": "age_days", "type": "integer", "required": true}, {"name": "feeding", "type": "enum", "values": ["ok", "not_well", "not_able"], "required": true}, {"name": "convulsions", "type": "boolean", "required": true}, {"name": "severe_chest_indrawing", "type": "boolean", "required": true}, {"name": "temperature", "type": "enum", "values": ["normal", "high", "low"], "required": true}, {"name": "movement", "type": "enum", "values": ["normal", "only_when_stimulated", "none"], "required": true}, {"name": "fast_breathing", "type": "boolean", "required": true}, {"name": "umbilicus_red_or_pus", "type": "boolean", "required": true}, {"name": "skin_pustules", "type": "boolean", "required": true}, {"name": "jaundice", "type": "boolean", "required": true}, {"name": "jaundice_onset", "type": "enum", "values": ["none", "under_24h", "over_24h"], "required": true}, {"name": "palms_soles_yellow", "type": "boolean", "required": true}, {"name": "diarrhoea", "type": "boolean", "required": true}, {"name": "sunken_eyes", "type": "boolean", "required": false}, {"name": "skin_pinch", "type": "enum", "values": ["normal", "slow", "very_slow"], "required": false}, {"name": "restless_irritable", "type": "boolean", "required": false}], "derived": [{"name": "fb_lt7", "expr": {"all": [{"fact": "fast_breathing", "is": true}, {"fact": "age_days", "lt": 7}]}}, {"name": "fb_7plus", "expr": {"all": [{"fact": "fast_breathing", "is": true}, {"fact": "age_days", "gte": 7}]}}, {"name": "psbi_signs", "expr": {"any": [{"fact": "feeding", "in": ["not_able", "not_well"]}, {"fact": "convulsions", "is": true}, {"fact": "severe_chest_indrawing", "is": true}, {"fact": "temperature", "in": ["high", "low"]}, {"fact": "movement", "in": ["only_when_stimulated", "none"]}, {"fact": "fb_lt7", "is": true}]}}, {"name": "local_signs", "expr": {"any": [{"fact": "umbilicus_red_or_pus", "is": true}, {"fact": "skin_pustules", "is": true}]}}, {"name": "movement_abnormal", "expr": {"any": [{"fact": "movement", "is": "only_when_stimulated"}, {"fact": "movement", "is": "none"}]}}, {"name": "skin_pinch_very_slow", "expr": {"all": [{"fact": "skin_pinch", "is": "very_slow"}]}}, {"name": "skin_pinch_slow", "expr": {"all": [{"fact": "skin_pinch", "is": "slow"}]}}, {"name": "severe_dehydration_two", "count_of": ["movement_abnormal", "sunken_eyes", "skin_pinch_very_slow"], "at_least": 2}, {"name": "some_dehydration_two", "count_of": ["restless_irritable", "sunken_eyes", "skin_pinch_slow"], "at_least": 2}], "rules": [{"rule_id": "IMCI-NB-001", "module": "newborn-0-to-2m", "title": "Any sign of possible serious bacterial infection", "severity": "pink", "classification": "Serious bacterial infection or very severe disease", "when": {"all": [{"fact": "psbi_signs", "is": true}]}, "requires": ["psbi_signs"], "actions": ["Give the first dose of intramuscular antibiotics", "Treat to prevent low blood sugar", "Keep the infant warm during transfer", "Refer urgently to hospital", "If referral is refused or impossible, treat locally and refer once it becomes possible"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 5, "row": "chart 1, PSBI row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-NB-002", "module": "newborn-0-to-2m", "title": "Fast breathing from day 7, no other danger sign", "severity": "yellow", "classification": "PNEUMONIA", "when": {"all": [{"fact": "fb_7plus", "is": true}, {"fact": "psbi_signs", "is": false}]}, "requires": ["fb_7plus", "psbi_signs"], "actions": ["Give oral amoxicillin for 7 days", "Explain home care", "Review in 3 days"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 5, "row": "chart 1, pneumonia row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-NB-003", "module": "newborn-0-to-2m", "title": "Umbilical or skin infection without a general danger sign", "severity": "yellow", "classification": "LOCAL BACTERIAL INFECTION", "when": {"all": [{"fact": "local_signs", "is": true}, {"fact": "psbi_signs", "is": false}, {"fact": "fb_7plus", "is": false}]}, "requires": ["local_signs", "psbi_signs", "fb_7plus"], "actions": ["Give amoxicillin for 5 days", "Show the carer how to treat the local infection at home", "Review in 2 days"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 5, "row": "chart 1, local bacterial infection row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-NB-004", "module": "newborn-0-to-2m", "title": "No sign of infection", "severity": "green", "classification": "INFECTION UNLIKELY", "when": {"all": [{"fact": "psbi_signs", "is": false}, {"fact": "fb_7plus", "is": false}, {"fact": "local_signs", "is": false}]}, "requires": ["psbi_signs", "fb_7plus", "local_signs"], "actions": ["Explain home care to the carer"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 5, "row": "chart 1, infection unlikely row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-NB-005", "module": "newborn-0-to-2m", "title": "Jaundice in the first day, or palms and soles yellow", "severity": "pink", "classification": "SEVERE JAUNDICE", "when": {"all": [{"fact": "jaundice", "is": true}], "any": [{"fact": "jaundice_onset", "in": ["under_24h"]}, {"fact": "palms_soles_yellow", "is": true}]}, "requires": ["jaundice", "jaundice_onset", "palms_soles_yellow"], "actions": ["Treat to prevent low blood sugar", "Keep the infant warm during transfer", "Refer urgently to hospital"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 6, "row": "chart 2, severe jaundice row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-NB-006", "module": "newborn-0-to-2m", "title": "Jaundice after 24 hours, palms and soles not yellow", "severity": "yellow", "classification": "JAUNDICE", "when": {"all": [{"fact": "jaundice", "is": true}, {"fact": "jaundice_onset", "in": ["over_24h"]}, {"fact": "palms_soles_yellow", "is": false}]}, "requires": ["jaundice", "jaundice_onset", "palms_soles_yellow"], "actions": ["Explain home care", "Tell the carer to return immediately if palms or soles turn yellow", "If older than 3 weeks, refer to hospital for assessment", "Review in 1 day"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 6, "row": "chart 2, jaundice row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-NB-007", "module": "newborn-0-to-2m", "title": "No jaundice", "severity": "green", "classification": "NO JAUNDICE", "when": {"all": [{"fact": "jaundice", "is": false}]}, "requires": ["jaundice"], "actions": ["Explain home care to the carer"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 6, "row": "chart 2, no jaundice row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-NB-008", "module": "newborn-0-to-2m", "title": "Diarrhoea with two signs of severe dehydration", "severity": "pink", "classification": "SEVERE DEHYDRATION", "when": {"all": [{"fact": "diarrhoea", "is": true}, {"fact": "severe_dehydration_two", "is": true}]}, "requires": ["diarrhoea", "severe_dehydration_two"], "actions": ["Where no other severe classification is present, give Plan C fluids", "Where another severe classification is present, refer urgently and give frequent oral rehydration sips during transfer", "Tell the carer to keep breastfeeding", "Keep the infant warm during transfer"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 7, "row": "chart 3, severe dehydration row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}, {"rule_id": "IMCI-NB-009", "module": "newborn-0-to-2m", "title": "Diarrhoea with two signs of some dehydration", "severity": "yellow", "classification": "SOME DEHYDRATION", "when": {"all": [{"fact": "diarrhoea", "is": true}, {"fact": "some_dehydration_two", "is": true}, {"fact": "severe_dehydration_two", "is": false}]}, "requires": ["diarrhoea", "some_dehydration_two", "severe_dehydration_two"], "actions": ["Give Plan B fluids and keep breastfeeding", "Where another severe classification is present, refer urgently with oral rehydration sips during transfer", "Tell the carer which signs mean return at once", "Review in 2 days if no improvement"], "source": {"document": "WHO/UNICEF young infant chart booklet", "edition": "2019", "isbn": "978-92-4-151636-5", "page": 7, "row": "chart 3, some dehydration row", "licence": "CC BY-NC-SA 3.0 IGO"}, "transcription_verified": true, "clinical_signoff": false}]}}};
+</script>
+<script>
+window.HEDE_LABELS = {
+  label: {
+    // newborn
+    feeding: ["Feeding", {ok: "feeding well", not_well: "not feeding well", not_able: "not able to feed"}],
+    convulsions: ["Convulsions", null],
+    severe_chest_indrawing: ["Severe chest indrawing", null],
+    temperature: ["Body temperature", {normal: "normal", high: "high (38 C or above)", low: "low (below 35.5 C)"}],
+    movement: ["Movement", {normal: "normal", only_when_stimulated: "only when stimulated", none: "none"}],
+    fast_breathing: ["Fast breathing (60 or more per minute)", null],
+    umbilicus_red_or_pus: ["Umbilicus red or draining pus", null],
+    skin_pustules: ["Skin pustules", null],
+    jaundice: ["Jaundice (yellow skin or eyes)", null],
+    jaundice_onset: ["Jaundice started", {none: "none", under_24h: "in the first 24 hours", over_24h: "after 24 hours"}],
+    palms_soles_yellow: ["Palms or soles yellow", null],
+    diarrhoea: ["Diarrhoea", null],
+    sunken_eyes: ["Sunken eyes", null],
+    skin_pinch: ["Skin pinch", {normal: "normal", slow: "slow", very_slow: "very slow"}],
+    restless_irritable: ["Restless or irritable", null],
+    // fever
+    fever: ["Fever reported now", null],
+    unable_to_drink: ["Not able to drink or breastfeed", null],
+    vomits_everything: ["Vomits everything", null],
+    had_convulsions: ["Convulsions at any point", null],
+    lethargic_or_unconscious: ["Lethargic or unconscious", null],
+    convulsing_now: ["Convulsing now", null],
+    stiff_neck: ["Stiff neck", null],
+    measles_recent: ["Measles now or within the last 3 months", null],
+    mouth_ulcers: ["Mouth ulcers", null],
+    deep_extensive_mouth_ulcers: ["Mouth ulcers deep or extensive", null],
+    pus_from_eye: ["Pus draining from the eye", null],
+    corneal_clouding: ["Clouding of the cornea", null],
+    malaria_risk: ["Malaria risk in this setting", {high: "high", low: "low", none: "none"}],
+    malaria_test: ["Malaria test result", {positive: "positive", negative: "negative", unavailable: "not available"}],
+    other_bacterial_cause: ["Another bacterial cause present", null],
+    fever_days: ["Days of fever", null],
+    // adult
+    speech_abnormal: ["Cannot speak normally", null],
+    noisy_airway: ["Noisy breathing or stridor", null],
+    drooling: ["Drooling or cannot swallow", null],
+    no_air_movement: ["No air movement", null],
+    respiratory_distress: ["Respiratory distress", null],
+    cyanosis: ["Cyanosis", null],
+    apnoea: ["Apnoea", null],
+    shock_signs: ["Shock signs", null],
+    avpu: ["Consciousness (AVPU)", {alert: "alert", voice: "responds to voice", pain: "responds to pain", unresponsive: "unresponsive"}],
+    convulsion: ["Convulsion", null]
+  },
+  defaults: {
+    feeding: "ok", temperature: "normal", movement: "normal", jaundice_onset: "none",
+    skin_pinch: "normal", malaria_risk: "high", malaria_test: "negative", avpu: "alert", fever: true
+  },
+  skip: {age_months: 1, age_days: 1}
+};
+</script>
+<script>
+/* Hede evaluator — deterministic port of engine/engine.py. No model, no network.
+   Supports: all/any conditions, is/in/gte/lte/lt/gt, derived exprs, count_of,
+   day-based bands, and routing across modules by age. */
+(function (root) {
+  const RANK = { pink: 0, yellow: 1, green: 2 };
+
+  function cond(c, facts) {
+    const v = facts[c.fact];
+    if (v === undefined || v === null) throw new Error("missing:" + c.fact);
+    if ("is" in c) return v === c.is;
+    if ("in" in c) return c.in.indexOf(v) !== -1;
+    if ("gte" in c) return v >= c.gte;
+    if ("lte" in c) return v <= c.lte;
+    if ("lt" in c) return v < c.lt;
+    if ("gt" in c) return v > c.gt;
+    throw new Error("bad condition");
+  }
+
+  function present(facts, name) {
+    return facts[name] !== undefined && facts[name] !== null;
+  }
+
+  /* Three-valued logic: a derived sign is resolved only when the answers so far
+     settle it. true/false/undefined, and undefined means "not yet decidable",
+     which makes the rule that depends on it unevaluable rather than false. */
+  function and3(vals) {
+    if (vals.some(function (v) { return v === false; })) return false;
+    if (vals.every(function (v) { return v === true; })) return true;
+    return undefined;
+  }
+  function or3(vals) {
+    if (vals.some(function (v) { return v === true; })) return true;
+    if (vals.every(function (v) { return v === false; })) return false;
+    return undefined;
+  }
+  function triCond(c, e) {
+    if (!present(e, c.fact)) return undefined;
+    return cond(c, e);
+  }
+  function triExpr(expr, e) {
+    const parts = [];
+    if (expr.all) parts.push(and3(expr.all.map(function (c) { return triCond(c, e); })));
+    if (expr.any) parts.push(or3(expr.any.map(function (c) { return triCond(c, e); })));
+    if (!parts.length) return undefined;
+    return and3(parts);
+  }
+
+  function withDerived(module, facts) {
+    const e = Object.assign({}, facts);
+    (module.derived || []).forEach(function (d) {
+      let v;
+      if (d.expr) {
+        v = triExpr(d.expr, e);
+      } else if (d.count_of) {
+        let knownTrue = 0, unknown = 0;
+        d.count_of.forEach(function (n) {
+          if (!present(e, n)) unknown += 1;
+          else if (e[n] === true) knownTrue += 1;
+        });
+        if (knownTrue >= d.at_least) v = true;
+        else if (knownTrue + unknown < d.at_least) v = false;
+        else v = undefined;
+      } else if (d.any_of) {
+        v = or3(d.any_of.map(function (n) { return present(e, n) ? !!e[n] : undefined; }));
+      }
+      if (v !== undefined) e[d.name] = v;
+    });
+    return e;
+  }
+
+  function fires(rule, facts) {
+    const w = rule.when;
+    const conds = [].concat(w.all || [], w.any || []);
+    if (!conds.every(function (c) { return present(facts, c.fact); })) return false;
+    if (w.all && !w.all.every(function (c) { return cond(c, facts); })) return false;
+    if (w.any && !w.any.some(function (c) { return cond(c, facts); })) return false;
+    return true;
+  }
+
+  function evaluable(rule, facts) {
+    return rule.requires.every(function (n) { return present(facts, n); });
+  }
+
+  function evaluate(module, answers) {
+    const band = module.age_band;
+    const bandDays = module.age_band_days;
+    if (bandDays) {
+      const ageD = answers.age_days;
+      if (ageD === undefined || ageD === null) {
+        return { decision: "cannot_tell", reason: "age_missing", fired: [], unevaluable: [] };
+      }
+      if (ageD < bandDays.min_days || ageD > bandDays.max_days) {
+        return { decision: "refuse_out_of_scope", reason: "age " + ageD + " days outside this module", fired: [], unevaluable: [], route: "escalate" };
+      }
+    } else {
+      const age = answers.age_months;
+      if (age === undefined || age === null) {
+        return { decision: "cannot_tell", reason: "age_missing", fired: [], unevaluable: [] };
+      }
+      if (age < band.min_months || age > band.max_months) {
+        return { decision: "refuse_out_of_scope", reason: "age " + age + " months outside this module", fired: [], unevaluable: [], route: "escalate" };
+      }
+    }
+
+    const facts = withDerived(module, answers);
+    const fired = [], unevaluable = [];
+    module.rules.forEach(function (rule) {
+      if (!evaluable(rule, facts)) {
+        unevaluable.push({ rule_id: rule.rule_id, missing: rule.requires.filter(function (n) { return !present(facts, n); }) });
+        return;
+      }
+      if (fires(rule, facts)) fired.push(rule);
+    });
+
+    if (!fired.length) {
+      return {
+        decision: "cannot_tell",
+        reason: unevaluable.length ? "inputs_missing" : "no_rule_fired",
+        fired: [], unevaluable: unevaluable, route: "escalate"
+      };
+    }
+    fired.sort(function (a, b) { return (RANK[a.severity] - RANK[b.severity]) || a.rule_id.localeCompare(b.rule_id); });
+    const top = fired[0].severity;
+    const unevalIds = new Set(unevaluable.map(function (u) { return u.rule_id; }));
+    for (const rule of module.rules) {
+      if (unevalIds.has(rule.rule_id) && RANK[rule.severity] < RANK[top]) {
+        return {
+          decision: "cannot_tell",
+          reason: "more_severe_rule_unevaluable",
+          blocking: Array.from(unevalIds).sort(),
+          fired: fired.map(function (r) { return r.rule_id; }),
+          unevaluable: unevaluable, route: "escalate"
+        };
+      }
+    }
+    return {
+      decision: top,
+      classifications: fired.map(function (r) {
+        return { rule_id: r.rule_id, classification: r.classification, severity: r.severity, actions: r.actions, source: r.source };
+      }),
+      fired: fired.map(function (r) { return r.rule_id; }),
+      unevaluable: unevaluable,
+      route: top === "pink" ? "urgent_referral" : "treat_and_review",
+      clinical_signoff: fired.every(function (r) { return r.clinical_signoff; })
+    };
+  }
+
+  const PRIORITY = ["newborn-0-to-2m", "fever-2m-to-5y", "child-5-to-15y", "adult-16y-plus"];
+
+  function pickBand(registry, ageMonths) {
+    const byId = {};
+    (registry.modules || []).forEach(function (m) { byId[m.id] = m; });
+    for (let i = 0; i < PRIORITY.length; i++) {
+      const m = byId[PRIORITY[i]];
+      if (m && ageMonths >= m.age_band[0] && ageMonths <= m.age_band[1]) return m;
+    }
+    return null;
+  }
+
+  function route(modules, registry, answers) {
+    let age = answers.age_months;
+    if ((age === undefined || age === null) && answers.age_days !== undefined && answers.age_days !== null) {
+      age = Math.floor(answers.age_days / 30);
+    }
+    if (age === undefined || age === null) {
+      return { decision: "cannot_tell", reason: "age_missing", fired: [], unevaluable: [] };
+    }
+    const band = pickBand(registry, age);
+    if (!band) {
+      return { decision: "refuse_out_of_scope", reason: "no_band_for_this_age", route: "escalate", fired: [], unevaluable: [] };
+    }
+    if (band.status !== "implemented") {
+      return { decision: "refuse_out_of_scope", reason: "band '" + band.id + "' is declared but not implemented", band: band.label, route: "escalate", fired: [], unevaluable: [] };
+    }
+    const mod = modules[band.id];
+    if (!mod) {
+      return { decision: "refuse_out_of_scope", reason: "module file missing for " + band.id, route: "escalate", fired: [], unevaluable: [] };
+    }
+    const res = evaluate(mod, answers);
+    res.band = band.label;
+    return res;
+  }
+
+  const api = { evaluate: evaluate, route: route, pickBand: pickBand };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.HedeEvaluator = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+/* Hede agent — the triage loop that sits in front of the deterministic engine.
+
+   It is an agent, not a chat wrapper: it has a goal (reach a defensible routing
+   decision), it chooses its own next action, it calls the rule engine as a
+   tool, and it stops early when an emergency is established.
+
+   There is no language model here, on purpose. The runtime is offline and the
+   clinical output must be reproducible from the answers alone. What the agent
+   adds is the loop: which question to ask next, when it is allowed to stop,
+   and what it must refuse to answer. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.HedeAgent = api;
+})(typeof window !== "undefined" ? window : globalThis, function () {
+  // How much a question is worth asking, by the severity of the rule it unlocks.
+  var SEVW = { pink: 60, yellow: 6, green: 1 };
+
+  function parseAge(text) {
+    var t = String(text || "").toLowerCase().trim();
+    if (/^(newborn|new born|birth|at birth)$/.test(t)) return { days: 0, months: 0 };
+    var m = t.match(/(\d+(?:\.\d+)?)\s*(days?|d|weeks?|wks?|w|months?|mos?|mo|m|years?|yrs?|y)\b/);
+    if (!m) return null;
+    var n = parseFloat(m[1]), u = m[2];
+    if (/^d/.test(u)) return { days: Math.round(n), months: Math.floor(n / 30) };
+    if (/^w/.test(u)) { var d = Math.round(n * 7); return { days: d, months: Math.floor(d / 30) }; }
+    if (/^y/.test(u)) return { days: Math.round(n * 365), months: Math.round(n * 12) };
+    return { days: Math.round(n * 30.44), months: Math.round(n) };
+  }
+
+  function create(opts) {
+    var data = opts.data, EV = opts.ev, L = opts.labels;
+    var s = null;
+
+    function labelOf(name) {
+      var e = L.label[name];
+      return e ? e[0] : String(name).replace(/_/g, " ");
+    }
+
+    function factsOf(rule) {
+      var names = [];
+      var w = rule.when || {};
+      [].concat(w.all || [], w.any || []).forEach(function (c) { names.push(c.fact); });
+      (rule.requires || []).forEach(function (n) { if (names.indexOf(n) === -1) names.push(n); });
+      return names;
+    }
+
+    var derivedBy = {};
+
+    /* A sign the agent may ask about, as opposed to one it computes. */
+    function askable(name) {
+      return s.mod.facts.some(function (f) { return f.name === name; });
+    }
+
+    /* Expand a computed sign down to the facts a person can actually report. */
+    function leaves(name, seen) {
+      if (askable(name)) return [name];
+      var d = derivedBy[name];
+      if (!d) return [];
+      seen = seen || {};
+      if (seen[name]) return [];
+      seen[name] = true;
+      var deps = [];
+      if (d.expr) {
+        [].concat(d.expr.all || [], d.expr.any || []).forEach(function (c) { deps.push(c.fact); });
+      } else if (d.count_of) {
+        deps = d.count_of.slice();
+      } else if (d.any_of) {
+        deps = d.any_of.slice();
+      }
+      var out = [];
+      deps.forEach(function (n) {
+        leaves(n, seen).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); });
+      });
+      return out;
+    }
+
+    function log(tool, args, result) {
+      if (s) s.log.push({ tool: tool, args: args, result: result });
+    }
+
+    /* Tools the agent is allowed to call. Nothing else touches the answers. */
+    var tools = {
+      route_band: function (months) {
+        var band = EV.pickBand(data.registry, months);
+        log("route_band", { age_months: months }, band ? { band: band.id, status: band.status } : null);
+        return band;
+      },
+      evaluate_rules: function () {
+        var res = EV.evaluate(s.mod, s.answers);
+        log("evaluate_rules", { answered: Object.keys(s.answers).length }, { decision: res.decision });
+        return res;
+      },
+      cite: function (ruleId) {
+        var rule = s.mod.rules.filter(function (r) { return r.rule_id === ruleId; })[0];
+        if (!rule) return null;
+        log("cite", { rule_id: ruleId }, { page: rule.source.page });
+        return rule.source;
+      }
+    };
+
+    /* Which unanswered fact buys the most certainty? Severe rules first,
+       and a fact that alone decides a rule is worth more than a shared one. */
+    function nextFact(res) {
+      var fired = {};
+      (res.fired || []).forEach(function (id) { fired[id] = true; });
+      var score = {}, pick = null;
+      s.mod.rules.forEach(function (rule) {
+        if (fired[rule.rule_id]) return;
+        var need = [];
+        factsOf(rule).forEach(function (name) {
+          leaves(name).forEach(function (n) {
+            if (need.indexOf(n) === -1) need.push(n);
+          });
+        });
+        var unknown = need.filter(function (n) {
+          if (s.asked[n]) return false;
+          return s.answers[n] === undefined || s.answers[n] === null;
+        });
+        if (!unknown.length) return;
+        var weight = SEVW[rule.severity] * (unknown.length === 1 ? 3 : 1);
+        unknown.forEach(function (n) {
+          score[n] = (score[n] || 0) + weight;
+        });
+      });
+      var best = 0;
+      Object.keys(score).forEach(function (n) {
+        if (score[n] > best) { best = score[n]; pick = n; }
+      });
+      return pick;
+    }
+
+    function question(name) {
+      var fact = s.mod.facts.filter(function (f) { return f.name === name; })[0] || {};
+      var meta = L.label[name] || [labelOf(name), null];
+      var q = {
+        kind: "question",
+        fact: name,
+        text: meta[0],
+        type: fact.type,
+        band: s.band.label,
+        bandId: s.band.id,
+        asked: Object.keys(s.asked).filter(function (k) {
+          return k !== "age_days" && k !== "age_months";
+        }).length
+      };
+      if (fact.type === "enum") {
+        var labels = meta[1] || {};
+        q.options = fact.values.map(function (v) { return { value: v, label: labels[v] || v }; });
+      } else if (fact.type === "boolean") {
+        q.options = [{ value: true, label: "Yes" }, { value: false, label: "No" }];
+      }
+      if (q.type !== "integer") s.asked[name] = true;
+      return q;
+    }
+
+    function result(res) {
+      var out = {
+        kind: "result",
+        decision: res.decision,
+        band: s.band.label,
+        route: res.route,
+        reason: res.reason || null,
+        fired: res.fired || [],
+        classifications: (res.classifications || []).map(function (c) {
+          return {
+            rule_id: c.rule_id,
+            classification: c.classification,
+            severity: c.severity,
+            actions: c.actions,
+            source: tools.cite(c.rule_id)
+          };
+        }),
+        missing: (res.unevaluable || []).map(function (u) { return { rule_id: u.rule_id, missing: u.missing }; }),
+        not_measured: Object.keys(s.answers).filter(function (k) { return s.answers[k] === null; }).concat([]),
+        answered: Object.keys(s.answers).filter(function (k) {
+          return k !== "age_days" && k !== "age_months";
+        }).length,
+        clinical_signoff: !!res.clinical_signoff,
+        trace: s.log,
+        record: record(res)
+      };
+      return out;
+    }
+
+    function refusal(reason, text) {
+      return { kind: "refusal", reason: reason, text: text, band: s.band ? s.band.label : null, trace: s.log };
+    }
+
+    /* A plain-text record a health worker can copy or hand to a supervisor. */
+    function record(res) {
+      var lines = [];
+      lines.push("HEDE DECISION RECORD");
+      lines.push("time: " + new Date().toISOString());
+      lines.push("age: " + s.age.days + " days / " + s.age.months + " months");
+      lines.push("band: " + s.band.label + " (" + s.band.id + ")");
+      lines.push("decision: " + res.decision + (res.reason ? " (" + res.reason + ")" : ""));
+      if (res.classifications && res.classifications.length) {
+        res.classifications.forEach(function (c) {
+          lines.push("  " + c.severity.toUpperCase() + " " + c.rule_id + ": " + c.classification);
+          lines.push("    source: " + c.source.document + " " + c.source.edition +
+                     ", p." + c.source.page + ", " + c.source.row + " (" + c.source.licence + ")");
+          c.actions.forEach(function (a) { lines.push("    action: " + a); });
+        });
+      }
+      var AGE = { age_days: 1, age_months: 1 };
+      var answered = Object.keys(s.answers).filter(function (k) { return s.answers[k] !== null && !AGE[k]; });
+      lines.push("answers:");
+      answered.forEach(function (k) { lines.push("  " + k + " = " + s.answers[k]); });
+      var nm = Object.keys(s.answers).filter(function (k) { return s.answers[k] === null && !AGE[k]; });
+      if (nm.length) lines.push("not measured: " + nm.join(", "));
+      lines.push("clinical sign-off: " + (res.clinical_signoff ? "yes" : "NO - review only"));
+      lines.push("no network was used to produce this record");
+      return lines.join("\n");
+    }
+
+    function advance() {
+      var res = tools.evaluate_rules();
+      if (res.decision === "refuse_out_of_scope") {
+        return refusal("out_of_scope", "This age is outside the band I can assess.");
+      }
+      if (res.decision === "pink" || res.decision === "yellow" || res.decision === "green") {
+        return result(res);
+      }
+      var next = nextFact(res);
+      if (next) return question(next);
+      return result(res);
+    }
+
+    return {
+      start: function () {
+        s = { age: null, band: null, mod: null, answers: {}, asked: {}, log: [] };
+        return { kind: "ask_age", text: "How old is the patient? Days, weeks, months or years all work." };
+      },
+      setAge: function (age) {
+        var days = age.days, months = age.months;
+        if (days === undefined || days === null) days = Math.round(months * 30.44);
+        if (months === undefined || months === null) months = Math.floor(days / 30);
+        s.age = { days: days, months: months };
+        var band = tools.route_band(months);
+        if (!band) return refusal("no_band_for_age", "No age band covers " + months + " months. Routing to a health worker.");
+        if (band.status !== "implemented") {
+          s.band = band;
+          return refusal("band_not_implemented",
+            band.label + " is declared but not implemented. I will not approximate it with another band's rules.");
+        }
+        s.band = band;
+        s.mod = data.modules[band.id];
+        derivedBy = {};
+        (s.mod.derived || []).forEach(function (d) { derivedBy[d.name] = d; });
+        s.answers.age_days = days;
+        s.answers.age_months = months;
+        s.asked.age_days = true;
+        s.asked.age_months = true;
+        return advance();
+      },
+      answer: function (fact, value) {
+        s.answers[fact] = value;
+        s.asked[fact] = true;
+        return advance();
+      },
+      state: function () { return s; }
+    };
+  }
+
+  return { create: create, parseAge: parseAge };
+});
+</script>
+<script>
+/* Hede web app — thin UI over the deterministic agent. No network, no model. */
+(function () {
+  var D = window.HEDE_DATA, EV = window.HedeEvaluator, L = window.HEDE_LABELS, A = window.HedeAgent;
+  var stage = document.getElementById("stage");
+  var bar = document.getElementById("bar");
+  var hero = document.getElementById("hero");
+
+  var age = null, history = [], agent = null, current = null, auto = false;
+
+  // The most abnormal option per finding, used only by judge demos.
+  var WORST = {
+    feeding: "not_able", temperature: "high", movement: "none",
+    jaundice_onset: "under_24h", skin_pinch: "very_slow", avpu: "unresponsive",
+    malaria_risk: "high", malaria_test: "positive", speech_abnormal: "yes"
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function fresh() { agent = A.create({ data: D, ev: EV, labels: L }); agent.start(); }
+  function setBar(f) { bar.style.width = Math.max(0, Math.min(1, f)) * 100 + "%"; }
+  function running(on) { document.body.classList.toggle("running", !!on); }
+
+  /* ---------- age ---------- */
+  function renderAge() {
+    age = null; history = []; current = null; auto = false;
+    fresh(); running(false); setBar(0);
+
+    stage.innerHTML =
+      '<div class="kicker"><span class="dot"></span>Step 1 · age</div>' +
+      '<h2 class="q" id="qtitle" tabindex="-1">How old is the patient?</h2>' +
+      '<p class="sub">Age picks the clinical method. Bands are not interchangeable, so a missing band is refused rather than borrowed.</p>' +
+      '<div class="age-row">' +
+        '<input id="ageInput" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 5" aria-label="Age">' +
+        '<div class="seg" role="group" aria-label="Age unit">' +
+          '<button type="button" data-unit="days" aria-pressed="false">days</button>' +
+          '<button type="button" data-unit="weeks" aria-pressed="false">weeks</button>' +
+          '<button type="button" data-unit="months" aria-pressed="true">months</button>' +
+          '<button type="button" data-unit="years" aria-pressed="false">years</button>' +
+        '</div>' +
+        '<button class="btn primary" id="go" type="button">Start</button>' +
+      '</div>' +
+      '<div class="chips">' +
+        '<button class="chip" type="button" data-age="5 days">Newborn · 5 days</button>' +
+        '<button class="chip" type="button" data-age="6 months">Infant · 6 months</button>' +
+        '<button class="chip" type="button" data-age="30 months">Child · 30 months</button>' +
+        '<button class="chip" type="button" data-age="10 years">Child · 10 years</button>' +
+        '<button class="chip" type="button" data-age="35 years">Adult · 35 years</button>' +
+      '</div>';
+
+    var input = document.getElementById("ageInput");
+    var unit = "months";
+
+    stage.querySelectorAll(".seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        unit = b.dataset.unit;
+        stage.querySelectorAll(".seg button").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        input.focus();
+      });
+    });
+
+    document.getElementById("go").addEventListener("click", function () {
+      var v = parseFloat(input.value);
+      if (isNaN(v) || v < 0) { input.style.borderColor = "var(--pink)"; input.focus(); return; }
+      submitAge(toAge(v, unit));
+    });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("go").click(); } });
+
+    stage.querySelectorAll(".chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        var parsed = A.parseAge(c.dataset.age);
+        if (parsed) submitAge(parsed);
+      });
+    });
+
+    input.focus();
+  }
+
+  function toAge(v, unit) {
+    if (unit === "days") return { days: Math.round(v), months: Math.floor(v / 30) };
+    if (unit === "weeks") return { days: Math.round(v * 7), months: Math.floor(v * 7 / 30) };
+    if (unit === "years") return { days: Math.round(v * 365), months: Math.round(v * 12) };
+    return { days: Math.round(v * 30.44), months: Math.round(v) };
+  }
+
+  function submitAge(a) {
+    age = a; history = []; running(true); fresh();
+    current = agent.setAge(a);
+    render();
+  }
+
+  /* ---------- questions ---------- */
+  function bandTotal(q) {
+    var mod = D.modules[q.bandId];
+    if (!mod) return 20;
+    return Math.max(1, mod.facts.filter(function (f) {
+      return f.name !== "age_days" && f.name !== "age_months";
+    }).length);
+  }
+
+  function renderQuestion(q) {
+    var band = D.modules[q.bandId] || null;
+    setBar((q.asked + 1) / bandTotal(q));
+
+    var html =
+      '<div class="kicker"><span class="dot"></span>Step 2 · ' + esc(q.band) + '</div>' +
+      '<h2 class="q" id="qtitle" tabindex="-1">' + esc(q.text) + '</h2>';
+
+    if (q.options) {
+      html += '<p class="sub">Question ' + (q.asked + 1) + ' · choose what you see. Nothing is assumed if you skip.</p>' +
+              '<div class="options" role="group" aria-labelledby="qtitle">';
+      q.options.forEach(function (o) {
+        html += '<button class="opt" type="button" data-v="' + esc(String(o.value)) + '" data-label="' + esc(o.label) + '">' +
+                '<span class="bullet" aria-hidden="true"></span>' + esc(o.label) + '</button>';
+      });
+      html += '<button class="opt skip" type="button" data-skip="1"><span class="bullet" aria-hidden="true"></span>Not measured</button>';
+      html += '</div>';
+    } else {
+      html += '<p class="sub">Question ' + (q.asked + 1) + ' · a number, or skip it.</p>' +
+              '<div class="numeric">' +
+                '<input id="numInput" type="number" inputmode="numeric" min="0" step="1" aria-label="' + esc(q.text) + '">' +
+                '<button class="btn primary" type="button" id="numGo">Enter</button>' +
+                '<button class="btn ghost" type="button" id="numSkip">Not measured</button>' +
+              '</div>';
+    }
+
+    html += '<div class="qfoot"><span class="tiny">' + esc(q.band) + ' · rule set ' + esc(q.bandId) + '</span><span class="spacer"></span>' +
+            (history.length ? '<button class="btn ghost" type="button" id="back">Back</button>' : '') +
+            '<button class="btn ghost" type="button" id="restart">New assessment</button></div>';
+
+    stage.innerHTML = html;
+
+    if (q.options) {
+      stage.querySelectorAll(".opt").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (b.dataset.skip) answer(q.fact, null, "Not measured");
+          else answer(q.fact, parseValue(b.dataset.v), b.dataset.label);
+        });
+      });
+    } else {
+      var num = document.getElementById("numInput");
+      document.getElementById("numGo").addEventListener("click", function () {
+        if (num.value === "") { num.style.borderColor = "var(--pink)"; num.focus(); return; }
+        answer(q.fact, parseInt(num.value, 10), num.value);
+      });
+      document.getElementById("numSkip").addEventListener("click", function () { answer(q.fact, null, "Not measured"); });
+      num.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("numGo").click(); } });
+      num.focus();
+    }
+
+    var back = document.getElementById("back");
+    if (back) back.addEventListener("click", undo);
+    document.getElementById("restart").addEventListener("click", renderAge);
+
+    var t = document.getElementById("qtitle");
+    if (t) t.focus({ preventScroll: true });
+  }
+
+  function parseValue(v) {
+    if (v === "true") return true;
+    if (v === "false") return false;
+    return v;
+  }
+
+  function answer(fact, value, label) {
+    history.push({ fact: fact, value: value, label: label });
+    current = agent.answer(fact, value);
+    render();
+  }
+
+  function undo() {
+    if (!history.length || !age) return;
+    history.pop();
+    fresh();
+    current = agent.setAge(age);
+    history.forEach(function (h) { current = agent.answer(h.fact, h.value); });
+    render();
+  }
+
+  /* ---------- result ---------- */
+  var TONE = { pink: "pink", yellow: "yellow", green: "green" };
+
+  function renderResult(r) {
+    setBar(1);
+    var html = '<div class="kicker"><span class="dot"></span>Step 3 · decision' + (auto ? ' · judge demo' : '') + '</div>';
+
+    if (auto && history.length) {
+      html += '<p class="sub" style="margin-bottom:12px">Demo: the findings were filled automatically with the most abnormal option, to show the shortest path. Nothing here is a real patient.</p>';
+    }
+
+    if (r.kind === "refusal") {
+      html +=
+        '<div class="verdict">' +
+          '<div class="tag">Refused</div>' +
+          '<div class="big">Not answered — referred to a health worker</div>' +
+          '<p style="margin:10px 0 0">' + esc(r.text) + '</p>' +
+          '<div class="cite"><b>' + esc(r.reason) + '</b> · no rule set was borrowed for this age</div>' +
+        '</div>';
+      return finish(html, r, "refuse");
+    }
+
+    if (r.decision === "cannot_tell") {
+      var why = r.reason === "more_severe_rule_unevaluable"
+        ? "A more serious rule could not be checked: " + (r.missing || []).map(function (m) { return m.rule_id; }).join(", ") + "."
+        : (r.reason === "inputs_missing" ? "Some findings were not measured." : "No rule matched the findings given.");
+      html +=
+        '<div class="verdict">' +
+          '<div class="tag">Cannot tell</div>' +
+          '<div class="big">Escalate — this build will not guess</div>' +
+          '<p style="margin:10px 0 0">' + esc(why) + ' A missing finding is never read as a normal one.</p>' +
+          '<div class="cite"><b>' + esc(r.reason) + '</b> · band ' + esc(r.band) + ' · route: refer to a health worker</div>' +
+        '</div>';
+      return finish(html, r, "cannot_tell");
+    }
+
+    (r.classifications || []).forEach(function (c) {
+      var s = c.source || {};
+      html +=
+        '<div class="verdict ' + (TONE[c.severity] || "") + '">' +
+          '<div class="tag">' + esc(c.severity) + '</div>' +
+          '<div class="big">' + esc(c.classification) + '</div>' +
+          '<ul>' + (c.actions || []).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join("") + '</ul>' +
+          '<div class="cite"><b>' + esc(c.rule_id) + '</b> · ' + esc(s.document || "") + ' ' + esc(s.edition || "") +
+            ', p.' + esc(s.page) + ' · ' + esc(s.row || "") + ' · ' + esc(s.licence || "") + '</div>' +
+        '</div>';
+    });
+
+    if (history.length) {
+      html += '<div class="chips" style="margin-top:14px">' + history.map(function (h) {
+        var name = (L.label[h.fact] && L.label[h.fact][0]) ? L.label[h.fact][0] : h.fact.replace(/_/g, " ");
+        return '<span class="chip static">' + esc(name) + ": " + esc(h.label) + "</span>";
+      }).join("") + '</div>';
+    }
+
+    html += '<div class="metarow">' +
+      '<span class="meta">band <b>' + esc(r.band) + '</b></span>' +
+      '<span class="meta">route <b>' + esc(r.route) + '</b></span>' +
+      '<span class="meta">asked <b>' + r.answered + '</b></span>' +
+      '<span class="meta">rules fired <b>' + esc((r.fired || []).join(", ")) + '</b></span>' +
+      '<span class="meta">sign-off <b>' + (r.clinical_signoff ? "yes" : "no") + '</b></span>' +
+      '</div>';
+
+    return finish(html, r, r.decision);
+  }
+
+  function finish(html, r, tone) {
+    if (r.record) {
+      html +=
+        '<details class="sheet"><summary>Decision record</summary>' +
+          '<pre id="recText">' + esc(r.record) + '</pre>' +
+          '<div class="sheet-actions">' +
+            '<button class="btn ghost" type="button" id="copyRec">Copy</button>' +
+            '<button class="btn ghost" type="button" id="saveRec">Save .txt</button>' +
+          '</div>' +
+        '</details>';
+    }
+    if (r.trace && r.trace.length) {
+      html +=
+        '<details class="sheet"><summary>How the agent got here · ' + r.trace.length + ' tool calls</summary>' +
+          '<pre>' + esc(r.trace.map(function (t) {
+            return t.tool + "(" + JSON.stringify(t.args) + ") → " + JSON.stringify(t.result);
+          }).join("\n")) + '</pre>' +
+        '</details>';
+    }
+    html += '<div class="row">' +
+      '<button class="btn primary" type="button" id="again">New assessment</button>' +
+      (history.length ? '<button class="btn ghost" type="button" id="back">Change last answer</button>' : '') +
+      '</div>';
+
+    stage.innerHTML = html;
+
+    var copy = document.getElementById("copyRec");
+    if (copy) copy.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(r.record);
+      copy.textContent = "Copied";
+      setTimeout(function () { copy.textContent = "Copy"; }, 1600);
+    });
+    var save = document.getElementById("saveRec");
+    if (save) save.addEventListener("click", function () {
+      var blob = new Blob([r.record], { type: "text/plain" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "hede-decision-record.txt";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    });
+    document.getElementById("again").addEventListener("click", renderAge);
+    var back = document.getElementById("back");
+    if (back) back.addEventListener("click", undo);
+  }
+
+  function render() {
+    if (!current) return renderAge();
+    if (current.kind === "ask_age") return renderAge();
+    if (current.kind === "question") return renderQuestion(current);
+    return renderResult(current);
+  }
+
+  /* ---------- judge demos ---------- */
+  function worstValue(step) {
+    if (step.options) {
+      var vals = step.options.map(function (o) { return o.value; });
+      if (typeof vals[0] === "boolean") return true;
+      if (WORST[step.fact] !== undefined && vals.indexOf(WORST[step.fact]) !== -1) return WORST[step.fact];
+      return vals[vals.length - 1];
+    }
+    return 3;
+  }
+
+  function demo(kind) {
+    closeDrawers();
+    auto = true;
+    if (kind === "unimplemented") { submitAge({ days: 3650, months: 120 }); return; }
+    submitAge(kind === "newborn-pink" || kind === "unknown" ? { days: 5, months: 0 } : { days: 913, months: 30 });
+    var guard = 0;
+    while (current.kind === "question" && guard < 40) {
+      var v = kind === "unknown" ? null : worstValue(current);
+      var label = kind === "unknown" ? "Not measured"
+        : (current.options || []).filter(function (o) { return o.value === v; }).map(function (o) { return o.label; })[0] || String(v);
+      history.push({ fact: current.fact, value: v, label: label });
+      current = agent.answer(current.fact, v);
+      guard++;
+    }
+    render();
+  }
+
+  /* ---------- drawers ---------- */
+  var scrim = document.getElementById("scrim");
+  var drawers = { about: document.getElementById("about"), judge: document.getElementById("judge") };
+
+  function openDrawer(name) {
+    Object.keys(drawers).forEach(function (k) { drawers[k].classList.toggle("on", k === name); drawers[k].setAttribute("aria-hidden", k === name ? "false" : "true"); });
+    scrim.classList.add("on");
+  }
+  function closeDrawers() {
+    Object.keys(drawers).forEach(function (k) { drawers[k].classList.remove("on"); drawers[k].setAttribute("aria-hidden", "true"); });
+    scrim.classList.remove("on");
+  }
+
+  document.getElementById("btnJudge").addEventListener("click", function () { openDrawer("judge"); });
+  document.getElementById("btnAbout").addEventListener("click", function () { openDrawer("about"); });
+  scrim.addEventListener("click", closeDrawers);
+  document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeDrawers); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawers(); });
+  document.querySelectorAll(".scenario").forEach(function (b) {
+    b.addEventListener("click", function () { demo(b.dataset.demo); });
+  });
+
+  /* ---------- start ---------- */
+  var total = 0;
+  Object.keys(D.modules).forEach(function (k) { total += D.modules[k].rules.length; });
+  var fr = document.getElementById("fRules");
+  if (fr) fr.textContent = total;
+
+  function boot() {
+    renderAge();
+    try {
+      var hp = new URLSearchParams(location.hash.replace(/^#/, ""));
+      var dk = hp.get("demo");
+      if (dk && ["newborn-pink", "fever-worst", "unimplemented", "unknown"].indexOf(dk) !== -1) demo(dk);
+      else if (hp.get("age")) { var pa = A.parseAge(hp.get("age")); if (pa) submitAge(pa); }
+      var dr = hp.get("drawer");
+      if (dr && drawers[dr]) openDrawer(dr);
+    } catch (e) { /* no hash */ }
+  }
+
+  boot();
+})();
+</script>
+<script>
+  // Offline copy: after one visit the page is cached on this device and opens
+  // with no signal. Skipped on file:// where a single-file copy needs no worker.
+  (function () {
+    if (!("serviceWorker" in navigator)) return;
+    var h = location.hostname;
+    if (location.protocol !== "https:" && h !== "localhost" && h !== "127.0.0.1") return;
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  })();
+</script>
+</body>
+</html>
