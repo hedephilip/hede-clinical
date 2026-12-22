@@ -281,7 +281,7 @@ title(s, "Measured 22 December 2026, from the repository.", size=27, h=0.5)
 rows = [
     ("Accuracy — written vignettes", "37 / 37 match the expected decision"),
     ("Browser / Python engine agreement", "42 / 42 cases · 1,200 / 1,200 partial-answer sets"),
-    ("Agent loop tests", "26 / 26"),
+    ("Agent loop tests", "32 / 32"),
     ("Unit tests (engine, newborn, adult, routing)", "17 passed, 46 subtests"),
     ("Citations verified / verbatim overlap", "25 / 25 rules · 0 of 656 strings"),
     ("Time per task", "0.07 ms mean · 0.15 ms p95 · 14,800 runs"),
