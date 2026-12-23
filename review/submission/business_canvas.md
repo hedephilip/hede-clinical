@@ -23,7 +23,7 @@ labelled as such.
 - **What task does the agent complete end to end?** One triage decision: age → band → findings → classification, actions, citations, or a refusal.
 - **Why an agent instead of an app or chatbot?** It chooses which question to ask next and when to stop, calls the rule engine as a tool, and refuses when the rules cannot settle the case — a form cannot decide it has enough.
 - **What triggers it and what does it deliver?** Age entry; delivers a pink/yellow/green classification with actions, a rule id per answer, and a copyable decision record.
-- **What already works in the prototype?** Three bands, 25 rules, offline install, single 84 KB file, 37 vignettes, parity 42/42 and 1,200/1,200 partial sets, agent 32/32.
+- **What already works in the prototype?** Three bands, 25 rules, offline install, single 84 KB file, 37 vignettes, parity 42/42 and 1,200/1,200 partial sets, agent 33/33.
 
 ## 4. Current solutions
 
@@ -79,7 +79,7 @@ labelled as such.
 - **Which models, tools and data?** No model. Three local tools, three rule packs, hashed citations.
 - **Workflow and approval points?** Route → ask → evaluate → guard → print; every output advisory; 0 of 25 rules signed, so every screen says not signed off.
 - **How are user data and access protected?** No account, no storage, no telemetry; findings live in page memory.
-- **What tests, failures and retests prove reliability?** 37 vignettes, parity 42/42, partial sets 1,200/1,200, agent 32/32, fuzz 4,500 sets 0 violations; failures fixed: overlapping row text, nested-loop guard, three-valued dehydration sign, speech control default.
+- **What tests, failures and retests prove reliability?** 37 vignettes, parity 42/42, partial sets 1,200/1,200, agent 33/33, fuzz 4,500 sets 0 violations; failures fixed: overlapping row text, nested-loop guard, three-valued dehydration sign, speech control default.
 
 ## 12. Key partners and scale
 

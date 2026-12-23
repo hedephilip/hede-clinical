@@ -1,6 +1,6 @@
 # Hede — summary report
 
-Create AI Agents Championship · 22 December 2026 · repo commit `9c7abd1`
+Create AI Agents Championship · 23 December 2026
 Live: <https://hedephilip.github.io/hede-clinical/>
 
 ## What it is
@@ -25,7 +25,7 @@ by name, never approximated with another band's rules.
 | Clinically signed off | **0 / 25** | rule records |
 | Written vignettes | 37, all pass | `pytest tests`, `node tests/parity.js` |
 | Browser / Python parity | 42 / 42; 1,200 / 1,200 partial sets | `node tests/parity_partial.js` |
-| Agent tests | 32 / 32 | `node tests/test_agent.js` |
+| Agent tests | 33 / 33 | `node tests/test_agent.js` |
 | Fuzz invariants | 4,500 partial sets, 0 violations | `python tools/fuzz_invariants.py` |
 | Citations | 25 / 25 verified, 0 problems | `python tools/verify_citations.py` |
 | Verbatim overlap | 0 of 656 strings at 8 words | `python tools/overlap_check.py` |
@@ -40,7 +40,7 @@ by name, never approximated with another band's rules.
 - A derived sign is three-valued and resolves only when the answers settle it.
 - An unevaluable rule more severe than the fired rule turns the answer into "cannot tell".
 - An age outside a built band is refused, not answered.
-- A number outside its plausible range is sent back, not stored.
+- A chart is applied only when its entry sign is confirmed: the fever chart refuses a child without fever, or with fever not measured, rather than classifying with a chart that does not apply.
 - Every answer prints rule id, page, edition, licence and sign-off status.
 
 ## What is not true yet
@@ -50,6 +50,7 @@ by name, never approximated with another band's rules.
 - No patient or field test; no accuracy claim is made.
 - Rules and vignettes were written by one person; a blinded vignette protocol is written, a second author is not yet recruited.
 - Only three of five bands; numeric vitals are not accepted; English only.
+- The IMCI fever-duration branch (more than 7 days) is not implemented; the field was removed rather than left unread.
 
 ## One failure found and fixed
 
@@ -80,3 +81,6 @@ rights reserved and the other two are CC BY-NC-SA; the licence decision is in
 - External audit of the project: `audit/EXTERNAL_AUDIT_ROUND2.md` (round 1, superseded: `audit/EXTERNAL_AUDIT_30_PANEL.md`).
 - Intended use and regulatory position: `review/submission/intended_use.md`.
 - Clinician review pack: `review/Hede_clinical_review_pack.pdf`.
+- Risk file and threat model: `review/submission/risk_file.md`, `review/submission/threat_model.md`.
+- Pilot protocol (pre-registered draft, not started): `review/submission/pilot_protocol.md`.
+- Claims check that fails when the deck disagrees with the code: `python tools/check_claims.py`.

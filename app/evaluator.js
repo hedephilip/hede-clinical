@@ -102,6 +102,21 @@
       }
     }
 
+    const gate = module.gate;
+    if (gate) {
+      // Same guard as engine/engine.py: the chart applies only when its entry
+      // sign is confirmed; absent or unknown is refused, not assumed.
+      const gv = answers[gate.fact];
+      if (gv !== true) {
+        return {
+          decision: "refuse_out_of_scope",
+          reason: gv === false ? "chart_not_applicable" : "chart_not_confirmed",
+          detail: gate.refusal,
+          fired: [], unevaluable: [], route: "escalate"
+        };
+      }
+    }
+
     const facts = withDerived(module, answers);
     const fired = [], unevaluable = [];
     module.rules.forEach(function (rule) {

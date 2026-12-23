@@ -131,6 +131,20 @@ def evaluate(module: dict, answers: dict) -> dict:
                 "fired": [], "unevaluable": [], "route": "escalate",
             }
 
+    gate = module.get("gate")
+    if gate:
+        # A chart applies only when its entry sign is confirmed. Absent or
+        # unknown is refused, never assumed, and a presenting complaint this
+        # build has no chart for is not forced into another chart.
+        val = answers.get(gate["fact"])
+        if val is not True:
+            return {
+                "decision": "refuse_out_of_scope",
+                "reason": "chart_not_applicable" if val is False else "chart_not_confirmed",
+                "detail": gate["refusal"],
+                "fired": [], "unevaluable": [], "route": "escalate",
+            }
+
     facts = _with_derived(module, answers)
     fired, unevaluable = [], []
     for rule in module["rules"]:

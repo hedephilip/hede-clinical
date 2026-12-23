@@ -5,7 +5,8 @@ number is taken from the repository on the build date. Rebuild with:
     python deck/build_deck.py
 """
 import json
-from datetime import datetime
+import sys
+from datetime import date, datetime
 from pathlib import Path
 
 from pptx import Presentation
@@ -14,9 +15,34 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from pptx.enum.shapes import MSO_SHAPE
 
-# Slide 6 reads its timing numbers from the last benchmark run, so the deck
-# cannot drift from audit/benchmark.json.
-BENCH = json.loads((Path(__file__).resolve().parents[1] / "audit" / "benchmark.json").read_text(encoding="utf-8"))
+ROOT_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_DIR / "tools"))
+import repo_facts  # noqa: E402
+import interview_notes  # noqa: E402
+
+# Every count on the slides is measured here, from the repository, on this run.
+# The suites are run for real: if one fails, the deck refuses to build rather
+# than print a number the code no longer supports.
+FACTS = repo_facts.facts()
+if not all(FACTS["suites"].values()):
+    raise SystemExit(f"a test suite failed, deck not built: {FACTS['suites']}")
+if FACTS["overlap"]["overlaps"]:
+    raise SystemExit(f"verbatim overlap check failed: {FACTS['overlap']}")
+
+RULES = FACTS["rules"]
+VIGN = FACTS["vignettes"]
+SUITES = FACTS["suites"]
+OV = FACTS["overlap"]
+NB_RULES = RULES["by_id"]["newborn-0-to-2m"]
+FV_RULES = RULES["by_id"]["fever-2m-to-5y"]
+AD_RULES = RULES["by_id"]["adult-16y-plus"]
+SIGNED = RULES["signed"]
+TOTAL_RULES = RULES["total"]
+KB = FACTS["single_file_kb"]
+INTERVIEWS = interview_notes.load()
+INTERVIEW_N = len(INTERVIEWS)
+
+BENCH = json.loads((ROOT_DIR / "audit" / "benchmark.json").read_text(encoding="utf-8"))
 _bd = datetime.fromisoformat(BENCH["measured_at"])
 BENCH_DATE = f"{_bd.day} {_bd.strftime('%B %Y')}"
 TM_MEAN = f"{BENCH['time_per_task_ms']['mean']:.2f}"
@@ -37,7 +63,7 @@ RED = RGBColor(0xB0, 0x3A, 0x2B)
 SERIF = "Georgia"
 SANS = "Segoe UI"
 
-BUILD_DATE = "22 December 2026"
+BUILD_DATE = f"{date.today().day} {date.today().strftime('%B %Y')}"
 
 prs = Presentation()
 prs.slide_width = Inches(13.333)
@@ -220,7 +246,7 @@ eyebrow(s, "SLIDE 4  ·  HOW YOUR AI AGENT WORKS — PROTOTYPE DEMO")
 title(s, "One question can be enough to reach an emergency.", size=27, h=0.5)
 steps = [
     ("1", "Route", "By age: birth–2 months, 2–59 months, 16 years and over. 5–15 and pregnancy refuse."),
-    ("2", "Ask", "One finding at a time, chosen by how severe a rule it would unlock."),
+    ("2", "Ask", "The chart's entry sign first (is fever present?), then one finding at a time by severity."),
     ("3", "Apply the band's method", "Newborn: IMCI sick young infant. Child: IMCI fever. Adult: BEC 2018."),
     ("4", "Guard", "A missing finding is never normal; an unevaluable severe rule blocks a milder answer."),
     ("5", "Print", "Decision, actions, rule id, source page, licence, sign-off status."),
@@ -237,8 +263,8 @@ text(s, 7.1, 1.95, 5.2, 1.9,
       ("Screen recording: newborn, 5 days old, “movement: none” → PINK on the first finding; then a 10-year-old refused by name; then the decision record copied.",
        {"size": 10, "color": INK, "space_before": 7}),
       ("Script and timings: review/submission/demo_video_script.md", {"size": 8.5, "color": MUTED, "space_before": 7})])
-bands = [("Birth – 2 months", "9 rules · live"), ("2 months – 5 years", "10 rules · live"),
-         ("16 years and over", "6 rules · live"), ("5 – 15 years", "refused"), ("Pregnancy", "overlay · refused")]
+bands = [("Birth – 2 months", f"{NB_RULES} rules · live"), ("2 months – 5 years", f"{FV_RULES} rules · live"),
+         ("16 years and over", f"{AD_RULES} rules · live"), ("5 – 15 years", "refused"), ("Pregnancy", "overlay · refused")]
 x = 0.85
 for name, note in bands:
     col = GREEN if "live" in note else RED
@@ -247,7 +273,7 @@ for name, note in bands:
     text(s, x + 0.16, 4.88, 1.95, 0.3, note, size=8.5, color=col)
     x += 2.34
 text(s, 0.85, 5.65, 11.6, 0.8,
-     [("Also live: the form view for all three bands, the installable offline page, and the single 84 KB file that runs from a USB stick.",
+     [("Also live: the form view for all three bands, the installable offline page, and the single " + str(KB) + " KB file that runs from a USB stick.",
        {"size": 11, "color": INK}),
       ("Not built: 5–15, pregnancy overlay, numeric vitals input, pictograms, Bahasa Malaysia.", {"size": 10, "color": MUTED, "space_before": 4})])
 footer(s, 5)
@@ -280,10 +306,10 @@ text(s, 7.35, 3.35, 5.1, 2.4,
       ("No account, no storage, no network call. Findings live in the page's memory and are gone on reload.",
        {"size": 11, "color": INK, "space_before": 4}),
       ("HUMAN OVERSIGHT", {"size": 9, "color": GOLD, "bold": True, "space_before": 12}),
-      ("Every output is advisory: a health worker decides and acts. Clinician sign-off: 0 of 25 rules — the review pack is the next step.",
+      (f"Every output is advisory: a health worker decides and acts. Clinician sign-off: {SIGNED} of {TOTAL_RULES} rules — the review pack is the next step.",
        {"size": 11, "color": INK, "space_before": 4})])
 text(s, 0.85, 6.05, 11.6, 0.5,
-     "No prompt, no weights, no provider. The decision path is app/evaluator.js, 7.5 KB, readable in one sitting.",
+     f"No prompt, no weights, no provider. The decision path is app/evaluator.js, {(ROOT_DIR / 'app' / 'evaluator.js').stat().st_size / 1024:.1f} KB, readable in one sitting.",
      size=10.5, color=MUTED)
 footer(s, 6)
 
@@ -292,11 +318,11 @@ s = add_slide()
 eyebrow(s, "SLIDE 6  ·  PERFORMANCE METRICS & EFFICIENCY")
 title(s, f"Measured {BENCH_DATE}, from the repository.", size=27, h=0.5)
 rows = [
-    ("Accuracy — written vignettes", "37 / 37 match the expected decision"),
-    ("Browser / Python engine agreement", "42 / 42 cases · 1,200 / 1,200 partial-answer sets"),
-    ("Agent loop tests", "32 / 32"),
-    ("Unit tests (engine, newborn, adult, routing)", "17 passed, 46 subtests"),
-    ("Citations verified / verbatim overlap", "25 / 25 rules · 0 of 656 strings"),
+    (f"Accuracy — written vignettes", f"{VIGN['total']} / {VIGN['total']} match the expected decision"),
+    (f"Browser / Python engine agreement", f"{SUITES['parity'].replace('/', ' / ')} cases · {int(SUITES['parity_partial'].split('/')[0]):,} / {int(SUITES['parity_partial'].split('/')[1]):,} partial-answer sets"),
+    (f"Agent loop tests", SUITES["agent"].replace("/", " / ")),
+    (f"Unit tests (engine, newborn, adult, routing)", f"{SUITES['pytest_passed']} passed, {SUITES['pytest_subtests']} subtests"),
+    (f"Citations verified / verbatim overlap", f"{TOTAL_RULES} / {TOTAL_RULES} rules · {OV['overlaps']} of {OV['strings']} strings"),
     ("Time per task", f"{TM_MEAN} ms mean · {TM_P95} ms p95 · {TM_RUNS} runs"),
     ("Cost per task", "USD 0.00 — no model, no server, no API"),
     ("Human input", "100% of outputs advisory · 0% auto-executed"),
@@ -309,8 +335,8 @@ for k, v in rows:
     y += 0.52
 card(s, 0.85, 6.0, 7.2, 0.85)
 text(s, 1.05, 6.08, 6.9, 0.7,
-     [("Failure found and fixed", {"size": 9, "color": RED, "bold": True}),
-      ("An untreated “speech normal” control read as abnormal and returned PINK. Renamed speech_abnormal, condition inverted, two tests added.",
+     [("Failures found and fixed", {"size": 9, "color": RED, "bold": True}),
+      ("An untreated “speech normal” control read as abnormal and returned PINK; renamed, inverted, two tests added. Later, a new invariant test found a declared field no rule read (days of fever) — the field was removed.",
        {"size": 9.5, "color": INK, "space_before": 2})])
 text(s, 8.3, 6.05, 4.15, 0.8,
      [("Not measured", {"size": 9, "color": MUTED, "bold": True}),
@@ -333,7 +359,7 @@ text(s, 1.1, 2.95, 5.4, 2.3,
       ("4  Who would have to approve this before you used it?", {"size": 10.5, "color": INK, "space_before": 6})])
 text(s, 7.1, 1.72, 5.3, 3.6,
      [("STATUS", {"size": 9, "color": GOLD, "bold": True}),
-      ("Interviews completed: 0 of 6", {"size": 22, "color": RED, "font": SERIF, "space_before": 6}),
+      (f"Interviews completed: {INTERVIEW_N} of {interview_notes.TARGET}", {"size": 22, "color": RED, "font": SERIF, "space_before": 6}),
       ("Pilot interest: none recorded. Letters of intent: none. Words spoken by a health worker: none.",
        {"size": 10.5, "color": INK, "space_before": 10}),
       ("What changes from their answers: the question order, the words on the buttons, and the sentence that explains a refusal. Recorded against each session.",
@@ -437,9 +463,9 @@ s = add_slide()
 eyebrow(s, "SLIDE 11  ·  ROADMAP / KEY MILESTONES")
 title(s, "Scale by module, not by prompt.", size=28, h=0.5)
 mods = [
-    ("Newborn, birth to 2 months", "WHO IMCI sick young infant, 2019", "9 rules · live", "CC BY-NC-SA 3.0 IGO"),
-    ("Fever, 2 months to 5 years", "WHO IMCI Chart Booklet, 2014", "10 rules · live", "All rights reserved"),
-    ("Adult, 16 years and over", "WHO-ICRC Basic Emergency Care, 2018", "6 rules · live", "CC BY-NC-SA 3.0 IGO"),
+    (f"Newborn, birth to 2 months", "WHO IMCI sick young infant, 2019", f"{NB_RULES} rules · live", "CC BY-NC-SA 3.0 IGO"),
+    (f"Fever, 2 months to 5 years", "WHO IMCI Chart Booklet, 2014", f"{FV_RULES} rules · live", "All rights reserved"),
+    (f"Adult, 16 years and over", "WHO-ICRC Basic Emergency Care, 2018", f"{AD_RULES} rules · live", "CC BY-NC-SA 3.0 IGO"),
     ("Child 5 to 15 years", "Source to be selected", "next", "—"),
     ("Pregnancy and postpartum", "Overlay, not an age band", "planned", "—"),
 ]
@@ -481,7 +507,7 @@ text(s, 7.0, 1.9, 5.2, 2.2,
 rule(s, 0.85, 4.45, 11.55)
 text(s, 0.85, 4.6, 11.6, 1.4,
      [("What is already done", {"size": 9, "color": MUTED, "bold": True}),
-      ("25 rules transcribed and hash-checked against their pages · three age bands routed by one engine · Python and browser engines agreeing on 1,200 partial answer sets · a review pack a clinician can sign one page at a time · a live site a judge can use without installing anything.",
+      (f"{TOTAL_RULES} rules transcribed and hash-checked against their pages · three age bands routed by one engine · Python and browser engines agreeing on {int(SUITES['parity_partial'].split('/')[0]):,} partial answer sets · a review pack a clinician can sign one page at a time · a live site a judge can use without installing anything.",
        {"size": 11.5, "color": INK, "space_before": 4})])
 footer(s, 13)
 

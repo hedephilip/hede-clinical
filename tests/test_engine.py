@@ -49,6 +49,20 @@ class TestFeverModule(unittest.TestCase):
         result = engine.evaluate(self.module, answers)
         self.assertEqual(result["decision"], "cannot_tell")
 
+    def test_chart_refused_when_fever_not_measured(self):
+        answers = dict(self.base)
+        answers.pop("fever", None)
+        result = engine.evaluate(self.module, answers)
+        self.assertEqual(result["decision"], "refuse_out_of_scope")
+        self.assertEqual(result["reason"], "chart_not_confirmed")
+
+    def test_chart_refused_when_fever_absent(self):
+        answers = dict(self.base)
+        answers["fever"] = False
+        result = engine.evaluate(self.module, answers)
+        self.assertEqual(result["decision"], "refuse_out_of_scope")
+        self.assertEqual(result["reason"], "chart_not_applicable")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

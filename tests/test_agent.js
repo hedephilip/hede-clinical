@@ -111,19 +111,59 @@ check("record has a time and sign-off line", /HEDE DECISION RECORD/.test(step.re
 check("record mentions no network", /no network/.test(step.record));
 check("trace records tool calls", step.trace.length >= 2, JSON.stringify(step.trace.map(t => t.tool)));
 
-/* 9. a number outside its range is sent back, not stored */
+/* 9. no dead question: every fact a module declares is read by some rule, either
+   directly or through a derived sign. A declared fact that no rule reads is a
+   field that asks a health worker for information and ignores the answer. */
 {
-  const a = newAgent();
+  const AGE_FACTS = new Set(["age_days", "age_months"]);
+  Object.keys(data.modules).forEach(function (mid) {
+    const m = data.modules[mid];
+    const derived = {};
+    (m.derived || []).forEach(function (d) { derived[d.name] = d; });
+    const used = new Set();
+    function mark(name, seen) {
+      if (used.has(name)) return;
+      used.add(name);
+      const d = derived[name];
+      if (!d) return;
+      seen = seen || {};
+      if (seen[name]) return;
+      seen[name] = true;
+      let deps = [];
+      if (d.expr) deps = [].concat(d.expr.all || [], d.expr.any || []).map(function (c) { return c.fact; });
+      else if (d.count_of) deps = d.count_of.slice();
+      else if (d.any_of) deps = d.any_of.slice();
+      deps.forEach(function (n) { mark(n, seen); });
+    }
+    m.rules.forEach(function (r) {
+      const w = r.when || {};
+      [].concat(w.all || [], w.any || []).forEach(function (c) { mark(c.fact); });
+      (r.requires || []).forEach(function (n) { mark(n); });
+    });
+    const dead = m.facts.map(function (f) { return f.name; }).filter(function (n) {
+      return !AGE_FACTS.has(n) && !used.has(n) && !(m.gate && m.gate.fact === n);
+    });
+    check(mid + ": every declared fact is read by a rule", dead.length === 0, dead.join(","));
+  });
+}
+
+/* 10. a chart is applied only when its entry sign is confirmed: the fever chart
+   asks about fever first and refuses a child without fever, or with fever not
+   measured, instead of classifying with a chart that does not apply. */
+{
+  let a = newAgent();
   a.start();
-  a.setAge({ days: 913, months: 30 });
-  const bad = a.answer("fever_days", -3);
-  check("negative days rejected", bad.kind === "invalid", bad.kind);
-  check("rejected value is not stored", a.state().answers.fever_days === undefined, String(a.state().answers.fever_days));
-  check("400 days rejected", a.answer("fever_days", 400).kind === "invalid");
-  check("a fraction is rejected", a.answer("fever_days", 2.5).kind === "invalid");
-  const ok = a.answer("fever_days", 2);
-  check("a valid number is accepted", ok.kind === "question" || ok.kind === "result", ok.kind);
-  check("valid number is stored", a.state().answers.fever_days === 2, String(a.state().answers.fever_days));
+  let step = a.setAge({ months: 30 });
+  check("fever band asks the chart's entry sign first", step.kind === "question" && step.fact === "fever", step.kind + ":" + step.fact);
+  step = a.answer("fever", false);
+  check("no fever is refused, not classified", step.kind === "refusal" && step.reason === "chart_not_applicable", step.kind + ":" + step.reason);
+  check("the refusal explains the missing chart", /no chart|fever chart/i.test(step.text || ""), step.text);
+
+  a = newAgent();
+  a.start();
+  a.setAge({ months: 30 });
+  step = a.answer("fever", null);
+  check("unmeasured fever is refused, not assumed", step.kind === "refusal" && step.reason === "chart_not_confirmed", step.kind + ":" + step.reason);
 }
 
 console.log(`\n${pass}/${pass + fail} passed`);

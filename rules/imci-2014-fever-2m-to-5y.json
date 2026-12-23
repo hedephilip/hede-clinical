@@ -12,6 +12,10 @@
     "licence": "World Health Organization 2014 — All rights reserved",
     "note": "Rules are a transcription of the decision structure only. Wording is ours. See audit/provenance-ledger.json."
   },
+  "gate": {
+    "fact": "fever",
+    "refusal": "This build contains the IMCI fever chart only. The chart applies when fever is present: a child without fever, or whose fever was not measured, needs a clinician and a chart this build does not include."
+  },
   "facts": [
     {
       "name": "age_months",
@@ -102,11 +106,6 @@
       "name": "other_bacterial_cause",
       "type": "boolean",
       "required": true
-    },
-    {
-      "name": "fever_days",
-      "type": "integer",
-      "required": false
     }
   ],
   "derived": [

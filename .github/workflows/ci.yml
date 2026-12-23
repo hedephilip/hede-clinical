@@ -44,3 +44,9 @@ jobs:
 
       - name: Benchmark
         run: python tools/benchmark.py
+
+      - name: Claims (deck and public documents agree with the code on this run)
+        run: |
+          python -m pip install --quiet python-pptx
+          python tools/repo_facts.py
+          python tools/check_claims.py

@@ -44,6 +44,9 @@ tools/make_icons.py                    draws the install icons
 tools/benchmark.py                     time, cost, determinism -> audit/benchmark.json
 tools/fuzz_invariants.py               two invariants over 4,500 random partial sets
 tools/score_vignettes.py               scores any vignette set; missed vs over-referral
+tools/repo_facts.py                    measures every number the deck and docs state
+tools/check_claims.py                  fails if the deck or a public doc disagrees with the code
+tools/interview_notes.py               counts interviews from review/interviews/*.md
 .github/workflows/ci.yml               runs every check on push
 deck/build_deck.py                     builds the 14-slide pitch deck
 review/submission/                     Agent Card, canvas, summary, scripts, kits
@@ -63,6 +66,7 @@ loop, the stopping rule, and an explicit list of what it refused to decide.
 
 - Free-text age: `5 days`, `2 weeks`, `6 months`, `35 years`, `newborn`.
 - Any question can be answered **Not measured**. That never becomes a normal finding.
+- A chart is applied only when its entry sign is confirmed: the fever band asks whether fever is present and refuses if it is absent or not measured (`chart_not_applicable`, `chart_not_confirmed`), instead of classifying with a chart that does not apply.
 - Unimplemented bands are refused by name, not approximated with another band.
 - Every result can be copied or saved as a plain-text decision record, including
   the rule IDs, the source page, the licence, and the notes on what was skipped.
@@ -94,7 +98,7 @@ decision. Its conversations, settings and Ollama wiring are untouched.
 ## Run it
 
 ```powershell
-python tests\test_engine.py          # 4 tests, 14 cases
+python tests\test_engine.py          # 6 tests, 14 cases
 python tests\test_newborn.py         # newborn band
 python tests\test_adult.py           # adult band
 python tests\test_router.py          # age-band routing
@@ -110,12 +114,13 @@ Open `agent/index.html` for the agent, or `app/index.html` for the form view. Bo
 
 ## Engine behaviour
 
-Three outcomes only: **pink** (urgent referral), **yellow** (treat and review), **green** (treat and review), plus two refusals — `cannot_tell` and `refuse_out_of_scope`.
+Three outcomes only: **pink** (urgent referral), **yellow** (treat and review), **green** (treat and review), plus refusals — `cannot_tell` and `refuse_out_of_scope` (age outside a band, band declared but not implemented, or a module's chart gate not met).
 
 - A missing fact is never read as false.
 - A derived sign is three-valued. It resolves only when the answers so far settle it; until then the rule that needs it is unevaluable, not negative.
 - A more severe rule that cannot be evaluated blocks a milder answer.
 - An age outside the module's band is refused, not answered.
+- A chart is applied only when its entry sign is confirmed (the fever band's gate is `fever`).
 
 ## Licence
 
@@ -175,9 +180,15 @@ never computes an answer.
 `review/submission/` holds what the championship asks for beyond the prototype:
 Agent Card (13 prompts), AI Agent Business Canvas (12 × 4), summary report,
 clinician sign-off kit, interview kit, 2-minute demo script and its recordable
-shot list, 6-minute pitch script, blinded vignette protocol, and the licence and route-to-market
-decision. `deck/Hede_pitch_deck.pptx` is cover + 12 content slides + closing,
-rebuilt from the repository with `python deck/build_deck.py`.
+shot list, 6-minute pitch script, blinded vignette protocol, the licence and route-to-market
+decision, a working risk file, a threat model, and a pre-registered pilot protocol
+that has not started. `deck/Hede_pitch_deck.pptx` is cover + 12 content slides +
+closing, rebuilt from the repository with `python deck/build_deck.py`: the build
+runs the test suites and the overlap check and refuses to build if any fails, and
+`python tools/check_claims.py` fails if the deck or a public document states a
+figure the code no longer supports. Interview notes live in `review/interviews/`
+and slide 7 counts them from the files, so "0 of 6" can only change when a note
+with consent and a quote exists.
 
 Three of these need a person, not a script, and the repository says so wherever
 it counts them: clinician sign-off (0 of 25), user interviews (0 of 6), and the

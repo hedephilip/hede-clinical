@@ -55,7 +55,7 @@ chaining, no planner beyond the scoring rule in step 2.
 
 - Missing finding: `cannot_tell` with reason `inputs_missing`; an unevaluable severe rule yields `cannot_tell` with `more_severe_rule_unevaluable`.
 - Age outside a built band: `refuse_out_of_scope`, with the band named when it exists but is not implemented.
-- A number outside its plausible range (days of fever 0–30, whole numbers only) is rejected and the same question is asked again; the value is not stored.
+- A chart whose entry sign is absent or not measured is refused: the fever chart returns `refuse_out_of_scope` with reason `chart_not_applicable` or `chart_not_confirmed` instead of classifying with a chart that does not apply.
 - No network error path exists, because no network call exists.
 
 ## 9. Data handling
@@ -74,16 +74,16 @@ health worker chooses to copy or download it.
 
 ## 11. Built and planned
 
-**Built:** age routing across three bands; 25 rules; question-selection loop; three-valued derived signs; the unevaluable-blocks-milder guard; decision record; form view; installable offline site; single 84 KB file; hash-backed citations; 37 vignettes; Python and browser parity; agent tests; benchmark script; CI.
+**Built:** age routing across three bands; 25 rules; question-selection loop; three-valued derived signs; the unevaluable-blocks-milder guard; a chart gate that refuses the fever chart unless fever is confirmed; decision record; form view; installable offline site; single 84 KB file; hash-backed citations; 37 vignettes; Python and browser parity; agent tests (33/33); benchmark script; CI.
 
-**Planned:** clinician sign-off (0 of 25); child 5–15 band; pregnancy overlay; user interviews; numeric vitals with range and contradiction checks; pictograms; Bahasa Malaysia; a second author for blinded vignettes.
+**Planned:** clinician sign-off (0 of 25); child 5–15 band; pregnancy overlay; user interviews; numeric vitals with contradiction checks; pictograms; Bahasa Malaysia; a second author for blinded vignettes.
 
 ## 12. Limitations
 
 - No clinical sign-off, no patient testing, no field pilot: no accuracy claim is made.
 - Rules and vignettes were written by the same person, so the tests prove the engine, not the medicine.
 - Three of five declared bands; 5–15 and pregnancy are refused, not approximated.
-- `fever_days` is declared and range-checked but no rule reads it yet.
+- The IMCI chart's fever-duration branch (fever every day for more than 7 days: refer for assessment) is not implemented; the field was removed rather than left as a question that changes nothing.
 - Numeric vitals (temperature, respiratory rate, SpO₂) are not accepted; thresholds were deliberately not transcribed where the PDF text layer corrupts numerals.
 - One device class verified (Chromium); no iOS or low-end Android timing.
 - Licence constraint: the 2014 fever source is all rights reserved; the other two are CC BY-NC-SA. Commercial release needs permission or re-drafting.

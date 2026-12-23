@@ -32,7 +32,6 @@ window.HEDE_LABELS = {
     malaria_risk: ["Malaria risk in this setting", {high: "high", low: "low", none: "none"}],
     malaria_test: ["Malaria test result", {positive: "positive", negative: "negative", unavailable: "not available"}],
     other_bacterial_cause: ["Another bacterial cause present", null],
-    fever_days: ["Days of fever", null],
     // adult
     speech_abnormal: ["Cannot speak normally", null],
     noisy_airway: ["Noisy breathing or stridor", null],
@@ -47,7 +46,7 @@ window.HEDE_LABELS = {
   },
   defaults: {
     feeding: "ok", temperature: "normal", movement: "normal", jaundice_onset: "none",
-    skin_pinch: "normal", malaria_risk: "high", malaria_test: "negative", avpu: "alert", fever: true
+    skin_pinch: "normal", malaria_risk: "high", malaria_test: "negative", avpu: "alert"
   },
   skip: {age_months: 1, age_days: 1}
 };

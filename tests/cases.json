@@ -1,37 +1,163 @@
 {
-  "base": {
-    "age_months": 30,
-    "fever": true,
-    "unable_to_drink": false,
-    "vomits_everything": false,
-    "had_convulsions": false,
-    "lethargic_or_unconscious": false,
-    "convulsing_now": false,
-    "stiff_neck": false,
-    "measles_recent": false,
-    "mouth_ulcers": false,
-    "deep_extensive_mouth_ulcers": false,
-    "pus_from_eye": false,
-    "corneal_clouding": false,
-    "malaria_risk": "high",
-    "malaria_test": "negative",
-    "other_bacterial_cause": true,
-    "fever_days": 2
+ "base": {
+  "age_months": 30,
+  "fever": true,
+  "unable_to_drink": false,
+  "vomits_everything": false,
+  "had_convulsions": false,
+  "lethargic_or_unconscious": false,
+  "convulsing_now": false,
+  "stiff_neck": false,
+  "measles_recent": false,
+  "mouth_ulcers": false,
+  "deep_extensive_mouth_ulcers": false,
+  "pus_from_eye": false,
+  "corneal_clouding": false,
+  "malaria_risk": "high",
+  "malaria_test": "negative",
+  "other_bacterial_cause": true
+ },
+ "cases": [
+  {
+   "name": "danger sign",
+   "set": {
+    "lethargic_or_unconscious": true
+   },
+   "expect": {
+    "decision": "pink",
+    "fired_includes": "IMCI-FV-001"
+   }
   },
-  "cases": [
-    { "name": "danger sign", "set": { "lethargic_or_unconscious": true }, "expect": { "decision": "pink", "fired_includes": "IMCI-FV-001" } },
-    { "name": "stiff neck", "set": { "stiff_neck": true }, "expect": { "decision": "pink", "fired_includes": "IMCI-FV-002" } },
-    { "name": "malaria negative with other cause", "set": {}, "expect": { "decision": "green", "fired_includes": "IMCI-FV-007" } },
-    { "name": "malaria test positive", "set": { "malaria_test": "positive" }, "expect": { "decision": "yellow", "fired_includes": "IMCI-FV-006" } },
-    { "name": "no malaria risk, no danger sign", "set": { "malaria_risk": "none", "malaria_test": "unavailable" }, "expect": { "decision": "green", "fired_includes": "IMCI-FV-008" } },
-    { "name": "measles with deep mouth ulcers", "set": { "measles_recent": true, "deep_extensive_mouth_ulcers": true }, "expect": { "decision": "pink", "fired_includes": "IMCI-FV-003" } },
-    { "name": "measles with eye pus only", "set": { "measles_recent": true, "pus_from_eye": true }, "expect": { "decision": "yellow", "fired_includes": "IMCI-FV-004" } },
-    { "name": "measles uncomplicated", "set": { "measles_recent": true }, "expect": { "decision": "green", "fired_includes": "IMCI-FV-005" } },
-    { "name": "no test available, high risk", "set": { "malaria_test": "unavailable" }, "expect": { "decision": "yellow", "fired_includes": "IMCI-FV-009" } },
-    { "name": "no test available, low risk, no other cause", "set": { "malaria_test": "unavailable", "malaria_risk": "low", "other_bacterial_cause": false }, "expect": { "decision": "yellow", "fired_includes": "IMCI-FV-010" } },
-    { "name": "missing stiff neck blocks a milder answer", "set": { "stiff_neck": null }, "expect": { "decision": "cannot_tell", "reason": "more_severe_rule_unevaluable" } },
-    { "name": "missing malaria test", "set": { "malaria_test": null }, "expect": { "decision": "cannot_tell", "reason": "inputs_missing" } },
-    { "name": "one month old is outside the module", "set": { "age_months": 1 }, "expect": { "decision": "refuse_out_of_scope" } },
-    { "name": "five years old is outside the module", "set": { "age_months": 60 }, "expect": { "decision": "refuse_out_of_scope" } }
-  ]
+  {
+   "name": "stiff neck",
+   "set": {
+    "stiff_neck": true
+   },
+   "expect": {
+    "decision": "pink",
+    "fired_includes": "IMCI-FV-002"
+   }
+  },
+  {
+   "name": "malaria negative with other cause",
+   "set": {},
+   "expect": {
+    "decision": "green",
+    "fired_includes": "IMCI-FV-007"
+   }
+  },
+  {
+   "name": "malaria test positive",
+   "set": {
+    "malaria_test": "positive"
+   },
+   "expect": {
+    "decision": "yellow",
+    "fired_includes": "IMCI-FV-006"
+   }
+  },
+  {
+   "name": "no malaria risk, no danger sign",
+   "set": {
+    "malaria_risk": "none",
+    "malaria_test": "unavailable"
+   },
+   "expect": {
+    "decision": "green",
+    "fired_includes": "IMCI-FV-008"
+   }
+  },
+  {
+   "name": "measles with deep mouth ulcers",
+   "set": {
+    "measles_recent": true,
+    "deep_extensive_mouth_ulcers": true
+   },
+   "expect": {
+    "decision": "pink",
+    "fired_includes": "IMCI-FV-003"
+   }
+  },
+  {
+   "name": "measles with eye pus only",
+   "set": {
+    "measles_recent": true,
+    "pus_from_eye": true
+   },
+   "expect": {
+    "decision": "yellow",
+    "fired_includes": "IMCI-FV-004"
+   }
+  },
+  {
+   "name": "measles uncomplicated",
+   "set": {
+    "measles_recent": true
+   },
+   "expect": {
+    "decision": "green",
+    "fired_includes": "IMCI-FV-005"
+   }
+  },
+  {
+   "name": "no test available, high risk",
+   "set": {
+    "malaria_test": "unavailable"
+   },
+   "expect": {
+    "decision": "yellow",
+    "fired_includes": "IMCI-FV-009"
+   }
+  },
+  {
+   "name": "no test available, low risk, no other cause",
+   "set": {
+    "malaria_test": "unavailable",
+    "malaria_risk": "low",
+    "other_bacterial_cause": false
+   },
+   "expect": {
+    "decision": "yellow",
+    "fired_includes": "IMCI-FV-010"
+   }
+  },
+  {
+   "name": "missing stiff neck blocks a milder answer",
+   "set": {
+    "stiff_neck": null
+   },
+   "expect": {
+    "decision": "cannot_tell",
+    "reason": "more_severe_rule_unevaluable"
+   }
+  },
+  {
+   "name": "missing malaria test",
+   "set": {
+    "malaria_test": null
+   },
+   "expect": {
+    "decision": "cannot_tell",
+    "reason": "inputs_missing"
+   }
+  },
+  {
+   "name": "one month old is outside the module",
+   "set": {
+    "age_months": 1
+   },
+   "expect": {
+    "decision": "refuse_out_of_scope"
+   }
+  },
+  {
+   "name": "five years old is outside the module",
+   "set": {
+    "age_months": 60
+   },
+   "expect": {
+    "decision": "refuse_out_of_scope"
+   }
+  }
+ ]
 }

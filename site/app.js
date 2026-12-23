@@ -170,13 +170,6 @@
 
   function answer(fact, value, label) {
     var next = agent.answer(fact, value);
-    if (next.kind === "invalid") {
-      var err = document.getElementById("numErr");
-      if (err) err.textContent = next.text;
-      var box = document.getElementById("numInput");
-      if (box) { box.style.borderColor = "var(--pink)"; box.focus(); }
-      return;
-    }
     history.push({ fact: fact, value: value, label: label });
     current = next;
     render();
@@ -208,7 +201,10 @@
           '<div class="tag">Refused</div>' +
           '<div class="big">Not answered — referred to a health worker</div>' +
           '<p style="margin:10px 0 0">' + esc(r.text) + '</p>' +
-          '<div class="cite"><b>' + esc(r.reason) + '</b> · no rule set was borrowed for this age</div>' +
+          '<div class="cite"><b>' + esc(r.reason) + '</b> · ' +
+            (r.reason === "chart_not_applicable" || r.reason === "chart_not_confirmed"
+              ? "the chart was not applied"
+              : "no rule set was borrowed for this age") + '</div>' +
         '</div>';
       return finish(html, r, "refuse");
     }
