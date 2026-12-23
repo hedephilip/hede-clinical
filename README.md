@@ -1,5 +1,7 @@
 # Hede — offline clinical triage
 
+[![ci](https://github.com/hedephilip/hede-clinical/actions/workflows/ci.yml/badge.svg)](https://github.com/hedephilip/hede-clinical/actions/workflows/ci.yml)
+
 Three age bands of an age-banded triage system. Deterministic rules, cited to a source page, with an audit trail. No model in the decision path, no network at runtime.
 
 ## Status
