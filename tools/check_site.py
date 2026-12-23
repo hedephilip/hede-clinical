@@ -48,7 +48,10 @@ def main() -> int:
             problems.append(f"cached asset missing: {name}")
             continue
         h.update(rel.encode())
-        h.update(p.read_bytes())
+        b = p.read_bytes()
+        if p.suffix.lower() in {".html", ".js", ".json", ".css", ".txt", ".webmanifest"}:
+            b = b.replace(b"\r\n", b"\n")
+        h.update(b)
     if h.hexdigest()[:12] != version:
         problems.append(f"sw.js VERSION {version} is stale; rebuild docs/")
 
@@ -83,7 +86,7 @@ def main() -> int:
     if refs:
         problems.append(f"hede-offline.html references local files: {sorted(set(refs))}")
 
-    size = len(offline.encode("utf-8"))
+    size = (DOCS / "hede-offline.html").stat().st_size
     print(
         f"site check: build {version} | {len(cached)} cached assets | "
         f"single file {size / 1024:.0f} KB | problems: {len(problems)}"

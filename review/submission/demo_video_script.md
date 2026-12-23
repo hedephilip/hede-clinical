@@ -13,7 +13,7 @@ after the live, hand-clicked run.
 | 2 | 0:55–1:10 | 15 s | `#demo=unknown`: fifteen findings filled as Not measured → grey **Cannot tell** card | "Now every finding is skipped. Hede does not default to normal: fifteen not measured, and it answers cannot tell." |
 | 3 | 1:10–1:22 | 12 s | `#demo=unimplemented`: **Refused** — "Not answered — referred to a health worker" | "A ten-year-old is refused by name. That band is not built, and it will not borrow another band's rules." |
 | 4 | 1:22–1:40 | 18 s | Wi-Fi off, `F5`, page reloads from cache; chip → **none** → PINK again | "With Wi-Fi off it still runs: the page is cached on the device. Same question, same answer, no network." |
-| 5 | 1:40–1:52 | 12 s | Still: slide 6, metrics | "Twenty-five rules, three age bands, 0.07 milliseconds per decision, nothing per task. Every test and every failure we fixed is in the repository." |
+| 5 | 1:40–1:52 | 12 s | Still: slide 6, metrics | "Twenty-five rules, three age bands, under a tenth of a millisecond per decision, nothing per task. Every test and every failure we fixed is in the repository." |
 | 6 | 1:52–2:00 | 8 s | Still: closing slide | "It is not signed off by a clinician yet, and it says so. Try it: hedephilip.github.io, slash hede-clinical." |
 
 Narration is 188 words, about 80 seconds of speech inside 120 seconds of video:

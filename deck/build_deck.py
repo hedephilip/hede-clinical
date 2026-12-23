@@ -4,11 +4,24 @@ Follows the championship template (cover, slides 1-12, thank-you) and every
 number is taken from the repository on the build date. Rebuild with:
     python deck/build_deck.py
 """
+import json
+from datetime import datetime
+from pathlib import Path
+
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from pptx.enum.shapes import MSO_SHAPE
+
+# Slide 6 reads its timing numbers from the last benchmark run, so the deck
+# cannot drift from audit/benchmark.json.
+BENCH = json.loads((Path(__file__).resolve().parents[1] / "audit" / "benchmark.json").read_text(encoding="utf-8"))
+_bd = datetime.fromisoformat(BENCH["measured_at"])
+BENCH_DATE = f"{_bd.day} {_bd.strftime('%B %Y')}"
+TM_MEAN = f"{BENCH['time_per_task_ms']['mean']:.2f}"
+TM_P95 = f"{BENCH['time_per_task_ms']['p95']:.2f}"
+TM_RUNS = f"{BENCH['samples']:,}"
 
 INK = RGBColor(0x16, 0x30, 0x1F)
 PAPER = RGBColor(0xF7, 0xF6, 0xF1)
@@ -167,7 +180,7 @@ text(s, 0.85, 5.5, 5.5, 0.9,
       ("A flap of the chart booklet, at speed, no trail.", {"size": 13, "color": INK, "space_before": 3})])
 text(s, 6.6, 5.5, 5.9, 0.9,
      [("With Hede", {"size": 10, "color": MUTED, "bold": True}),
-      ("One cited decision in 0.07 ms, or an explicit refusal.", {"size": 13, "color": INK, "space_before": 3})])
+      (f"One cited decision in {TM_MEAN} ms, or an explicit refusal.", {"size": 13, "color": INK, "space_before": 3})])
 footer(s, 3)
 
 # ============================================================ slide 3 customers & market
@@ -277,14 +290,14 @@ footer(s, 6)
 # ============================================================ slide 6 metrics
 s = add_slide()
 eyebrow(s, "SLIDE 6  ·  PERFORMANCE METRICS & EFFICIENCY")
-title(s, "Measured 22 December 2026, from the repository.", size=27, h=0.5)
+title(s, f"Measured {BENCH_DATE}, from the repository.", size=27, h=0.5)
 rows = [
     ("Accuracy — written vignettes", "37 / 37 match the expected decision"),
     ("Browser / Python engine agreement", "42 / 42 cases · 1,200 / 1,200 partial-answer sets"),
     ("Agent loop tests", "32 / 32"),
     ("Unit tests (engine, newborn, adult, routing)", "17 passed, 46 subtests"),
     ("Citations verified / verbatim overlap", "25 / 25 rules · 0 of 656 strings"),
-    ("Time per task", "0.07 ms mean · 0.15 ms p95 · 14,800 runs"),
+    ("Time per task", f"{TM_MEAN} ms mean · {TM_P95} ms p95 · {TM_RUNS} runs"),
     ("Cost per task", "USD 0.00 — no model, no server, no API"),
     ("Human input", "100% of outputs advisory · 0% auto-executed"),
 ]

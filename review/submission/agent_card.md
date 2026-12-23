@@ -69,7 +69,7 @@ health worker chooses to copy or download it.
 
 - Model usage: USD 0.00 — no model is called.
 - Tools and hosting: USD 0.00 per task — GitHub Pages serves static files; the compute is the reader's device.
-- Total marginal cost: USD 0.00. Measured time: 0.07 ms mean, 0.15 ms p95 over 14,800 runs (`python tools/benchmark.py`).
+- Total marginal cost: USD 0.00. Measured time: 0.06 ms mean, 0.11 ms p95 over 14,800 runs (`python tools/benchmark.py`, 23 December 2026 run).
 - Not included: device purchase, charging, and clinician time.
 
 ## 11. Built and planned

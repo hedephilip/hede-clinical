@@ -90,7 +90,7 @@ copy C:\dev\hede-clinical\deck\preview-run3\Slide7.PNG  "%USERPROFILE%\Videos\Ca
 copy C:\dev\hede-clinical\deck\preview-run3\Slide14.PNG "%USERPROFILE%\Videos\Captures\T6.png"
 ```
 
-Say over T5: "Twenty-five rules, three age bands, 0.07 milliseconds per decision, nothing per task. Every test and every failure we fixed is in the repository."
+Say over T5: "Twenty-five rules, three age bands, under a tenth of a millisecond per decision, nothing per task. Every test and every failure we fixed is in the repository."
 
 Say over T6: "It is not signed off by a clinician yet, and it says so. Try it: hedephilip.github.io, slash hede-clinical."
 

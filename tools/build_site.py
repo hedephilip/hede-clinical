@@ -42,13 +42,24 @@ CACHED = [
 ]
 
 
+TEXTUAL = {".html", ".js", ".json", ".css", ".txt", ".webmanifest"}
+
+
+def asset_bytes(p: Path) -> bytes:
+    """Newline-normalised bytes, so a Windows build and a Linux checkout hash the same."""
+    b = p.read_bytes()
+    if p.suffix.lower() in TEXTUAL:
+        b = b.replace(b"\r\n", b"\n")
+    return b
+
+
 def version_of() -> str:
     h = hashlib.sha256()
     for rel in CACHED:
         name = rel[2:] or "index.html"
         p = DOCS / name
         h.update(rel.encode())
-        h.update(p.read_bytes())
+        h.update(asset_bytes(p))
     return h.hexdigest()[:12]
 
 

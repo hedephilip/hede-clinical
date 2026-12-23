@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-22T06:20:52+00:00",
+  "measured_at": "2026-12-23T01:48:55+00:00",
   "host": "Windows 11 \u00b7 Python 3.12.2",
   "rules": 25,
   "bands_implemented": 3,
@@ -7,9 +7,9 @@
   "samples": 14800,
   "rounds_per_vignette": 400,
   "time_per_task_ms": {
-    "mean": 0.07064,
-    "p95": 0.1537,
-    "max": 7.029
+    "mean": 0.05992,
+    "p95": 0.1082,
+    "max": 1.2696
   },
   "determinism": {
     "outputs_compared": 14800,

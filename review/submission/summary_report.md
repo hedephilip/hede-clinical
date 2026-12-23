@@ -29,7 +29,7 @@ by name, never approximated with another band's rules.
 | Fuzz invariants | 4,500 partial sets, 0 violations | `python tools/fuzz_invariants.py` |
 | Citations | 25 / 25 verified, 0 problems | `python tools/verify_citations.py` |
 | Verbatim overlap | 0 of 656 strings at 8 words | `python tools/overlap_check.py` |
-| Time per task | 0.07 ms mean, 0.15 ms p95, 14,800 runs | `python tools/benchmark.py` |
+| Time per task | 0.06 ms mean, 0.11 ms p95, 14,800 runs (23 Dec run) | `python tools/benchmark.py` |
 | Cost per task | USD 0.00 marginal | `audit/benchmark.json` |
 | Human approval | 100% advisory, 0% auto-executed | `audit/benchmark.json` |
 | Offline | installable; verified with the network cut | headless run recorded in README |
