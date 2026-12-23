@@ -135,7 +135,20 @@ python tools/verify_citations.py   -> 25 rules, 0 problems, 25 pages re-hashed
 python tools/check_site.py         -> build 60ef43de52a8, 11 cached, 82 KB, 0 problems
 python tools/repo_facts.py         -> 25 rules, 0 signed, 37 vignettes, 33/33, 19 tests/46 subtests
 python tools/check_claims.py       -> 12 deck values, 16 documents, 0 problems
+git clone --depth 1 (332ca0b)      -> all suites, --no-sources citations, check_site pass
+GitHub Actions 57ba539             -> ci success, pages build and deployment success
 ```
+
+### A failure this round found and fixed
+
+The new claims check failed on CI twice while passing locally. Cause: the
+single-file size was read from the Windows working copy (CRLF, 86,034 bytes =
+84 KB) but GitHub Pages serves the committed LF bytes (84,818 = 82 KB). The
+figure was true on my machine and false on the host — exactly the class of drift
+the check exists to catch. Fixed by reporting the served size everywhere
+(`repo_facts`, `build_site`, `check_site`), rebuilding the deck, and correcting
+the seven documents that quoted 84 KB. CI is green on `57ba539`; a fresh clone
+reproduces every number.
 
 **Verified:** every figure in section 1; the three zeros (0/25 signed, 0/6
 interviews, 0 videos); the gate in both engines and the agent; the removed field
