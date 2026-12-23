@@ -26,6 +26,8 @@ import interview_notes  # noqa: E402
 FACTS = repo_facts.facts()
 if not all(FACTS["suites"].values()):
     raise SystemExit(f"a test suite failed, deck not built: {FACTS['suites']}")
+if FACTS["overlap"].get("skipped"):
+    raise SystemExit("the overlap figure needs sources/*.txt; build the deck where the source text is present")
 if FACTS["overlap"]["overlaps"]:
     raise SystemExit(f"verbatim overlap check failed: {FACTS['overlap']}")
 

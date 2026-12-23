@@ -89,7 +89,13 @@ def suites() -> dict:
 
 
 def overlap() -> dict:
-    """Verbatim overlap check: 8-word shingles shared with the source wording."""
+    """Verbatim overlap check: 8-word shingles shared with the source wording.
+
+    Needs the source text, which is not in the repository. Where sources/ is
+    absent (CI), this is skipped and reported as skipped, never as zero overlaps.
+    """
+    if not list((ROOT / "sources").glob("*.txt")):
+        return {"strings": None, "overlaps": None, "ok": False, "skipped": True}
     r = subprocess.run([sys.executable, "tools/overlap_check.py"], cwd=ROOT, capture_output=True, text=True)
     text = (r.stdout or "") + (r.stderr or "")
     n = re.search(r"strings checked:\s*(\d+)", text)

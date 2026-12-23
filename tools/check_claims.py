@@ -54,6 +54,8 @@ def main() -> int:
     if ov["overlaps"]:
         print(f"FAIL verbatim overlap check: {ov}")
         return 1
+    if ov.get("skipped"):
+        print("note: overlap check skipped, sources/ is not in the repository (CI)")
     n_int = len(interview_notes.load())
 
     expected_in_deck = {
@@ -66,7 +68,8 @@ def main() -> int:
         "partial sets": f"{int(s['parity_partial'].split('/')[0]):,} / {int(s['parity_partial'].split('/')[1]):,}",
         "agent tests": s["agent"].replace("/", " / "),
         "unit tests": f"{s['pytest_passed']} passed, {s['pytest_subtests']} subtests",
-        "overlap strings": f"{ov['overlaps']} of {ov['strings']} strings",
+    if not ov.get("skipped"):
+        expected_in_deck["overlap strings"] = f"{ov['overlaps']} of {ov['strings']} strings"
         "single file": f"{f['single_file_kb']} KB",
         "interviews": f"Interviews completed: {n_int} of {interview_notes.TARGET}",
     }
