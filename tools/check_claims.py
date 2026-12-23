@@ -68,11 +68,11 @@ def main() -> int:
         "partial sets": f"{int(s['parity_partial'].split('/')[0]):,} / {int(s['parity_partial'].split('/')[1]):,}",
         "agent tests": s["agent"].replace("/", " / "),
         "unit tests": f"{s['pytest_passed']} passed, {s['pytest_subtests']} subtests",
-    if not ov.get("skipped"):
-        expected_in_deck["overlap strings"] = f"{ov['overlaps']} of {ov['strings']} strings"
         "single file": f"{f['single_file_kb']} KB",
         "interviews": f"Interviews completed: {n_int} of {interview_notes.TARGET}",
     }
+    if not ov.get("skipped"):
+        expected_in_deck["overlap strings"] = f"{ov['overlaps']} of {ov['strings']} strings"
 
     text = deck_text()
     problems = 0
