@@ -1,7 +1,11 @@
 # External audit, round 2 — simulated 30-reviewer panel
 
 23 December 2026 · audited code state `e08d14b` (+ intended-use page `bedbc39`) ·
-supersedes `EXTERNAL_AUDIT_30_PANEL.md` (round 1: 57 / 100)
+supersedes `EXTERNAL_AUDIT_30_PANEL.md` (round 1: 57 / 100) ·
+**superseded by `EXTERNAL_AUDIT_ROUND3.md` (65 / 100)**. Kept unchanged as the
+round-2 record. Correction: gap #9 below says `fever_days` "is asked in the fever
+band"; the agent loop never selected it — it was declared in the module and
+rendered in the form view. Round 3 removed the field and wired the chart gate.
 
 Same method as round 1: thirty simulated reviewers, five per official criterion,
 each reading only the repository and the live site. Scores are estimates anchored

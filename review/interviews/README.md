@@ -30,9 +30,9 @@ change: the green wording was rewritten; the question order was not changed
 ## What the deck does with them
 
 `python deck/build_deck.py` runs `tools/interview_notes.py`; slide 7 shows the
-count against the target of six and, once a session is recorded, the role, date,
-quote and the change it caused. Until then the slide states that the sessions
-have not happened.
+count against the target of six. Until a note exists the slide states that the
+sessions have not happened. Quotes are added to the slide by hand once the
+sessions are recorded — the parser supplies the count, not the layout.
 
 Check the count at any time with:
 

@@ -78,7 +78,7 @@ rights reserved and the other two are CC BY-NC-SA; the licence decision is in
 - Pitch video script (6:00): `review/submission/pitch_video_script.md`.
 - Agent Card: `review/submission/agent_card.md`.
 - Business Canvas: `review/submission/business_canvas.md`.
-- External audit of the project: `audit/EXTERNAL_AUDIT_ROUND2.md` (round 1, superseded: `audit/EXTERNAL_AUDIT_30_PANEL.md`).
+- External audit of the project: `audit/EXTERNAL_AUDIT_ROUND3.md` (65/100 simulated; earlier rounds kept as records: `EXTERNAL_AUDIT_ROUND2.md` 62/100, `EXTERNAL_AUDIT_30_PANEL.md` 57/100).
 - Intended use and regulatory position: `review/submission/intended_use.md`.
 - Clinician review pack: `review/Hede_clinical_review_pack.pdf`.
 - Risk file and threat model: `review/submission/risk_file.md`, `review/submission/threat_model.md`.
