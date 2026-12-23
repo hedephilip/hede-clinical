@@ -119,9 +119,9 @@ def main() -> None:
 
     files = [p for p in DOCS.rglob("*") if p.is_file()]
     total = sum(p.stat().st_size for p in files)
-    one = (DOCS / "hede-offline.html").stat().st_size
+    one = (DOCS / "hede-offline.html").read_bytes().replace(b"\r\n", b"\n")
     print(f"docs/ built: {len(files)} files, {total / 1024:.0f} KB, build {build}")
-    print(f"single file: docs/hede-offline.html {one / 1024:.0f} KB")
+    print(f"single file: docs/hede-offline.html {len(one) // 1024} KB")
 
 
 if __name__ == "__main__":

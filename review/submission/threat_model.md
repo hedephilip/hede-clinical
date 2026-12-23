@@ -54,7 +54,7 @@ There is no account, no key, no token, no server-side component, and no database
   is **no Content-Security-Policy** on the served page. This is stated rather than
   claimed: the page is same-origin static files, and the absence of a CSP is a
   known gap, not a control.
-- The bundle is small enough to read: `docs/hede-offline.html` is 84 KB.
+- The bundle is small enough to read: `docs/hede-offline.html` is 82 KB (as served, LF bytes).
 
 ## 5. Residual risk statement
 

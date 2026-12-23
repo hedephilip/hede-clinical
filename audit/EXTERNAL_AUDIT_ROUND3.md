@@ -24,7 +24,7 @@ number below was re-measured this round; the log is in section 8.
 | Fuzz invariants | 4,500 sets, 0 violations | `python tools/fuzz_invariants.py` |
 | Citations | 25 rules, 0 problems, 25 pages re-hashed | `python tools/verify_citations.py` |
 | Verbatim overlap | 0 of 656 strings at 8 words | `python tools/overlap_check.py` |
-| Site / offline | build `60ef43de52a8`, 11 cached assets, single file 84 KB, 0 problems | `python tools/check_site.py` |
+| Site / offline | build `60ef43de52a8`, 11 cached assets, single file 82 KB (as served), 0 problems | `python tools/check_site.py` |
 | Timing | 0.06 ms mean, 0.11 ms p95, 14,800 runs, 0 mismatches | `audit/benchmark.json` |
 | Claims check | 12 deck values verified, 16 documents scanned, 0 problems | `python tools/check_claims.py` |
 | Clinician sign-off | **0** — no signature, no signed rule record | rule records, `review/submission/clinician_kit.md` |
@@ -121,7 +121,7 @@ and 4: the remaining deductions are all evidence-of-use deductions.
 2. "What did a health worker say about it?" — nobody has been asked.
 3. "Can you sell it?" — not until the WHO permission or a re-draft; the decision is written, the letter is not sent.
 4. "Where is the demo?" — script, shot list and assembler exist; the video does not.
-5. "Does it run without your laptop?" — yes: static files, installable offline, one 84 KB file, verified offline reload.
+5. "Does it run without your laptop?" — yes: static files, installable offline, one 82 KB file, verified offline reload.
 
 ## 7. Verification log — commands run this round
 
@@ -132,7 +132,7 @@ node tests/parity_partial.js       -> 1200/1200 agree
 node tests/test_agent.js           -> 33/33 passed
 python tools/fuzz_invariants.py    -> 0 violations / 4,500 sets
 python tools/verify_citations.py   -> 25 rules, 0 problems, 25 pages re-hashed
-python tools/check_site.py         -> build 60ef43de52a8, 11 cached, 84 KB, 0 problems
+python tools/check_site.py         -> build 60ef43de52a8, 11 cached, 82 KB, 0 problems
 python tools/repo_facts.py         -> 25 rules, 0 signed, 37 vignettes, 33/33, 19 tests/46 subtests
 python tools/check_claims.py       -> 12 deck values, 16 documents, 0 problems
 ```

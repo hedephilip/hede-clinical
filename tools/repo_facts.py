@@ -60,7 +60,14 @@ def benchmark() -> dict:
 
 
 def single_file_kb() -> int:
-    return (ROOT / "docs" / "hede-offline.html").stat().st_size // 1024
+    """Size of the file as served (LF bytes), so Windows and Linux agree.
+
+    A Windows working copy stores CRLF and is about 1 KB larger; the served
+    file is LF. Reporting the working-copy size made CI fail on a figure that
+    was true locally and false on the host.
+    """
+    b = (ROOT / "docs" / "hede-offline.html").read_bytes()
+    return len(b.replace(b"\r\n", b"\n")) // 1024
 
 
 def _run(cmd, pattern, cwd=ROOT):

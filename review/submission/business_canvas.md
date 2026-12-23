@@ -23,7 +23,7 @@ labelled as such.
 - **What task does the agent complete end to end?** One triage decision: age → band → findings → classification, actions, citations, or a refusal.
 - **Why an agent instead of an app or chatbot?** It chooses which question to ask next and when to stop, calls the rule engine as a tool, and refuses when the rules cannot settle the case — a form cannot decide it has enough.
 - **What triggers it and what does it deliver?** Age entry; delivers a pink/yellow/green classification with actions, a rule id per answer, and a copyable decision record.
-- **What already works in the prototype?** Three bands, 25 rules, offline install, single 84 KB file, 37 vignettes, parity 42/42 and 1,200/1,200 partial sets, agent 33/33.
+- **What already works in the prototype?** Three bands, 25 rules, offline install, single 82 KB file, 37 vignettes, parity 42/42 and 1,200/1,200 partial sets, agent 33/33.
 
 ## 4. Current solutions
 

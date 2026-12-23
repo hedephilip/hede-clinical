@@ -153,7 +153,7 @@ never computes an answer.
 |---|---|---|
 | Signal available, nothing installed | <https://hedephilip.github.io/hede-clinical/> | one visit, then cached |
 | Signal today, none tomorrow | the same URL, installed from the browser menu | one visit, then no network |
-| No network at all, or no hosting at all | `docs/hede-offline.html`, one 84 KB file | a phone, a USB stick or an SD card |
+| No network at all, or no hosting at all | `docs/hede-offline.html`, one 82 KB file | a phone, a USB stick or an SD card |
 
 - `site/sw.js` becomes `docs/sw.js`: network first, cache second. An online
   visit always picks up changed rules; an offline visit answers from the copy on

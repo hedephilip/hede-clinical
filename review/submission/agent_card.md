@@ -74,7 +74,7 @@ health worker chooses to copy or download it.
 
 ## 11. Built and planned
 
-**Built:** age routing across three bands; 25 rules; question-selection loop; three-valued derived signs; the unevaluable-blocks-milder guard; a chart gate that refuses the fever chart unless fever is confirmed; decision record; form view; installable offline site; single 84 KB file; hash-backed citations; 37 vignettes; Python and browser parity; agent tests (33/33); benchmark script; CI.
+**Built:** age routing across three bands; 25 rules; question-selection loop; three-valued derived signs; the unevaluable-blocks-milder guard; a chart gate that refuses the fever chart unless fever is confirmed; decision record; form view; installable offline site; single 82 KB file; hash-backed citations; 37 vignettes; Python and browser parity; agent tests (33/33); benchmark script; CI.
 
 **Planned:** clinician sign-off (0 of 25); child 5–15 band; pregnancy overlay; user interviews; numeric vitals with contradiction checks; pictograms; Bahasa Malaysia; a second author for blinded vignettes.
 

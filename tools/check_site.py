@@ -86,10 +86,10 @@ def main() -> int:
     if refs:
         problems.append(f"hede-offline.html references local files: {sorted(set(refs))}")
 
-    size = (DOCS / "hede-offline.html").stat().st_size
+    size = len((DOCS / "hede-offline.html").read_bytes().replace(b"\r\n", b"\n"))
     print(
         f"site check: build {version} | {len(cached)} cached assets | "
-        f"single file {size / 1024:.0f} KB | problems: {len(problems)}"
+        f"single file {size // 1024} KB | problems: {len(problems)}"
     )
     for p in problems:
         print("  -", p)
