@@ -3,6 +3,9 @@
 22 December 2026 · audit of commit `4133726` · judged against the Create AI Agents
 Championship scoring weights and submission requirements.
 
+> **Superseded** by `EXTERNAL_AUDIT_ROUND2.md` (same panel, re-run 23 December
+> 2026 on commit `e08d14b`: 62 / 100). Kept for the record of what round 1 found.
+
 **What this is.** Thirty simulated reviewers, five for each official criterion,
 each reading only the public repository and the live site and scoring 0–10 for
 their criterion with a stated reason. Scores are weighted by the official
