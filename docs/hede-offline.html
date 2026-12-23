@@ -6,7 +6,7 @@
 <title>Hede — offline clinical triage</title>
 <meta name="description" content="Hede: an offline, deterministic triage agent. One system, a different clinical method per age band, every answer cited to a hashed source page.">
 <meta name="theme-color" content="#1a6b47">
-<meta name="hede-build" content="ee4ceac073b7">
+<meta name="hede-build" content="cd8ccae8956d">
 <style>
   :root {
     --bg: #eef2ee;
@@ -1013,7 +1013,7 @@ window.HEDE_LABELS = {
     var html = '<div class="kicker"><span class="dot"></span>Step 3 · decision' + (auto ? ' · judge demo' : '') + '</div>';
 
     if (auto && history.length) {
-      html += '<p class="sub" style="margin-bottom:12px">Demo: the findings were filled automatically with the most abnormal option, to show the shortest path. Nothing here is a real patient.</p>';
+      html += '<p class="sub" style="margin-bottom:12px">Demo: the findings were filled automatically to show the path. Nothing here is a real patient.</p>';
     }
 
     if (r.kind === "refusal") {

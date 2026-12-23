@@ -199,7 +199,7 @@
     var html = '<div class="kicker"><span class="dot"></span>Step 3 · decision' + (auto ? ' · judge demo' : '') + '</div>';
 
     if (auto && history.length) {
-      html += '<p class="sub" style="margin-bottom:12px">Demo: the findings were filled automatically with the most abnormal option, to show the shortest path. Nothing here is a real patient.</p>';
+      html += '<p class="sub" style="margin-bottom:12px">Demo: the findings were filled automatically to show the path. Nothing here is a real patient.</p>';
     }
 
     if (r.kind === "refusal") {

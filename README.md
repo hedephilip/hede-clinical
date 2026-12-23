@@ -172,8 +172,8 @@ never computes an answer.
 
 `review/submission/` holds what the championship asks for beyond the prototype:
 Agent Card (13 prompts), AI Agent Business Canvas (12 × 4), summary report,
-clinician sign-off kit, interview kit, 2-minute demo script, 6-minute pitch
-script, blinded vignette protocol, and the licence and route-to-market
+clinician sign-off kit, interview kit, 2-minute demo script and its recordable
+shot list, 6-minute pitch script, blinded vignette protocol, and the licence and route-to-market
 decision. `deck/Hede_pitch_deck.pptx` is cover + 12 content slides + closing,
 rebuilt from the repository with `python deck/build_deck.py`.
 
