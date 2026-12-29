@@ -20,19 +20,22 @@ SLOTS = [("S_open", 6), ("T1", 45), ("T2", 12), ("T3", 10), ("T4", 16), ("S_metr
 TOTAL = 120
 
 CUES = [
-    (0.6, "This is Hede: an offline triage agent for health workers with no signal."),
-    (6.4, "A five-day-old baby. The health worker can see only one thing: the baby is not moving."),
-    (15.5, "Hede asks one question. One finding: serious bacterial infection. Refer urgently, first dose of antibiotics."),
-    (24.5, "Rule I M C I, N B, zero zero one, page five of the twenty nineteen sick young infant chart."),
-    (33.5, "No model. No network. The decision path is a small rule file."),
-    (47.2, "It prints the rule, the page, the licence, and a decision record a supervisor can read."),
-    (52.0, "Every finding skipped. Fifteen not measured: it answers cannot tell."),
-    (64.0, "A ten-year-old is refused by name. That band is not built, and it will not borrow another band's rules."),
-    (74.0, "With the network off it still runs: cached on the device. Same question, same answer."),
-    (90.0, "Twenty-six rules, three age bands, about a tenth of a millisecond per decision, nothing per task."),
-    (98.5, "Zero of twenty-six rules are signed by a clinician yet, and every screen says so."),
-    (105.5, "It is not a diagnosis. It is a cited classification that can decline. Try it: hedephilip dot github dot io, slash hede clinical."),
+    (0.2, 1),
+    (6.4, 2),
+    (15.0, 3),
+    (26.0, 4),
+    (35.8, 5),
+    (42.0, 6),
+    (52.0, 7),
+    (63.6, 8),
+    (74.0, 9),
+    (89.2, 10),
+    (98.8, 11),
+    (106.2, 12),
 ]
+
+# Recorded actor-style narration (Gemini TTS, voice Charon), one WAV per cue,
+# numbered cue01..cue12. File names map to the cue number in the table above.
 
 
 def ffmpeg_exe() -> str:
@@ -48,13 +51,17 @@ def synth(text: str, wav_path: pathlib.Path, txt_path: pathlib.Path) -> None:
     subprocess.run(cmd, check=True, cwd=txt_path.parent)
 
 
-def build_bed(tmp: pathlib.Path, bed: pathlib.Path) -> None:
+def build_bed(tmp: pathlib.Path, bed: pathlib.Path, tts_dir: pathlib.Path) -> None:
     import array
     total = TOTAL * 16000
     buf = array.array("h", [0]) * total
-    for i, (start, text) in enumerate(CUES):
-        wav = tmp / f"cue{i}.wav"
-        synth(text, wav, tmp / f"cue{i}.txt")
+    for start, num in CUES:
+        src = tts_dir / f"cue{num:02d}.wav"
+        if not src.exists():
+            raise SystemExit(f"missing narration {src}")
+        wav = tmp / f"cue{num:02d}.wav"
+        subprocess.run([ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
+                        "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(wav)], check=True)
         with wave.open(str(wav), "rb") as w:
             frames = w.readframes(w.getnframes())
         samples = array.array("h")
@@ -62,7 +69,7 @@ def build_bed(tmp: pathlib.Path, bed: pathlib.Path) -> None:
         off = int(start * 16000)
         end = min(total, off + len(samples))
         buf[off:end] = samples[: end - off]
-        print(f"cue {i+1:2d}  {start:6.1f}s  {len(samples)/16000:4.1f}s")
+        print(f"cue {num:02d}  {start:6.1f}s  {len(samples)/16000:4.1f}s")
     with wave.open(str(bed), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
@@ -74,6 +81,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--takes", default="C:/dev/_hede_work/demo-takes")
     ap.add_argument("--out", default=str(ROOT / "docs" / "media" / "hede-demo-2min.mp4"))
+    ap.add_argument("--tts-dir", default="C:/dev/_hede_work/tts")
     args = ap.parse_args()
     takes = pathlib.Path(args.takes)
     out = pathlib.Path(args.out)
@@ -88,7 +96,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)
         bed = tmp / "bed.wav"
-        build_bed(tmp, bed)
+        build_bed(tmp, bed, pathlib.Path(args.tts_dir))
         inputs += ["-i", str(bed)]
         for i, (name, slot) in enumerate(SLOTS):
             filters.append(

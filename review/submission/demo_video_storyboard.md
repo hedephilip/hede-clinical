@@ -1,8 +1,8 @@
 # Hede — 2:00 demo video: script, storyboard and production plan
 
 Final plan used to produce `docs/media/hede-demo-2min.mp4`. 1280×720, 25 fps,
-H.264 + AAC, exactly 120.0 s. Voice: synthesized English (flite `slt`), one
-speaker throughout. No claim in the narration exceeds the repository: 26 rules,
+H.264 + AAC, exactly 120.0 s. Voice: recorded actor-style narration
+(Gemini TTS voice Charon, English), one speaker throughout. No claim in the narration exceeds the repository: 26 rules,
 3 of 5 bands, 0 of 26 signed, 84 KB single file, 0.13 ms mean.
 
 ## Structure — seven scenes, 120 seconds
@@ -27,7 +27,7 @@ repository and are the visual counterpart of the narration.
 
 ## Voice design
 
-- One voice, female, neutral English, measured pace, no announcer cadence.
+- One voice, male, warm documentary register (Gemini TTS voice Charon), measured pace, no announcer cadence.
 - Short sentences, no superlatives, no "accurate", "diagnoses", "replaces the chart".
 - Numbers spoken as words where ambiguity is possible ("I M C I, N B, zero zero one").
 - Every cue is a separate synthesized file placed at its start time on a
@@ -46,7 +46,7 @@ repository and are the visual counterpart of the narration.
 
 ## Audio
 
-- Voice bed: mono 16 kHz, placed per cue, peaks normalised, then encoded AAC 128 kb/s.
+- Voice bed: Gemini TTS WAVs, mono 16 kHz, placed per cue, loudness-normalised (I=-16 LUFS, TP=-1.5 dB), then encoded AAC 128 kb/s.
 - No music bed: the brief is a clinical safety tool; a music track would add no
   information and risks masking the numbers.
 
@@ -64,7 +64,7 @@ repository and are the visual counterpart of the narration.
   `docs/` build `ff74b7406d07`; the network-off take uses the browser's offline
   mode after the service worker has cached the page.
 - 3D scenes: `tools/video/scenes.html` rendered with Playwright video recording.
-- Narration: `ffmpeg` built-in `flite` voice `slt`; the voice is synthetic and is
-  described as such here.
+- Narration: Gemini TTS voice Charon, one WAV per cue, resampled to 16 kHz mono
+  and placed at its start time; the voice is synthetic and is described as such here.
 - Assembly: `tools/video/build_demo_video.py` (trim, scale, concat, audio bed,
   encode, duration and size assertions). No clip is edited to hide work.
