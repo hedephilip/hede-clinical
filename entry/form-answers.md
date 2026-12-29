@@ -10,7 +10,7 @@ assumptions are named as assumptions. Regenerate after any rule change.
 
 **1. AI Agent Business Description / Hook**
 
-Hede is an offline clinical triage agent for frontline health workers who have no laboratory, no connectivity and often no clinician. It takes only the observations they can actually make, applies a small rule pack in which every rule cites a guideline page, and returns one of three answers: treat and review, refer urgently, or "cannot tell". It never invents a diagnosis, and it prints the rule it decided from. One system runs a different clinical method per age band — the newborn band, the fever band and the adult band each have their own source, danger signs and thresholds — behind one engine and one audit trail.
+Hede is an offline clinical triage agent for health workers with no laboratory, no connectivity and often no clinician. It takes only observations they can make, applies a small rule pack where every rule cites a guideline page, and returns one of three answers: treat and review, refer urgently, or cannot tell. It never invents a diagnosis and prints the rule it used. One engine runs a different clinical method per age band, with one audit trail.
 
 **2. Problem Statement**
 
@@ -18,9 +18,9 @@ Hede is an offline clinical triage agent for frontline health workers who have n
 
 **3. Proposed AI Agent Business Solution**
 
-A deterministic triage agent. It reads the age, routes to that age band, asks the findings the band needs one at a time, and returns three outcomes plus explicit refusals, never a disease guess it cannot support. Three safety properties are enforced in code and covered by tests: a missing answer is never read as a normal finding; a severe rule that cannot be evaluated blocks a milder answer; and a chart is applied only when its entry sign is confirmed, so the fever chart refuses a child without confirmed fever instead of classifying with a chart that does not apply. Every output prints rule id, source page and licence.
+A deterministic triage agent. It reads the age, routes to that age band, asks the findings the band needs one at a time, and returns three outcomes plus explicit refusals, never a disease guess it cannot support. Three safety properties are enforced in code and tested: a missing answer is never read as a normal finding; a severe rule that cannot be evaluated blocks a milder answer; and a chart is applied only when its entry sign is confirmed. Every output prints rule id, source page and licence.
 
-Three age bands are live, with 26 rules in total: birth to 2 months (9 rules, WHO IMCI sick young infant 2019), 2 months to under 5 years (11 rules, WHO IMCI Chart Booklet 2014), and 16 years and over (6 rules, WHO-ICRC Basic Emergency Care 2018). The child 5–15 band and the pregnancy overlay are declared and refused by name rather than approximated. It runs air-gapped on a phone, a mean of about 0.13 ms per decision over 16,000 runs (audit/benchmark.json), at zero marginal cost. Actions are protocol-level only: refer, or first dose as the chart directs. It never selects a drug or a dose.
+Three age bands are live, with 26 rules: birth to 2 months (9 rules, WHO IMCI sick young infant 2019), 2 months to under 5 years (11 rules, WHO IMCI Chart Booklet 2014), and 16 years and over (6 rules, WHO-ICRC Basic Emergency Care 2018). The child 5–15 band and the pregnancy overlay are declared and refused by name. It runs air-gapped on a phone, a mean of 0.13 ms per decision over 16,000 runs (audit/benchmark.json), at zero marginal cost. Actions are protocol-level only: refer, or first dose as the chart directs. It never selects a drug or a dose.
 
 **4. Existing Solutions**
 
