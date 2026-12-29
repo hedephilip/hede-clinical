@@ -25,7 +25,7 @@ and acts, and the record shows which rule was applied.
 ## Status of the rules
 
 26 rules across three age bands, each transcribed from a named WHO document and
-hash-checked against its page. **Clinician sign-off: 0 of 25.** Every screen
+hash-checked against its page. **Clinician sign-off: 0 of 26.** Every screen
 states that the rules are not clinically signed off. No patient testing has been
 done and no accuracy claim is made.
 

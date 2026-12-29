@@ -26,12 +26,12 @@ PUBLIC_DOCS = [ROOT / "README.md", ROOT / "entry" / "form-answers.md"] + sorted(
 # of them is out of date, whatever else it says.
 STALE = [
     "0.07 ms",
-    "26 of 26",
-    "26/26",
     "0 of 254",
     "1 of 6 bands",
     "10 rules in total",
     "any integer is accepted",
+    "25 of 26",
+    "42 cases",
 ]
 
 

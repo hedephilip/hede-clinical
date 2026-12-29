@@ -45,7 +45,7 @@ by name, never approximated with another band's rules.
 
 ## What is not true yet
 
-- No clinician has signed a rule (0 of 25). The 26-page review pack is ready.
+- No clinician has signed a rule (0 of 26). The 26-page review pack is ready.
 - No health worker has been interviewed; the guide and consent script are ready (0 of 6).
 - No patient or field test; no accuracy claim is made.
 - Rules and vignettes were written by one person; a blinded vignette protocol is written, a second author is not yet recruited.

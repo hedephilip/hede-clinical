@@ -66,7 +66,7 @@ There is no account, no key, no token, no server-side component, and no database
 
 The dominant risk is not a remote attacker. It is a **wrong or superseded rule
 reaching a user while the page still looks authoritative**. The controls that
-address it are procedural (citation hashes, review pack, sign-off flag, 0 of 25
+address it are procedural (citation hashes, review pack, sign-off flag, 0 of 26
 signed shown on every screen) and none of them is a clinical review. That is the
 gap this project keeps visible on purpose.
 

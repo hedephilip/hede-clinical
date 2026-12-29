@@ -1,6 +1,6 @@
 # Entry form answers — Create AI Agents Championship (Hede)
 
-Rewritten 23 December 2026 from the repository. Every number below is measured
+Rewritten 29 December 2026 from the repository. Every number below is measured
 from the repo (`python tools/repo_facts.py`) or read from a file; planning
 assumptions are named as assumptions. Regenerate after any rule change.
 
@@ -88,7 +88,7 @@ Three rule packs, each transcribed from one document: WHO IMCI Chart Booklet, Ma
 
 **16. Testing, Performance and Reliability**
 
-40 written vignettes cover the 26 rules and the refusal paths: 17 fever, 12 newborn, 11 adult. Invariants tested: a missing fact is not read as false; a more severe rule that cannot be evaluated blocks a milder answer; an age outside a band is refused; a chart whose entry sign is absent or unmeasured is refused; more information never weakens an answer. Python and JavaScript implementations agree on 45 of 45 cases and on 1,200 of 1,200 random partial-answer sets; the agent loop passes 39 of 39 tests; the Python suite runs 19 tests with 49 subtests; a fuzz run over 4,500 partial sets found 0 violations. Citations verify 25 of 26 rules with 0 problems, and an overlap check reports 0 of 672 strings at eight words. Measured on 23 December 2026: mean 0.13 ms per decision, p95 0.29 ms, 16,000 runs, 0 mismatches (audit/benchmark.json). Defects found during the build were fixed and recorded: 51 overlaps removed, a nested-loop guard rewritten, a three-valued dehydration sign corrected in the Python engine to match the browser, and an untreated "speech normal" control that read as abnormal and returned pink — renamed, inverted, two tests added. Not yet tested against patients, clinicians or field conditions; no accuracy claim is made, and the metrics that will be reported are missed-emergency rate and over-referral rate.
+40 written vignettes cover the 26 rules and the refusal paths: 17 fever, 12 newborn, 11 adult. Invariants tested: a missing fact is not read as false; a more severe rule that cannot be evaluated blocks a milder answer; an age outside a band is refused; a chart whose entry sign is absent or unmeasured is refused; more information never weakens an answer. Python and JavaScript implementations agree on 45 of 45 cases and on 1,200 of 1,200 random partial-answer sets; the agent loop passes 39 of 39 tests; the Python suite runs 19 tests with 49 subtests; a fuzz run over 4,500 partial sets found 0 violations. Citations verify 26 of 26 rules with 0 problems, and an overlap check reports 0 of 672 strings at eight words. Measured on 29 December 2026: mean 0.13 ms per decision, p95 0.29 ms, 16,000 runs, 0 mismatches (audit/benchmark.json). Defects found during the build were fixed and recorded: 51 overlaps removed, a nested-loop guard rewritten, a three-valued dehydration sign corrected in the Python engine to match the browser, and an untreated "speech normal" control that read as abnormal and returned pink — renamed, inverted, two tests added. Not yet tested against patients, clinicians or field conditions; no accuracy claim is made, and the metrics that will be reported are missed-emergency rate and over-referral rate.
 
 **17. Data Privacy, Security and Human Oversight**
 

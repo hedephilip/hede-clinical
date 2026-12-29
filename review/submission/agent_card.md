@@ -76,7 +76,7 @@ health worker chooses to copy or download it.
 
 **Built:** age routing across three bands; 26 rules; question-selection loop; three-valued derived signs; the unevaluable-blocks-milder guard; a chart gate that refuses the fever chart unless fever is confirmed; decision record; form view; installable offline site; single 84 KB file; hash-backed citations; 40 vignettes; Python and browser parity; agent tests (39/39); benchmark script; CI.
 
-**Planned:** clinician sign-off (0 of 25); child 5–15 band; pregnancy overlay; user interviews; numeric vitals with contradiction checks; pictograms; Bahasa Malaysia; a second author for blinded vignettes.
+**Planned:** clinician sign-off (0 of 26); child 5–15 band; pregnancy overlay; user interviews; numeric vitals with contradiction checks; pictograms; Bahasa Malaysia; a second author for blinded vignettes.
 
 ## 12. Limitations
 

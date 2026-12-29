@@ -102,7 +102,7 @@ python tests\test_engine.py          # 6 tests, 14 cases
 python tests\test_newborn.py         # newborn band
 python tests\test_adult.py           # adult band
 python tests\test_router.py          # age-band routing
-node tests\parity.js                 # 42 cases through the JS evaluator
+node tests\parity.js                 # 45 cases through the JS evaluator
 node tests\parity_partial.js         # JS vs Python on 1200 partial answer sets
 node tests\test_agent.js             # agent loop, stopping rule, refusals
 python tools\overlap_check.py        # verbatim overlap check against local sources
