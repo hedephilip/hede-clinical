@@ -45,7 +45,7 @@ agent test 12 covers the unmeasured path (ends `cannot_tell`, not yellow).
 
 1. **0 of 26 clinician signatures** — caps Trust; no accuracy claim is made.
 2. **0 of 6 interviews** — slide 7 still has no users on it.
-3. **No demo or pitch video recorded** — scripts, shot list and assembler exist; the 2-minute demo and the face-to-camera 6-minute pitch are not recorded.
+3. **Pitch video not recorded** — update 29 December: the 2-minute demo is now produced (`docs/media/hede-demo-2min.mp4`, storyboard `review/submission/demo_video_storyboard.md`, builder `tools/video/build_demo_video.py`); the face-to-camera 6-minute pitch is still a script only.
 4. **Licence unresolved, permission request not sent**; no partner or letter.
 5. **One author** for rules and vignettes; parity proves agreement, not correctness.
 6. **Declared and still not built**: numeric vitals (no built chart row gives a threshold to transcribe without inventing one), 5–15 band, pregnancy overlay, Bahasa Malaysia and pictograms, English only.

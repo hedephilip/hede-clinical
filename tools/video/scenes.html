@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hede — 3D scenes</title>
+<style>
+  :root { --ink:#0b1712; --green:#2E5D45; --paper:#F7F6F1; --gold:#C99A2E; --red:#B03A2B; --pale:#9CB8A6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: radial-gradient(120% 90% at 50% 10%, #1d3a2a 0%, #0b1712 62%, #07100c 100%);
+    font-family: "Segoe UI", system-ui, sans-serif; color: var(--paper); }
+  .stage { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 42%; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(75% 65% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+  .grid { position: absolute; left: -60%; right: -60%; bottom: -70%; height: 150%;
+    background:
+      repeating-linear-gradient(to right, rgba(201,154,46,.22) 0 1px, transparent 1px 90px),
+      repeating-linear-gradient(to top, rgba(201,154,46,.16) 0 1px, transparent 1px 90px);
+    transform: rotateX(76deg); transform-origin: 50% 100%; animation: dolly 14s linear infinite; opacity: .85; }
+  @keyframes dolly { from { background-position: 0 0; } to { background-position: 0 90px; } }
+  .glow { position: absolute; width: 900px; height: 340px; left: 190px; top: 300px; background: radial-gradient(closest-side, rgba(47,143,99,.35), rgba(47,143,99,0)); filter: blur(10px); transform: translateZ(-200px); }
+  .eyebrow { position: absolute; left: 90px; top: 64px; font-size: 15px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+  .foot { position: absolute; left: 90px; bottom: 44px; font-size: 15px; color: var(--pale); letter-spacing: .04em; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene.on { display: block; }
+
+  /* ---------- open ---------- */
+  #open .stack { position: absolute; left: 78px; top: 168px; width: 620px; height: 260px; transform-style: preserve-3d; animation: turn 6s ease-out both; }
+  @keyframes turn { 0% { transform: rotateY(-34deg) rotateX(6deg); opacity: 0; } 18% { opacity: 1; } 100% { transform: rotateY(-12deg) rotateX(3deg); opacity: 1; } }
+  #open .layer { position: absolute; left: 0; top: 0; font-family: Georgia, serif; font-weight: 700; font-size: 190px; letter-spacing: .06em; line-height: 1; }
+  #open .layer.front { color: var(--paper); transform: translateZ(60px); text-shadow: 0 0 40px rgba(201,154,46,.18); }
+  #open .tagline { position: absolute; left: 92px; top: 420px; font-family: Georgia, serif; font-size: 40px; line-height: 1.15; color: var(--paper); }
+  #open .rule { position: absolute; left: 92px; top: 396px; width: 520px; height: 2px; background: var(--gold); }
+  #open .cards { position: absolute; right: 60px; top: 150px; width: 430px; height: 430px; transform-style: preserve-3d; }
+  #open .card { position: absolute; width: 300px; height: 118px; border-radius: 14px; background: rgba(247,246,241,.96); color: #16301F;
+    box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(20,48,34,.08); padding: 20px 22px; transform-style: preserve-3d; }
+  #open .card b { display: block; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 10px; }
+  #open .card span { font-size: 17px; color: #3c4a42; }
+  #open .c1 { top: 10px; right: 40px; border-left: 7px solid var(--red); transform: rotateY(-20deg) translateZ(90px); animation: float 5.5s ease-in-out infinite; }
+  #open .c2 { top: 160px; right: 0; border-left: 7px solid var(--gold); transform: rotateY(-24deg) translateZ(40px); animation: float 6.5s ease-in-out infinite .4s; }
+  #open .c3 { top: 310px; right: 60px; border-left: 7px solid #6b7d73; transform: rotateY(-16deg) translateZ(-20px); animation: float 7s ease-in-out infinite .8s; }
+  @keyframes float { 0%,100% { margin-top: 0; } 50% { margin-top: -12px; } }
+  #open .c1 b { color: var(--red); } #open .c2 b { color: #8a5a00; } #open .c3 b { color: #4d5a53; }
+
+  /* ---------- metrics ---------- */
+  #metrics .title { position: absolute; left: 90px; top: 96px; font-family: Georgia, serif; font-size: 44px; }
+  #metrics .cols { position: absolute; left: 90px; top: 200px; width: 780px; height: 420px; transform-style: preserve-3d; transform: rotateX(8deg) rotateY(-10deg); display: flex; gap: 34px; align-items: flex-end; }
+  #metrics .col { width: 210px; transform-style: preserve-3d; }
+  #metrics .bar { position: relative; border-radius: 10px 10px 0 0; background: linear-gradient(180deg, #3f8662, #1f4a35); box-shadow: 0 20px 40px rgba(0,0,0,.35), inset -18px 0 0 rgba(0,0,0,.14); transform-origin: 50% 100%; animation: rise 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  #metrics .bar.gold { background: linear-gradient(180deg, #d8ab45, #8a6417); }
+  #metrics .val { font-family: Georgia, serif; font-size: 56px; margin-bottom: 10px; color: var(--paper); }
+  #metrics .lbl { margin-top: 12px; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--pale); }
+  @keyframes rise { from { transform: scaleY(.05); opacity: .25; } to { transform: scaleY(1); opacity: 1; } }
+  #metrics .side { position: absolute; right: 70px; top: 200px; width: 330px; transform-style: preserve-3d; transform: rotateY(-18deg) rotateX(6deg); }
+  #metrics .panel { background: rgba(11,23,18,.72); border: 1px solid rgba(201,154,46,.4); border-radius: 16px; padding: 22px; margin-bottom: 18px; box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+  #metrics .panel .k { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  #metrics .panel .v { font-family: Georgia, serif; font-size: 34px; }
+  #metrics .panel.red { border-color: rgba(176,58,43,.7); } #metrics .panel.red .v { color: #f0a39a; }
+  #metrics .ring { display: none; position: absolute; right: 300px; top: 470px; width: 150px; height: 150px; border-radius: 50%; border: 12px solid rgba(176,58,43,.25); border-top-color: var(--red); transform: rotateX(58deg) rotateY(-16deg); box-shadow: 0 0 30px rgba(176,58,43,.35); }
+
+  /* ---------- close ---------- */
+  #close .headline { position: absolute; left: 90px; top: 180px; width: 760px; font-family: Georgia, serif; font-size: 54px; line-height: 1.15; }
+  #close .headline em { color: var(--gold); font-style: normal; }
+  #close .url { position: absolute; left: 90px; top: 470px; font-size: 30px; letter-spacing: .02em; color: var(--gold); }
+  #close .small { position: absolute; left: 90px; top: 522px; font-size: 18px; color: var(--pale); }
+  #close .fan { position: absolute; right: 50px; top: 150px; width: 360px; height: 420px; transform-style: preserve-3d; animation: fan 3s ease-out both; }
+  @keyframes fan { 0% { transform: rotateY(20deg) translateZ(0); opacity: 0; } 100% { transform: rotateY(-14deg) translateZ(20px); opacity: 1; } }
+  #close .fcard { position: absolute; width: 300px; height: 112px; border-radius: 14px; background: rgba(247,246,241,.97); color: #16301F; padding: 18px 20px; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  #close .fcard b { display: block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 8px; }
+  #close .fcard span { font-size: 15px; color: #3c4a42; }
+  #close .f1 { top: 0; left: 20px; border-left: 7px solid var(--red); transform: translateZ(90px) rotateZ(-3deg); }
+  #close .f2 { top: 130px; left: 0; border-left: 7px solid #6b7d73; transform: translateZ(40px) rotateZ(1deg); }
+  #close .f3 { top: 260px; left: 28px; border-left: 7px solid var(--gold); transform: translateZ(-10px) rotateZ(-1deg); }
+  #close .f1 b { color: var(--red); } #close .f3 b { color: #8a5a00; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <section class="scene" id="open">
+    <div class="eyebrow">Create AI Agents Championship · Hede</div>
+    <div class="stack">
+      <div class="layer" style="color:#0a1a12; transform: translateZ(-40px) translate(10px,10px)">HEDE</div>
+      <div class="layer" style="color:#12281c; transform: translateZ(-24px) translate(7px,7px)">HEDE</div>
+      <div class="layer" style="color:#1a3727; transform: translateZ(-8px) translate(4px,4px)">HEDE</div>
+      <div class="layer front">HEDE</div>
+    </div>
+    <div class="rule"></div>
+    <div class="tagline">Offline triage that can<br>say “I cannot tell.”</div>
+    <div class="cards">
+      <div class="card c1"><b>Urgent referral</b><span>IMCI-NB-001 · p.5 · cited</span></div>
+      <div class="card c2"><b>Treat and review</b><span>rule, page and licence printed</span></div>
+      <div class="card c3"><b>Cannot tell</b><span>a missing finding is never normal</span></div>
+    </div>
+    <div class="foot">No model in the decision path · no network at runtime</div>
+    <div class="vignette"></div>
+  </section>
+
+  <section class="scene" id="metrics">
+    <div class="eyebrow" style="left:90px;top:56px">What is in the build · measured from the repository</div>
+    <div class="title">Twenty-six rules. Three bands. One tenth of a millisecond.</div>
+    <div class="cols">
+      <div class="col"><div class="val" data-count="26">0</div><div class="bar" style="height:300px; animation-delay:.1s"></div><div class="lbl">Rules, cited to a page</div></div>
+      <div class="col"><div class="val" data-count="3">0</div><div class="bar gold" style="height:210px; animation-delay:.4s"></div><div class="lbl">Age bands of five</div></div>
+      <div class="col"><div class="val"><span data-count="13" data-div="100">0</span> ms</div><div class="bar" style="height:150px; animation-delay:.7s"></div><div class="lbl">Mean per decision</div></div>
+    </div>
+    <div class="side">
+      <div class="panel red"><div class="k">Clinically signed off</div><div class="v">0 of 26</div></div>
+      <div class="panel"><div class="k">Single offline file</div><div class="v">84 KB</div></div>
+      <div class="panel"><div class="k">Network at runtime</div><div class="v">None</div></div>
+    </div>
+    <div class="ring"></div>
+    <div class="foot">26 rules · 9 newborn · 11 fever · 6 adult · 40 vignettes · parity 45/45</div>
+    <div class="vignette"></div>
+  </section>
+
+  <section class="scene" id="close">
+    <div class="eyebrow" style="left:90px;top:70px">Hede · offline clinical triage</div>
+    <div class="headline">It is not a diagnosis.<br>It is a cited classification that can <em>decline</em>.</div>
+    <div class="url">hedephilip.github.io/hede-clinical</div>
+    <div class="small">Not clinically signed off — and every screen says so.</div>
+    <div class="fan">
+      <div class="fcard f1"><b>Pink · urgent referral</b><span>IMCI-NB-001 · WHO/UNICEF 2019, p.5</span></div>
+      <div class="fcard f2"><b>Cannot tell</b><span>fifteen findings not measured</span></div>
+      <div class="fcard f3"><b>Refused</b><span>5–15 years is not built — not borrowed</span></div>
+    </div>
+    <div class="foot">Every answer prints the rule, the page and the licence.</div>
+    <div class="vignette"></div>
+  </section>
+</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const scene = params.get("scene") || "open";
+  document.getElementById(scene).classList.add("on");
+  // roll-up counters
+  requestAnimationFrame(() => {
+    document.querySelectorAll("[data-count]").forEach(el => {
+      const target = Number(el.dataset.count);
+      const div = Number(el.dataset.div || 1);
+      const start = performance.now() + 400;
+      const dur = 1400;
+      function tick(now) {
+        const p = Math.min(1, Math.max(0, (now - start) / dur));
+        const eased = 1 - Math.pow(1 - p, 3);
+        const v = target * eased / div;
+        el.textContent = div === 1 ? String(Math.round(v)) : v.toFixed(2);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  });
+</script>
+</body>
+</html>

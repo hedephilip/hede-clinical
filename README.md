@@ -192,7 +192,7 @@ figure the code no longer supports. Interview notes live in `review/interviews/`
 and slide 7 counts them from the files, so "0 of 6" can only change when a note
 with consent and a quote exists.
 
-Three of these need a person, not a script, and the repository says so wherever
+The 2-minute demo video is produced from the built site and 3D scenes: `docs/media/hede-demo-2min.mp4` (120 s, 1280x720, 2.3 MB), storyboard in `review/submission/demo_video_storyboard.md`. The 6-minute face-to-camera pitch still needs a person, not a script, and the repository says so wherever
 it counts them: clinician sign-off (0 of 26), user interviews (0 of 6), and the
 recorded videos (scripts only). The deck and the entry answers are regenerated
 from the repo, so their numbers match `audit/benchmark.json` on the build date.
