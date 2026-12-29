@@ -75,7 +75,40 @@ def main() -> int:
         if needle not in html:
             problems.append(f"index.html does not reference {needle}")
 
+    # Content-Security-Policy: the served page must carry one and the build
+    # placeholder must be gone. Every inline script needs its hash listed.
+    if "__HEDE_CSP__" in html:
+        problems.append("index.html still has the CSP placeholder")
+    m_csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', html)
+    if not m_csp:
+        problems.append("index.html has no Content-Security-Policy")
+    else:
+        policy = m_csp.group(1)
+        for need in ("default-src 'none'", "connect-src 'none'", "script-src 'self'"):
+            if need not in policy:
+                problems.append(f"CSP is missing {need!r}")
+        import base64
+        for body in re.findall(r"<script>(.*?)</script>", html, re.S):
+            h = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii")
+            if h not in policy:
+                problems.append("CSP does not list the hash of an inline script")
+
     offline = (DOCS / "hede-offline.html").read_text(encoding="utf-8")
+    if "__HEDE_CSP__" in offline:
+        problems.append("hede-offline.html still has the CSP placeholder")
+    m_off = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', offline)
+    if not m_off:
+        problems.append("hede-offline.html has no Content-Security-Policy")
+    else:
+        opolicy = m_off.group(1)
+        if "connect-src 'none'" not in opolicy:
+            problems.append("hede-offline.html CSP does not set connect-src 'none'")
+        import base64
+        for body in re.findall(r"<script>(.*?)</script>", offline, re.S):
+            h = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii")
+            if h not in opolicy:
+                problems.append("hede-offline.html CSP does not list the hash of an inline script")
+    
     if "<script src=" in offline:
         problems.append("hede-offline.html still loads an external script")
     for needle in ("HEDE_DATA", "HEDE_LABELS", "HedeAgent", "function"):

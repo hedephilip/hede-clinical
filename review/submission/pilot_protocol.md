@@ -119,7 +119,7 @@ least one rule change traceable to a real case. A pilot that reports only
 
 | Step | Owner | Status |
 |---|---|---|
-| Named clinician signs the 25 rules | Heidi Philip to send the pack | not started |
+| Named clinician signs the 26 rules | Heidi Philip to send the pack | not started |
 | District health office agrees scope and supervision | Heidi Philip to ask | not started |
 | Ethics position confirmed in writing | district | not started |
 | Device check (one low-end Android, one older iPhone, offline only) | partner staff | not started |

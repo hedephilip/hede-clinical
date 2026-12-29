@@ -13,6 +13,7 @@ What this produces:
   docs/hede-offline.html   one self-contained file: no server, no network, file://
   docs/.nojekyll
 """
+import base64
 import hashlib
 import json
 import re
@@ -63,6 +64,46 @@ def version_of() -> str:
     return h.hexdigest()[:12]
 
 
+def script_hashes(html: str) -> list[str]:
+    """sha256 of every inline <script> body, as CSP source expressions."""
+    out = []
+    for body in re.findall(r"<script>(.*?)</script>", html, re.S):
+        digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii")
+        out.append("'sha256-" + digest + "'")
+    return out
+
+
+def csp_for(html: str, served: bool) -> str:
+    """A policy that allows the page's own hashed inline code and nothing else.
+
+    served: the multi-file page loads its scripts from 'self' and registers a
+    service worker. The single file inlines everything, so it lists a hash per
+    script and allows no other source at all.
+    """
+    script_src = " ".join(script_hashes(html))
+    if served:
+        script_src = "'self' " + script_src
+    parts = [
+        "default-src 'none'",
+        "script-src " + script_src,
+        "style-src 'unsafe-inline'",
+        "img-src 'self' data:",
+        "connect-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+        "object-src 'none'",
+    ]
+    if served:
+        parts += ["worker-src 'self'", "manifest-src 'self'"]
+    return "; ".join(parts)
+
+
+def apply_csp(html: str, served: bool) -> str:
+    if "__HEDE_CSP__" not in html:
+        raise SystemExit("site/index.html has no __HEDE_CSP__ placeholder")
+    return html.replace("__HEDE_CSP__", csp_for(html, served), 1)
+
+
 def single_file(build: str) -> str:
     html = (DOCS / "index.html").read_text(encoding="utf-8")
     for line in (
@@ -82,6 +123,13 @@ def single_file(build: str) -> str:
         html = html.replace(tag, "<script>\n" + code.rstrip() + "\n</script>")
     stamp = f'<meta name="hede-build" content="{build}">\n'
     html = html.replace("<style>", stamp + "<style>", 1)
+    policy = csp_for(html, served=False)
+    html = re.sub(
+        r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*(">)',
+        lambda m: m.group(1) + policy + m.group(2),
+        html,
+        count=1,
+    )
     return html
 
 
@@ -91,6 +139,9 @@ def main() -> None:
 
     for name in ("index.html", "app.js"):
         shutil.copyfile(SITE / name, DOCS / name)
+
+    served = (DOCS / "index.html").read_text(encoding="utf-8")
+    (DOCS / "index.html").write_text(apply_csp(served, served=True), encoding="utf-8")
 
     for src, dst in {
         "app/data.js": "clinical/data.js",

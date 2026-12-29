@@ -37,8 +37,8 @@ and keep it accessible until the end of the championship.
 |---|---|
 | Rules / bands | 25 / 3 live, 5 declared |
 | Clinician sign-off | 0 / 25 |
-| Vignettes | 37 / 37 |
+| Vignettes | 40 / 40 |
 | Parity | 42 / 42 and 1,200 / 1,200 |
-| Time per task | 0.06 ms mean, 0.11 ms p95 |
+| Time per task | 0.13 ms mean, 0.29 ms p95 |
 | Cost per task | USD 0.00 |
 | Interviews | 0 of 6 |

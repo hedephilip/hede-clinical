@@ -166,5 +166,73 @@ check("trace records tool calls", step.trace.length >= 2, JSON.stringify(step.tr
   check("unmeasured fever is refused, not assumed", step.kind === "refusal" && step.reason === "chart_not_confirmed", step.kind + ":" + step.reason);
 }
 
+/* 11. form view: nothing is pre-selected. A finding the form fills in itself is
+   an observation nobody made, which is the defect the agent path never had. */
+{
+  const defaults = window.HEDE_LABELS.defaults || {};
+  check("form view has no pre-selected findings", Object.keys(defaults).length === 0, JSON.stringify(defaults));
+  check("labels exist for every fact the form renders",
+    Object.keys(data.modules).every(function (mid) {
+      return data.modules[mid].facts.every(function (f) {
+        return f.name === "age_days" || f.name === "age_months" || !!window.HEDE_LABELS.label[f.name];
+      });
+    }));
+}
+
+/* 12. fever duration: the chart's "more than 7 days" instruction is asked, and
+   while it is unmeasured it blocks a green fever answer. */
+{
+  let a = newAgent();
+  a.start();
+  let step = a.setAge({ months: 30 });
+  step = a.answer("fever", true);
+  let askedDuration = false;
+  guard = 0;
+  while (step.kind === "question" && guard < 30) {
+    if (step.fact === "fever_days") { askedDuration = true; break; }
+    let v;
+    if (step.type === "boolean") v = false;
+    else if (step.type === "enum") v = { malaria_risk: "none", malaria_test: "negative" }[step.fact] || step.options[0].value;
+    else v = 2;
+    step = a.answer(step.fact, v);
+    guard += 1;
+  }
+  check("the duration question is asked", askedDuration, step.kind + ":" + step.fact);
+  step = a.answer("fever_days", 8);
+  check("more than 7 days of fever refers for assessment",
+    step.kind === "result" && step.decision === "yellow" && (step.fired || []).indexOf("IMCI-FV-011") !== -1,
+    step.decision + ":" + JSON.stringify(step.fired));
+  check("the duration rule cites page 8", step.classifications.some(function (c) {
+    return c.rule_id === "IMCI-FV-011" && c.source.page === 8;
+  }));
+
+  a = newAgent();
+  a.start();
+  step = a.setAge({ months: 30 });
+  step = a.answer("fever", true);
+  guard = 0;
+  while (step.kind === "question" && guard < 30) {
+    if (step.fact === "fever_days") break;
+    let v;
+    if (step.type === "boolean") v = false;
+    else if (step.type === "enum") v = { malaria_risk: "none", malaria_test: "negative" }[step.fact] || step.options[0].value;
+    else v = 2;
+    step = a.answer(step.fact, v);
+    guard += 1;
+  }
+  step = a.answer("fever_days", null);
+  guard = 0;
+  while (step.kind === "question" && guard < 30) {
+    let v;
+    if (step.type === "boolean") v = false;
+    else if (step.type === "enum") v = { malaria_risk: "none", malaria_test: "negative" }[step.fact] || step.options[0].value;
+    else v = 2;
+    step = a.answer(step.fact, v);
+    guard += 1;
+  }
+  check("unmeasured duration is not read as short", step.kind === "result" && step.decision === "cannot_tell", step.kind + ":" + step.decision);
+}
+
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
+

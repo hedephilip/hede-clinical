@@ -11,9 +11,9 @@ engine and one audit trail. It reads an age, asks the findings that band needs,
 and returns that band's classification and actions with the rule id, source page
 and licence — or refuses, and says why.
 
-Three bands are live with 25 rules: birth to 2 months (WHO IMCI sick young
+Three bands are live with 26 rules: birth to 2 months (WHO IMCI sick young
 infant, 2019, 9 rules), 2 months to under 5 years (WHO IMCI Chart Booklet,
-2014, 10 rules), 16 years and over (WHO-ICRC Basic Emergency Care, 2018, 6
+2014, 11 rules), 16 years and over (WHO-ICRC Basic Emergency Care, 2018, 6
 rules). The child 5–15 band and the pregnancy overlay are declared and refused
 by name, never approximated with another band's rules.
 
@@ -28,8 +28,8 @@ by name, never approximated with another band's rules.
 | Agent tests | 33 / 33 | `node tests/test_agent.js` |
 | Fuzz invariants | 4,500 partial sets, 0 violations | `python tools/fuzz_invariants.py` |
 | Citations | 25 / 25 verified, 0 problems | `python tools/verify_citations.py` |
-| Verbatim overlap | 0 of 656 strings at 8 words | `python tools/overlap_check.py` |
-| Time per task | 0.06 ms mean, 0.11 ms p95, 14,800 runs (23 Dec run) | `python tools/benchmark.py` |
+| Verbatim overlap | 0 of 672 strings at 8 words | `python tools/overlap_check.py` |
+| Time per task | 0.13 ms mean, 0.29 ms p95, 16,000 runs (23 Dec run) | `python tools/benchmark.py` |
 | Cost per task | USD 0.00 marginal | `audit/benchmark.json` |
 | Human approval | 100% advisory, 0% auto-executed | `audit/benchmark.json` |
 | Offline | installable; verified with the network cut | headless run recorded in README |
@@ -50,7 +50,7 @@ by name, never approximated with another band's rules.
 - No patient or field test; no accuracy claim is made.
 - Rules and vignettes were written by one person; a blinded vignette protocol is written, a second author is not yet recruited.
 - Only three of five bands; numeric vitals are not accepted; English only.
-- The IMCI fever-duration branch (more than 7 days) is not implemented; the field was removed rather than left unread.
+- The IMCI fever-duration branch (fever every day for more than 7 days: refer for assessment) is implemented as IMCI-FV-011. An unmeasured duration blocks a green fever answer rather than being read as short.
 
 ## One failure found and fixed
 

@@ -150,7 +150,9 @@
       } else if (fact.type === "boolean") {
         q.options = [{ value: true, label: "Yes" }, { value: false, label: "No" }];
       }
-      if (q.type !== "integer") s.asked[name] = true;
+      // Asked is recorded for every type, integers included: "Not measured" is
+      // a valid answer, and re-asking it would loop forever.
+      s.asked[name] = true;
       return q;
     }
 

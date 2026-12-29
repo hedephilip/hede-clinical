@@ -1,0 +1,1154 @@
+[
+ {
+  "rule_id": "BEC-AD-001",
+  "module": "adult-16y-plus",
+  "positive": {
+   "age_days": 12775,
+   "age_months": 420,
+   "speech_abnormal": false,
+   "noisy_airway": true,
+   "drooling": true,
+   "no_air_movement": false,
+   "respiratory_distress": false,
+   "cyanosis": false,
+   "apnoea": false,
+   "shock_signs": true,
+   "avpu": "unresponsive",
+   "convulsion": true
+  },
+  "negative": null,
+  "found_at": {
+   "attempt": 0,
+   "step": 0
+  }
+ },
+ {
+  "rule_id": "BEC-AD-002",
+  "module": "adult-16y-plus",
+  "positive": {
+   "age_days": 12775,
+   "age_months": 420,
+   "speech_abnormal": false,
+   "noisy_airway": true,
+   "drooling": true,
+   "no_air_movement": false,
+   "respiratory_distress": true,
+   "cyanosis": true,
+   "apnoea": true,
+   "shock_signs": true,
+   "avpu": "voice",
+   "convulsion": false
+  },
+  "negative": null,
+  "found_at": {
+   "attempt": 0,
+   "step": 0
+  }
+ },
+ {
+  "rule_id": "BEC-AD-003",
+  "module": "adult-16y-plus",
+  "positive": {
+   "age_days": 12775,
+   "age_months": 420,
+   "speech_abnormal": true,
+   "noisy_airway": true,
+   "drooling": true,
+   "no_air_movement": true,
+   "respiratory_distress": false,
+   "cyanosis": true,
+   "apnoea": false,
+   "shock_signs": true,
+   "avpu": "alert",
+   "convulsion": false
+  },
+  "negative": {
+   "answers": {
+    "age_days": 12775,
+    "age_months": 420,
+    "speech_abnormal": true,
+    "noisy_airway": true,
+    "drooling": true,
+    "no_air_movement": true,
+    "respiratory_distress": false,
+    "cyanosis": true,
+    "apnoea": false,
+    "shock_signs": false,
+    "avpu": "alert",
+    "convulsion": false
+   },
+   "flip": "shock_signs",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 7
+  }
+ },
+ {
+  "rule_id": "BEC-AD-004",
+  "module": "adult-16y-plus",
+  "positive": {
+   "age_days": 12775,
+   "age_months": 420,
+   "speech_abnormal": true,
+   "noisy_airway": false,
+   "drooling": false,
+   "no_air_movement": false,
+   "respiratory_distress": false,
+   "cyanosis": true,
+   "apnoea": false,
+   "shock_signs": true,
+   "avpu": "alert",
+   "convulsion": true
+  },
+  "negative": {
+   "answers": {
+    "age_days": 12775,
+    "age_months": 420,
+    "speech_abnormal": true,
+    "noisy_airway": false,
+    "drooling": false,
+    "no_air_movement": false,
+    "respiratory_distress": false,
+    "cyanosis": true,
+    "apnoea": false,
+    "shock_signs": true,
+    "avpu": "alert",
+    "convulsion": false
+   },
+   "flip": "convulsion",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 1
+  }
+ },
+ {
+  "rule_id": "BEC-AD-005",
+  "module": "adult-16y-plus",
+  "positive": {
+   "age_days": 12775,
+   "age_months": 420,
+   "speech_abnormal": true,
+   "noisy_airway": false,
+   "drooling": true,
+   "no_air_movement": false,
+   "respiratory_distress": true,
+   "cyanosis": false,
+   "apnoea": true,
+   "shock_signs": true,
+   "avpu": "voice",
+   "convulsion": false
+  },
+  "negative": {
+   "answers": {
+    "age_days": 12775,
+    "age_months": 420,
+    "speech_abnormal": true,
+    "noisy_airway": false,
+    "drooling": true,
+    "no_air_movement": false,
+    "respiratory_distress": true,
+    "cyanosis": false,
+    "apnoea": true,
+    "shock_signs": true,
+    "avpu": "alert",
+    "convulsion": false
+   },
+   "flip": "avpu",
+   "from": "voice",
+   "to": "alert"
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 4
+  }
+ },
+ {
+  "rule_id": "BEC-AD-006",
+  "module": "adult-16y-plus",
+  "positive": {
+   "age_days": 12775,
+   "age_months": 420,
+   "speech_abnormal": false,
+   "noisy_airway": false,
+   "drooling": false,
+   "no_air_movement": false,
+   "respiratory_distress": false,
+   "cyanosis": false,
+   "apnoea": false,
+   "shock_signs": false,
+   "avpu": "alert",
+   "convulsion": false
+  },
+  "negative": {
+   "answers": {
+    "age_days": 12775,
+    "age_months": 420,
+    "speech_abnormal": true,
+    "noisy_airway": false,
+    "drooling": false,
+    "no_air_movement": false,
+    "respiratory_distress": false,
+    "cyanosis": false,
+    "apnoea": false,
+    "shock_signs": false,
+    "avpu": "alert",
+    "convulsion": false
+   },
+   "flip": "speech_abnormal",
+   "from": false,
+   "to": true
+  },
+  "found_at": {
+   "attempt": 28,
+   "step": 0
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-001",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": false,
+   "unable_to_drink": true,
+   "vomits_everything": false,
+   "had_convulsions": true,
+   "lethargic_or_unconscious": true,
+   "convulsing_now": true,
+   "stiff_neck": true,
+   "measles_recent": false,
+   "mouth_ulcers": false,
+   "deep_extensive_mouth_ulcers": true,
+   "pus_from_eye": true,
+   "corneal_clouding": true,
+   "malaria_risk": "none",
+   "malaria_test": "negative",
+   "other_bacterial_cause": true,
+   "fever_days": 5
+  },
+  "negative": null,
+  "found_at": {
+   "attempt": 0,
+   "step": 0
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-002",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": true,
+   "unable_to_drink": false,
+   "vomits_everything": true,
+   "had_convulsions": false,
+   "lethargic_or_unconscious": true,
+   "convulsing_now": true,
+   "stiff_neck": true,
+   "measles_recent": true,
+   "mouth_ulcers": true,
+   "deep_extensive_mouth_ulcers": false,
+   "pus_from_eye": false,
+   "corneal_clouding": false,
+   "malaria_risk": "low",
+   "malaria_test": "unavailable",
+   "other_bacterial_cause": true,
+   "fever_days": 5
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": true,
+    "unable_to_drink": false,
+    "vomits_everything": true,
+    "had_convulsions": false,
+    "lethargic_or_unconscious": true,
+    "convulsing_now": true,
+    "stiff_neck": false,
+    "measles_recent": true,
+    "mouth_ulcers": true,
+    "deep_extensive_mouth_ulcers": false,
+    "pus_from_eye": false,
+    "corneal_clouding": false,
+    "malaria_risk": "low",
+    "malaria_test": "unavailable",
+    "other_bacterial_cause": true,
+    "fever_days": 5
+   },
+   "flip": "stiff_neck",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 3
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-003",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": true,
+   "unable_to_drink": true,
+   "vomits_everything": true,
+   "had_convulsions": false,
+   "lethargic_or_unconscious": true,
+   "convulsing_now": false,
+   "stiff_neck": false,
+   "measles_recent": true,
+   "mouth_ulcers": true,
+   "deep_extensive_mouth_ulcers": false,
+   "pus_from_eye": false,
+   "corneal_clouding": false,
+   "malaria_risk": "high",
+   "malaria_test": "positive",
+   "other_bacterial_cause": false,
+   "fever_days": 0
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": true,
+    "unable_to_drink": true,
+    "vomits_everything": true,
+    "had_convulsions": false,
+    "lethargic_or_unconscious": true,
+    "convulsing_now": false,
+    "stiff_neck": false,
+    "measles_recent": false,
+    "mouth_ulcers": true,
+    "deep_extensive_mouth_ulcers": false,
+    "pus_from_eye": false,
+    "corneal_clouding": false,
+    "malaria_risk": "high",
+    "malaria_test": "positive",
+    "other_bacterial_cause": false,
+    "fever_days": 0
+   },
+   "flip": "measles_recent",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 1
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-004",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": true,
+   "unable_to_drink": false,
+   "vomits_everything": true,
+   "had_convulsions": false,
+   "lethargic_or_unconscious": false,
+   "convulsing_now": false,
+   "stiff_neck": true,
+   "measles_recent": true,
+   "mouth_ulcers": true,
+   "deep_extensive_mouth_ulcers": false,
+   "pus_from_eye": false,
+   "corneal_clouding": false,
+   "malaria_risk": "high",
+   "malaria_test": "negative",
+   "other_bacterial_cause": true,
+   "fever_days": 5
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": true,
+    "unable_to_drink": false,
+    "vomits_everything": true,
+    "had_convulsions": false,
+    "lethargic_or_unconscious": false,
+    "convulsing_now": false,
+    "stiff_neck": true,
+    "measles_recent": false,
+    "mouth_ulcers": true,
+    "deep_extensive_mouth_ulcers": false,
+    "pus_from_eye": false,
+    "corneal_clouding": false,
+    "malaria_risk": "high",
+    "malaria_test": "negative",
+    "other_bacterial_cause": true,
+    "fever_days": 5
+   },
+   "flip": "measles_recent",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 0
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-005",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": false,
+   "unable_to_drink": true,
+   "vomits_everything": false,
+   "had_convulsions": false,
+   "lethargic_or_unconscious": true,
+   "convulsing_now": true,
+   "stiff_neck": false,
+   "measles_recent": true,
+   "mouth_ulcers": false,
+   "deep_extensive_mouth_ulcers": true,
+   "pus_from_eye": true,
+   "corneal_clouding": true,
+   "malaria_risk": "high",
+   "malaria_test": "negative",
+   "other_bacterial_cause": true,
+   "fever_days": 10
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": false,
+    "unable_to_drink": true,
+    "vomits_everything": false,
+    "had_convulsions": false,
+    "lethargic_or_unconscious": true,
+    "convulsing_now": true,
+    "stiff_neck": false,
+    "measles_recent": false,
+    "mouth_ulcers": false,
+    "deep_extensive_mouth_ulcers": true,
+    "pus_from_eye": true,
+    "corneal_clouding": true,
+    "malaria_risk": "high",
+    "malaria_test": "negative",
+    "other_bacterial_cause": true,
+    "fever_days": 10
+   },
+   "flip": "measles_recent",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 0
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-006",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": true,
+   "unable_to_drink": true,
+   "vomits_everything": false,
+   "had_convulsions": true,
+   "lethargic_or_unconscious": false,
+   "convulsing_now": false,
+   "stiff_neck": false,
+   "measles_recent": false,
+   "mouth_ulcers": true,
+   "deep_extensive_mouth_ulcers": false,
+   "pus_from_eye": true,
+   "corneal_clouding": true,
+   "malaria_risk": "low",
+   "malaria_test": "positive",
+   "other_bacterial_cause": true,
+   "fever_days": 10
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": true,
+    "unable_to_drink": true,
+    "vomits_everything": false,
+    "had_convulsions": true,
+    "lethargic_or_unconscious": false,
+    "convulsing_now": false,
+    "stiff_neck": false,
+    "measles_recent": false,
+    "mouth_ulcers": true,
+    "deep_extensive_mouth_ulcers": false,
+    "pus_from_eye": true,
+    "corneal_clouding": true,
+    "malaria_risk": "low",
+    "malaria_test": "negative",
+    "other_bacterial_cause": true,
+    "fever_days": 10
+   },
+   "flip": "malaria_test",
+   "from": "positive",
+   "to": "negative"
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 4
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-007",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": false,
+   "unable_to_drink": true,
+   "vomits_everything": false,
+   "had_convulsions": true,
+   "lethargic_or_unconscious": false,
+   "convulsing_now": false,
+   "stiff_neck": true,
+   "measles_recent": true,
+   "mouth_ulcers": true,
+   "deep_extensive_mouth_ulcers": false,
+   "pus_from_eye": false,
+   "corneal_clouding": false,
+   "malaria_risk": "high",
+   "malaria_test": "negative",
+   "other_bacterial_cause": true,
+   "fever_days": 5
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": false,
+    "unable_to_drink": true,
+    "vomits_everything": false,
+    "had_convulsions": true,
+    "lethargic_or_unconscious": false,
+    "convulsing_now": false,
+    "stiff_neck": true,
+    "measles_recent": true,
+    "mouth_ulcers": true,
+    "deep_extensive_mouth_ulcers": false,
+    "pus_from_eye": false,
+    "corneal_clouding": false,
+    "malaria_risk": "high",
+    "malaria_test": "positive",
+    "other_bacterial_cause": true,
+    "fever_days": 5
+   },
+   "flip": "malaria_test",
+   "from": "negative",
+   "to": "positive"
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 16
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-008",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": true,
+   "unable_to_drink": false,
+   "vomits_everything": false,
+   "had_convulsions": false,
+   "lethargic_or_unconscious": false,
+   "convulsing_now": false,
+   "stiff_neck": false,
+   "measles_recent": true,
+   "mouth_ulcers": true,
+   "deep_extensive_mouth_ulcers": false,
+   "pus_from_eye": true,
+   "corneal_clouding": false,
+   "malaria_risk": "none",
+   "malaria_test": "negative",
+   "other_bacterial_cause": true,
+   "fever_days": 2
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": true,
+    "unable_to_drink": false,
+    "vomits_everything": false,
+    "had_convulsions": false,
+    "lethargic_or_unconscious": false,
+    "convulsing_now": false,
+    "stiff_neck": false,
+    "measles_recent": true,
+    "mouth_ulcers": true,
+    "deep_extensive_mouth_ulcers": false,
+    "pus_from_eye": true,
+    "corneal_clouding": false,
+    "malaria_risk": "high",
+    "malaria_test": "negative",
+    "other_bacterial_cause": true,
+    "fever_days": 2
+   },
+   "flip": "malaria_risk",
+   "from": "none",
+   "to": "high"
+  },
+  "found_at": {
+   "attempt": 1,
+   "step": 28
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-009",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": false,
+   "unable_to_drink": false,
+   "vomits_everything": false,
+   "had_convulsions": true,
+   "lethargic_or_unconscious": true,
+   "convulsing_now": true,
+   "stiff_neck": false,
+   "measles_recent": false,
+   "mouth_ulcers": false,
+   "deep_extensive_mouth_ulcers": false,
+   "pus_from_eye": true,
+   "corneal_clouding": false,
+   "malaria_risk": "high",
+   "malaria_test": "unavailable",
+   "other_bacterial_cause": false,
+   "fever_days": 2
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": false,
+    "unable_to_drink": false,
+    "vomits_everything": false,
+    "had_convulsions": true,
+    "lethargic_or_unconscious": true,
+    "convulsing_now": true,
+    "stiff_neck": false,
+    "measles_recent": false,
+    "mouth_ulcers": false,
+    "deep_extensive_mouth_ulcers": false,
+    "pus_from_eye": true,
+    "corneal_clouding": false,
+    "malaria_risk": "high",
+    "malaria_test": "positive",
+    "other_bacterial_cause": false,
+    "fever_days": 2
+   },
+   "flip": "malaria_test",
+   "from": "unavailable",
+   "to": "positive"
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 7
+  }
+ },
+ {
+  "rule_id": "IMCI-FV-010",
+  "module": "fever-2m-to-5y",
+  "positive": {
+   "age_days": 913,
+   "age_months": 30,
+   "fever": true,
+   "unable_to_drink": true,
+   "vomits_everything": false,
+   "had_convulsions": true,
+   "lethargic_or_unconscious": true,
+   "convulsing_now": false,
+   "stiff_neck": false,
+   "measles_recent": true,
+   "mouth_ulcers": true,
+   "deep_extensive_mouth_ulcers": false,
+   "pus_from_eye": false,
+   "corneal_clouding": false,
+   "malaria_risk": "low",
+   "malaria_test": "unavailable",
+   "other_bacterial_cause": false,
+   "fever_days": 10
+  },
+  "negative": {
+   "answers": {
+    "age_days": 913,
+    "age_months": 30,
+    "fever": true,
+    "unable_to_drink": true,
+    "vomits_everything": false,
+    "had_convulsions": true,
+    "lethargic_or_unconscious": true,
+    "convulsing_now": false,
+    "stiff_neck": false,
+    "measles_recent": true,
+    "mouth_ulcers": true,
+    "deep_extensive_mouth_ulcers": false,
+    "pus_from_eye": false,
+    "corneal_clouding": false,
+    "malaria_risk": "low",
+    "malaria_test": "positive",
+    "other_bacterial_cause": false,
+    "fever_days": 10
+   },
+   "flip": "malaria_test",
+   "from": "unavailable",
+   "to": "positive"
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 17
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-001",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 5,
+   "age_months": 0,
+   "feeding": "not_able",
+   "convulsions": false,
+   "severe_chest_indrawing": false,
+   "temperature": "low",
+   "movement": "normal",
+   "fast_breathing": false,
+   "umbilicus_red_or_pus": true,
+   "skin_pustules": true,
+   "jaundice": false,
+   "jaundice_onset": "under_24h",
+   "palms_soles_yellow": false,
+   "diarrhoea": false,
+   "sunken_eyes": true,
+   "skin_pinch": "very_slow",
+   "restless_irritable": true
+  },
+  "negative": null,
+  "found_at": {
+   "attempt": 0,
+   "step": 0
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-002",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 10,
+   "age_months": 0,
+   "feeding": "ok",
+   "convulsions": false,
+   "severe_chest_indrawing": false,
+   "temperature": "normal",
+   "movement": "normal",
+   "fast_breathing": true,
+   "umbilicus_red_or_pus": true,
+   "skin_pustules": true,
+   "jaundice": true,
+   "jaundice_onset": "none",
+   "palms_soles_yellow": true,
+   "diarrhoea": false,
+   "sunken_eyes": false,
+   "skin_pinch": "normal",
+   "restless_irritable": true
+  },
+  "negative": {
+   "answers": {
+    "age_days": 10,
+    "age_months": 0,
+    "feeding": "ok",
+    "convulsions": false,
+    "severe_chest_indrawing": false,
+    "temperature": "normal",
+    "movement": "normal",
+    "fast_breathing": false,
+    "umbilicus_red_or_pus": true,
+    "skin_pustules": true,
+    "jaundice": true,
+    "jaundice_onset": "none",
+    "palms_soles_yellow": true,
+    "diarrhoea": false,
+    "sunken_eyes": false,
+    "skin_pinch": "normal",
+    "restless_irritable": true
+   },
+   "flip": "fast_breathing",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 4,
+   "step": 86
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-003",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 0,
+   "age_months": 0,
+   "feeding": "ok",
+   "convulsions": false,
+   "severe_chest_indrawing": false,
+   "temperature": "normal",
+   "movement": "normal",
+   "fast_breathing": false,
+   "umbilicus_red_or_pus": true,
+   "skin_pustules": false,
+   "jaundice": true,
+   "jaundice_onset": "none",
+   "palms_soles_yellow": false,
+   "diarrhoea": true,
+   "sunken_eyes": true,
+   "skin_pinch": "slow",
+   "restless_irritable": false
+  },
+  "negative": {
+   "answers": {
+    "age_days": 0,
+    "age_months": 0,
+    "feeding": "ok",
+    "convulsions": false,
+    "severe_chest_indrawing": false,
+    "temperature": "normal",
+    "movement": "normal",
+    "fast_breathing": false,
+    "umbilicus_red_or_pus": false,
+    "skin_pustules": false,
+    "jaundice": true,
+    "jaundice_onset": "none",
+    "palms_soles_yellow": false,
+    "diarrhoea": true,
+    "sunken_eyes": true,
+    "skin_pinch": "slow",
+    "restless_irritable": false
+   },
+   "flip": "umbilicus_red_or_pus",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 5,
+   "step": 88
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-004",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 2,
+   "age_months": 0,
+   "feeding": "ok",
+   "convulsions": false,
+   "severe_chest_indrawing": false,
+   "temperature": "normal",
+   "movement": "normal",
+   "fast_breathing": false,
+   "umbilicus_red_or_pus": false,
+   "skin_pustules": false,
+   "jaundice": true,
+   "jaundice_onset": "under_24h",
+   "palms_soles_yellow": true,
+   "diarrhoea": true,
+   "sunken_eyes": true,
+   "skin_pinch": "slow",
+   "restless_irritable": true
+  },
+  "negative": {
+   "answers": {
+    "age_days": 2,
+    "age_months": 0,
+    "feeding": "not_well",
+    "convulsions": false,
+    "severe_chest_indrawing": false,
+    "temperature": "normal",
+    "movement": "normal",
+    "fast_breathing": false,
+    "umbilicus_red_or_pus": false,
+    "skin_pustules": false,
+    "jaundice": true,
+    "jaundice_onset": "under_24h",
+    "palms_soles_yellow": true,
+    "diarrhoea": true,
+    "sunken_eyes": true,
+    "skin_pinch": "slow",
+    "restless_irritable": true
+   },
+   "flip": "feeding",
+   "from": "ok",
+   "to": "not_well"
+  },
+  "found_at": {
+   "attempt": 5,
+   "step": 126
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-005",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 5,
+   "age_months": 0,
+   "feeding": "ok",
+   "convulsions": true,
+   "severe_chest_indrawing": false,
+   "temperature": "normal",
+   "movement": "none",
+   "fast_breathing": true,
+   "umbilicus_red_or_pus": false,
+   "skin_pustules": true,
+   "jaundice": true,
+   "jaundice_onset": "under_24h",
+   "palms_soles_yellow": false,
+   "diarrhoea": true,
+   "sunken_eyes": false,
+   "skin_pinch": "normal",
+   "restless_irritable": true
+  },
+  "negative": {
+   "answers": {
+    "age_days": 5,
+    "age_months": 0,
+    "feeding": "ok",
+    "convulsions": true,
+    "severe_chest_indrawing": false,
+    "temperature": "normal",
+    "movement": "none",
+    "fast_breathing": true,
+    "umbilicus_red_or_pus": false,
+    "skin_pustules": true,
+    "jaundice": false,
+    "jaundice_onset": "under_24h",
+    "palms_soles_yellow": false,
+    "diarrhoea": true,
+    "sunken_eyes": false,
+    "skin_pinch": "normal",
+    "restless_irritable": true
+   },
+   "flip": "jaundice",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 0
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-006",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 5,
+   "age_months": 0,
+   "feeding": "ok",
+   "convulsions": false,
+   "severe_chest_indrawing": false,
+   "temperature": "high",
+   "movement": "normal",
+   "fast_breathing": true,
+   "umbilicus_red_or_pus": false,
+   "skin_pustules": false,
+   "jaundice": true,
+   "jaundice_onset": "over_24h",
+   "palms_soles_yellow": false,
+   "diarrhoea": true,
+   "sunken_eyes": false,
+   "skin_pinch": "very_slow",
+   "restless_irritable": false
+  },
+  "negative": {
+   "answers": {
+    "age_days": 5,
+    "age_months": 0,
+    "feeding": "ok",
+    "convulsions": false,
+    "severe_chest_indrawing": false,
+    "temperature": "high",
+    "movement": "normal",
+    "fast_breathing": true,
+    "umbilicus_red_or_pus": false,
+    "skin_pustules": false,
+    "jaundice": false,
+    "jaundice_onset": "over_24h",
+    "palms_soles_yellow": false,
+    "diarrhoea": true,
+    "sunken_eyes": false,
+    "skin_pinch": "very_slow",
+    "restless_irritable": false
+   },
+   "flip": "jaundice",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 1
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-007",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 5,
+   "age_months": 0,
+   "feeding": "not_well",
+   "convulsions": false,
+   "severe_chest_indrawing": true,
+   "temperature": "high",
+   "movement": "only_when_stimulated",
+   "fast_breathing": false,
+   "umbilicus_red_or_pus": false,
+   "skin_pustules": true,
+   "jaundice": false,
+   "jaundice_onset": "under_24h",
+   "palms_soles_yellow": true,
+   "diarrhoea": true,
+   "sunken_eyes": false,
+   "skin_pinch": "normal",
+   "restless_irritable": false
+  },
+  "negative": {
+   "answers": {
+    "age_days": 5,
+    "age_months": 0,
+    "feeding": "not_well",
+    "convulsions": false,
+    "severe_chest_indrawing": true,
+    "temperature": "high",
+    "movement": "only_when_stimulated",
+    "fast_breathing": false,
+    "umbilicus_red_or_pus": false,
+    "skin_pustules": true,
+    "jaundice": true,
+    "jaundice_onset": "under_24h",
+    "palms_soles_yellow": true,
+    "diarrhoea": true,
+    "sunken_eyes": false,
+    "skin_pinch": "normal",
+    "restless_irritable": false
+   },
+   "flip": "jaundice",
+   "from": false,
+   "to": true
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 4
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-008",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 5,
+   "age_months": 0,
+   "feeding": "not_well",
+   "convulsions": false,
+   "severe_chest_indrawing": false,
+   "temperature": "high",
+   "movement": "only_when_stimulated",
+   "fast_breathing": true,
+   "umbilicus_red_or_pus": false,
+   "skin_pustules": false,
+   "jaundice": false,
+   "jaundice_onset": "none",
+   "palms_soles_yellow": false,
+   "diarrhoea": true,
+   "sunken_eyes": true,
+   "skin_pinch": "slow",
+   "restless_irritable": false
+  },
+  "negative": {
+   "answers": {
+    "age_days": 5,
+    "age_months": 0,
+    "feeding": "not_well",
+    "convulsions": false,
+    "severe_chest_indrawing": false,
+    "temperature": "high",
+    "movement": "only_when_stimulated",
+    "fast_breathing": true,
+    "umbilicus_red_or_pus": false,
+    "skin_pustules": false,
+    "jaundice": false,
+    "jaundice_onset": "none",
+    "palms_soles_yellow": false,
+    "diarrhoea": false,
+    "sunken_eyes": true,
+    "skin_pinch": "slow",
+    "restless_irritable": false
+   },
+   "flip": "diarrhoea",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 31
+  }
+ },
+ {
+  "rule_id": "IMCI-NB-009",
+  "module": "newborn-0-to-2m",
+  "positive": {
+   "age_days": 5,
+   "age_months": 0,
+   "feeding": "not_able",
+   "convulsions": false,
+   "severe_chest_indrawing": true,
+   "temperature": "normal",
+   "movement": "normal",
+   "fast_breathing": false,
+   "umbilicus_red_or_pus": true,
+   "skin_pustules": true,
+   "jaundice": false,
+   "jaundice_onset": "over_24h",
+   "palms_soles_yellow": true,
+   "diarrhoea": true,
+   "sunken_eyes": true,
+   "skin_pinch": "normal",
+   "restless_irritable": true
+  },
+  "negative": {
+   "answers": {
+    "age_days": 5,
+    "age_months": 0,
+    "feeding": "not_able",
+    "convulsions": false,
+    "severe_chest_indrawing": true,
+    "temperature": "normal",
+    "movement": "normal",
+    "fast_breathing": false,
+    "umbilicus_red_or_pus": true,
+    "skin_pustules": true,
+    "jaundice": false,
+    "jaundice_onset": "over_24h",
+    "palms_soles_yellow": true,
+    "diarrhoea": false,
+    "sunken_eyes": true,
+    "skin_pinch": "normal",
+    "restless_irritable": true
+   },
+   "flip": "diarrhoea",
+   "from": true,
+   "to": false
+  },
+  "found_at": {
+   "attempt": 0,
+   "step": 1
+  }
+ }
+]

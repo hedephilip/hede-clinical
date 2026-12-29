@@ -7,7 +7,7 @@ should confirm before any paid launch.
 
 | Source | Used for | Licence | What it allows |
 |---|---|---|---|
-| WHO IMCI Chart Booklet, 2014 | fever band, 10 rules | All rights reserved | No reproduction or commercial reuse without permission |
+| WHO IMCI Chart Booklet, 2014 | fever band, 11 rules | All rights reserved | No reproduction or commercial reuse without permission |
 | WHO/UNICEF sick young infant booklet, 2019 | newborn band, 9 rules | CC BY-NC-SA 3.0 IGO | Reuse with attribution, non-commercial, share-alike |
 | WHO-ICRC Basic Emergency Care, 2018 | adult band, 6 rules | CC BY-NC-SA 3.0 IGO | Same |
 

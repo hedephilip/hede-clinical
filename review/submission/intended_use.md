@@ -24,7 +24,7 @@ and acts, and the record shows which rule was applied.
 
 ## Status of the rules
 
-25 rules across three age bands, each transcribed from a named WHO document and
+26 rules across three age bands, each transcribed from a named WHO document and
 hash-checked against its page. **Clinician sign-off: 0 of 25.** Every screen
 states that the rules are not clinically signed off. No patient testing has been
 done and no accuracy claim is made.
@@ -47,7 +47,7 @@ the repository issue tracker:
 
 ## Open items before a first pilot
 
-- [ ] A named clinician signs the review pack (0 of 25 signed).
+- [ ] A named clinician signs the review pack (0 of 26 signed).
 - [ ] Six to eight health-worker interviews, notes and changes recorded (0 of 6).
 - [ ] A named clinical advisor and a named field partner (neither agreed yet).
 - [ ] A written answer on the licence position, or a decision to stay on the free distribution route.

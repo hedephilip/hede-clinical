@@ -1,6 +1,6 @@
 # Clinician sign-off kit
 
-What is needed to move "0 of 25 signed off" to a number a judge can trust. The
+What is needed to move "0 of 26 signed off" to a number a judge can trust. The
 code reports the count from each rule's `clinical_signoff` field; nothing here
 changes until a real clinician has signed.
 
@@ -11,7 +11,7 @@ changes until a real clinician has signed.
 3. Initial and date each page. Sign the cover.
 4. Return the PDF (or a scan) by email.
 
-Time asked: about 90 minutes for all 25 rules; the reviewer may sign one band at
+Time asked: about 90 minutes for all 26 rules; the reviewer may sign one band at
 a time (newborn 9, fever 10, adult 6).
 
 ## What the signature covers
@@ -34,7 +34,7 @@ is fit for clinical use. Those stay out of scope and are stated as such.
 > WHO-ICRC Basic Emergency Care (2018) ABCDE table. It is deterministic, makes
 > no diagnosis and chooses no drug or dose.
 >
-> It currently states on every screen that none of its 25 rules has been
+> It currently states on every screen that none of its 26 rules has been
 > reviewed by a clinician. I would like that to change, and I am asking you.
 >
 > Attached is a 26-page pack: one page per rule, with the rule's condition,

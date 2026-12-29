@@ -10,10 +10,10 @@ Three age bands of an age-banded triage system. Deterministic rules, cited to a 
 |---|---|
 | Modules implemented | 3 — newborn, fever, adult (16+, incl. older adults) |
 | Modules not implemented | child 5–15 y; pregnancy/postpartum overlay |
-| Rules | 25 (9 + 10 + 6) |
+| Rules | 26 (9 + 11 + 6) |
 | Sources | IMCI 2014 p.8; young infant booklet 2019 pp.5–7; BEC 2018 pp.26–28 |
-| Transcription verified | 25 / 25 |
-| Clinically signed off | **0 / 25** |
+| Transcription verified | 26 / 26 |
+| Clinically signed off | **0 / 26** |
 | Tested on patients | no |
 
 **Not a diagnosis. Not a dosing engine. Not for clinical use until a named clinician signs off each rule.**
@@ -21,7 +21,7 @@ Three age bands of an age-banded triage system. Deterministic rules, cited to a 
 ## Layout
 
 ```
-rules/imci-2014-fever-2m-to-5y.json   fever band, 10 rules
+rules/imci-2014-fever-2m-to-5y.json   fever band, 11 rules
 rules/imci-2019-newborn-0-to-2m.json  newborn band, 9 rules
 rules/bec-2018-adult-16y-plus.json   adult band, 6 rules
 rules/registry.json                    the age bands; three are implemented
@@ -110,7 +110,7 @@ python tools\verify_citations.py     # every rule still matches its cited page
 python tools\build_app.py            # rebuild app\data.js from the rules
 ```
 
-Open `agent/index.html` for the agent, or `app/index.html` for the form view. Both work with the network off.
+Open `agent/index.html` for the agent, or `app/index.html` for the form view. Both work with the network off. The form view has no defaults: every finding, booleans included, starts at "Not measured".
 
 ## Engine behaviour
 
@@ -121,6 +121,8 @@ Three outcomes only: **pink** (urgent referral), **yellow** (treat and review), 
 - A more severe rule that cannot be evaluated blocks a milder answer.
 - An age outside the module's band is refused, not answered.
 - A chart is applied only when its entry sign is confirmed (the fever band's gate is `fever`).
+- The fever band asks the chart's duration instruction (`fever_days`): more than seven days of fever every day fires IMCI-FV-011 (refer for assessment); an unmeasured duration blocks a green answer.
+- The served page and the single-file copy carry a Content-Security-Policy with sha256 hashes for their inline scripts; `connect-src 'none'`.
 
 ## Licence
 
@@ -153,7 +155,7 @@ never computes an answer.
 |---|---|---|
 | Signal available, nothing installed | <https://hedephilip.github.io/hede-clinical/> | one visit, then cached |
 | Signal today, none tomorrow | the same URL, installed from the browser menu | one visit, then no network |
-| No network at all, or no hosting at all | `docs/hede-offline.html`, one 82 KB file | a phone, a USB stick or an SD card |
+| No network at all, or no hosting at all | `docs/hede-offline.html`, one 84 KB file | a phone, a USB stick or an SD card |
 
 - `site/sw.js` becomes `docs/sw.js`: network first, cache second. An online
   visit always picks up changed rules; an offline visit answers from the copy on
@@ -191,7 +193,7 @@ and slide 7 counts them from the files, so "0 of 6" can only change when a note
 with consent and a quote exists.
 
 Three of these need a person, not a script, and the repository says so wherever
-it counts them: clinician sign-off (0 of 25), user interviews (0 of 6), and the
+it counts them: clinician sign-off (0 of 26), user interviews (0 of 6), and the
 recorded videos (scripts only). The deck and the entry answers are regenerated
 from the repo, so their numbers match `audit/benchmark.json` on the build date.
 

@@ -15,7 +15,8 @@
   "corneal_clouding": false,
   "malaria_risk": "high",
   "malaria_test": "negative",
-  "other_bacterial_cause": true
+  "other_bacterial_cause": true,
+  "fever_days": 2
  },
  "cases": [
   {
@@ -157,6 +158,36 @@
    },
    "expect": {
     "decision": "refuse_out_of_scope"
+   }
+  },
+  {
+   "name": "fever every day for more than seven days",
+   "set": {
+    "fever_days": 8
+   },
+   "expect": {
+    "decision": "yellow",
+    "fired_includes": "IMCI-FV-011"
+   }
+  },
+  {
+   "name": "seven days of fever does not trigger the duration rule",
+   "set": {
+    "fever_days": 7
+   },
+   "expect": {
+    "decision": "green",
+    "fired_includes": "IMCI-FV-007"
+   }
+  },
+  {
+   "name": "duration unmeasured blocks a green fever answer",
+   "set": {
+    "fever_days": null
+   },
+   "expect": {
+    "decision": "cannot_tell",
+    "reason": "more_severe_rule_unevaluable"
    }
   }
  ]

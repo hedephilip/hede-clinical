@@ -108,12 +108,21 @@
       var meta = LABEL[f.name] || [f.name.replace(/_/g, " "), null];
       var label = meta[0], opts = meta[1];
       if (f.type === "boolean") {
+        // Three-valued, like the agent: Yes / No / Not measured. An untouched
+        // box is "not measured", never "no finding".
         var lab = document.createElement("label");
-        var cb = document.createElement("input");
-        cb.type = "checkbox"; cb.id = "f_" + f.name;
-        if (DEFAULTS[f.name] === true) cb.checked = true;
         var sp = document.createElement("span"); sp.textContent = label;
-        lab.appendChild(cb); lab.appendChild(sp);
+        lab.appendChild(sp);
+        var bsel = document.createElement("select");
+        bsel.id = "f_" + f.name;
+        [["", "Not measured"], ["true", "Yes"], ["false", "No"]].forEach(function (pair) {
+          var ob = document.createElement("option");
+          ob.value = pair[0]; ob.textContent = pair[1];
+          if ((DEFAULTS[f.name] === true && pair[0] === "true") ||
+              (DEFAULTS[f.name] === false && pair[0] === "false")) ob.selected = true;
+          bsel.appendChild(ob);
+        });
+        lab.appendChild(bsel);
         signs.appendChild(lab);
       } else if (f.type === "enum") {
         var row = document.createElement("div"); row.className = "row";
@@ -123,6 +132,10 @@
         row.appendChild(lab2);
         var sel = document.createElement("select");
         sel.id = "f_" + f.name;
+        var unk = document.createElement("option");
+        unk.value = ""; unk.textContent = "Not measured";
+        if (DEFAULTS[f.name] === undefined) unk.selected = true;
+        sel.appendChild(unk);
         (opts ? Object.keys(opts) : f.values).forEach(function (v) {
           var o = document.createElement("option");
           o.value = v; o.textContent = opts ? opts[v] : v;
@@ -173,9 +186,9 @@
       if (SKIP[f.name]) return;
       var el = document.getElementById("f_" + f.name);
       if (!el) return;
-      if (f.type === "boolean") answers[f.name] = el.checked;
+      if (f.type === "boolean") answers[f.name] = el.value === "" ? null : el.value === "true";
       else if (f.type === "integer") answers[f.name] = el.value === "" ? null : parseInt(el.value, 10);
-      else answers[f.name] = el.value;
+      else answers[f.name] = el.value === "" ? null : el.value;
     });
     return answers;
   }

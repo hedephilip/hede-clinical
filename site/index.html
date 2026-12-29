@@ -6,6 +6,10 @@
 <title>Hede — offline clinical triage</title>
 <meta name="description" content="Hede: an offline, deterministic triage agent. One system, a different clinical method per age band, every answer cited to a hashed source page.">
 <meta name="theme-color" content="#1a6b47">
+<!-- Content-Security-Policy is filled in by tools/build_site.py: it hashes the
+     inline service-worker registration script and allows nothing off-origin.
+     The single-file copy gets its own policy with hashes of its inlined scripts. -->
+<meta http-equiv="Content-Security-Policy" content="__HEDE_CSP__">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">

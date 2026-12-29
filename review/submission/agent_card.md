@@ -33,7 +33,7 @@ Deep links can start a run directly: `#age=5days`, `#demo=newborn-pink`.
 
 ## 5. Data sources
 
-- Three rule packs transcribed from three WHO documents: newborn (IMCI sick young infant, 2019, 9 rules), fever (IMCI Chart Booklet, 2014, 10 rules), adult (WHO-ICRC Basic Emergency Care, 2018, 6 rules).
+- Three rule packs transcribed from three WHO documents: newborn (IMCI sick young infant, 2019, 9 rules), fever (IMCI Chart Booklet, 2014, 11 rules), adult (WHO-ICRC Basic Emergency Care, 2018, 6 rules).
 - Every rule carries document, edition, ISBN, page, row and licence. Page text is hashed; `tools/verify_citations.py` fails if a page drifts.
 - No patient database. Nothing is read from or written to storage.
 
@@ -47,7 +47,7 @@ chaining, no planner beyond the scoring rule in step 2.
 ## 7. Human approval points
 
 - Every output is advisory: 100% of decisions require a health worker to act; 0% are auto-executed.
-- Every rule displays its sign-off flag. Current state: 0 of 25 signed off, so every screen states "not clinically signed off".
+- Every rule displays its sign-off flag. Current state: 0 of 26 signed off, so every screen states "not clinically signed off".
 - A rule without sign-off may be shown for review but may not be used to advise. The next gate is a named clinician signing the 26-page review pack.
 - The agent never selects a drug or a dose; actions are protocol-level (refer urgently, first dose as the chart directs).
 
@@ -69,12 +69,12 @@ health worker chooses to copy or download it.
 
 - Model usage: USD 0.00 — no model is called.
 - Tools and hosting: USD 0.00 per task — GitHub Pages serves static files; the compute is the reader's device.
-- Total marginal cost: USD 0.00. Measured time: 0.06 ms mean, 0.11 ms p95 over 14,800 runs (`python tools/benchmark.py`, 23 December 2026 run).
+- Total marginal cost: USD 0.00. Measured time: 0.13 ms mean, 0.29 ms p95 over 16,000 runs (`python tools/benchmark.py`, 23 December 2026 run).
 - Not included: device purchase, charging, and clinician time.
 
 ## 11. Built and planned
 
-**Built:** age routing across three bands; 25 rules; question-selection loop; three-valued derived signs; the unevaluable-blocks-milder guard; a chart gate that refuses the fever chart unless fever is confirmed; decision record; form view; installable offline site; single 82 KB file; hash-backed citations; 37 vignettes; Python and browser parity; agent tests (33/33); benchmark script; CI.
+**Built:** age routing across three bands; 26 rules; question-selection loop; three-valued derived signs; the unevaluable-blocks-milder guard; a chart gate that refuses the fever chart unless fever is confirmed; decision record; form view; installable offline site; single 84 KB file; hash-backed citations; 40 vignettes; Python and browser parity; agent tests (39/39); benchmark script; CI.
 
 **Planned:** clinician sign-off (0 of 25); child 5–15 band; pregnancy overlay; user interviews; numeric vitals with contradiction checks; pictograms; Bahasa Malaysia; a second author for blinded vignettes.
 
@@ -83,7 +83,7 @@ health worker chooses to copy or download it.
 - No clinical sign-off, no patient testing, no field pilot: no accuracy claim is made.
 - Rules and vignettes were written by the same person, so the tests prove the engine, not the medicine.
 - Three of five declared bands; 5–15 and pregnancy are refused, not approximated.
-- The IMCI chart's fever-duration branch (fever every day for more than 7 days: refer for assessment) is not implemented; the field was removed rather than left as a question that changes nothing.
+- The IMCI chart's fever-duration branch is implemented as IMCI-FV-011 (fever every day for more than seven days: refer for assessment, page 8). While the duration is unmeasured it blocks a green fever answer, because the chart's instruction cannot be evaluated without it.
 - Numeric vitals (temperature, respiratory rate, SpO₂) are not accepted; thresholds were deliberately not transcribed where the PDF text layer corrupts numerals.
 - One device class verified (Chromium); no iOS or low-end Android timing.
 - Licence constraint: the 2014 fever source is all rights reserved; the other two are CC BY-NC-SA. Commercial release needs permission or re-drafting.

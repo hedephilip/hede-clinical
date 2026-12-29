@@ -32,6 +32,7 @@ window.HEDE_LABELS = {
     malaria_risk: ["Malaria risk in this setting", {high: "high", low: "low", none: "none"}],
     malaria_test: ["Malaria test result", {positive: "positive", negative: "negative", unavailable: "not available"}],
     other_bacterial_cause: ["Another bacterial cause present", null],
+    fever_days: ["Days of fever, present every day", null],
     // adult
     speech_abnormal: ["Cannot speak normally", null],
     noisy_airway: ["Noisy breathing or stridor", null],
@@ -44,9 +45,8 @@ window.HEDE_LABELS = {
     avpu: ["Consciousness (AVPU)", {alert: "alert", voice: "responds to voice", pain: "responds to pain", unresponsive: "unresponsive"}],
     convulsion: ["Convulsion", null]
   },
-  defaults: {
-    feeding: "ok", temperature: "normal", movement: "normal", jaundice_onset: "none",
-    skin_pinch: "normal", malaria_risk: "high", malaria_test: "negative", avpu: "alert"
-  },
+  // No defaults: the form view starts every finding at "Not measured", the same
+  // as the agent, so a pre-selected "normal" can never read as an observation.
+  defaults: {},
   skip: {age_months: 1, age_days: 1}
 };
